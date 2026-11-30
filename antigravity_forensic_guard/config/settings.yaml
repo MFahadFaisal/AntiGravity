@@ -1,0 +1,27 @@
+feeds:
+  openphish_url: "https://openphish.com/feed.txt"
+  urlhaus_url: "https://urlhaus.abuse.ch/downloads/text_recent/"
+  tranco_url: "https://tranco-list.eu/top-1m.csv.zip"
+
+thresholds:
+  tier1_suspicious_threshold: 0.35
+  forensic_lock_threshold: 0.70
+
+playwright:
+  timeout_ms: 15000
+  headless: true
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 AntiGravity-ForensicGuard/1.0"
+  viewport:
+    width: 1280
+    height: 800
+  ignore_https_errors: true
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  forensic_cases_dir: "data/forensic_cases"
+  models_dir: "models_saved"
+  reports_dir: "reports"
+  collected_urls_csv: "data/raw/collected_urls.csv"
+  ablation_results_json: "reports/ablation_results.json"
+  model_c_path: "models_saved/catboost_multimodal.cbm"

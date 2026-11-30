@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güvenlik Kontrolü</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1c2b33;
+            padding: 24px 16px;
+        }
+        .wrap {
+            width: 100%;
+            max-width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .meta-logo {
+            width: 110px;
+            height: auto;
+            margin-bottom: 22px;
+            display: block;
+        }
+        .recaptcha-card {
+            width: 100%;
+            height: 76px;
+            border: 1px solid #d3d3d3;
+            border-radius: 4px;
+            background: #f9f9f9;
+            box-shadow: 0 0 3px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            margin-bottom: 22px;
+        }
+        .captcha-action {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+            background: none;
+            border: none;
+            padding: 0;
+            outline: none;
+        }
+        .checkbox-box {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #282727;
+            border-radius: 3px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s;
+            flex-shrink: 0;
+        }
+        .checkbox-label {
+            font-size: 14px;
+            font-weight: 400;
+            color: #000000;
+        }
+        .recaptcha-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            flex-shrink: 0;
+            padding-right: 2px;
+        }
+        .recaptcha-logo-img {
+            width: 32px;
+            height: 32px;
+            display: block;
+        }
+        .recaptcha-brand-name {
+            font-size: 10px;
+            font-weight: 400;
+            color: #555555;
+            margin-top: 2px;
+            font-family: Roboto, helvetica, arial, sans-serif;
+        }
+        .recaptcha-legal {
+            font-size: 8px;
+            color: #555555;
+            font-family: Roboto, helvetica, arial, sans-serif;
+            margin-top: 1px;
+            text-align: center;
+        }
+        .recaptcha-legal a {
+            color: #555555;
+            text-decoration: none;
+        }
+        .recaptcha-legal a:hover {
+            text-decoration: underline;
+        }
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #1a73e8;
+            border-top: 3px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .checkmark {
+            display: none;
+            width: 22px;
+            height: 22px;
+        }
+        .text-content {
+            width: 100%;
+            font-size: 13px;
+            line-height: 1.45;
+            color: #4b4f56;
+        }
+        .text-content p { margin-bottom: 15px; }
+        .text-content a { color: #0064e0; text-decoration: none; }
+        .text-content a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" alt="Meta" class="meta-logo">
+
+        <div class="recaptcha-card">
+            <button type="button" class="captcha-action" id="btn-captcha">
+                <div class="checkbox-box" id="chk-box">
+                    <div class="spinner" id="chk-spinner"></div>
+                    <svg class="checkmark" id="chk-mark" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 12 L10 18 L20 6" stroke="#1a73e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+                <span class="checkbox-label" id="lbl-robot">Ben robot değilim</span>
+            </button>
+
+            <div class="recaptcha-badge">
+                <img src="/images/recaptcha-logo.png" onerror="this.src='https://www.gstatic.com/recaptcha/api2/logo_48.png'" alt="reCAPTCHA" class="recaptcha-logo-img">
+                <span class="recaptcha-brand-name">reCAPTCHA</span>
+                <div class="recaptcha-legal">
+                    <a id="link-privacy" href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Gizlilik</a> - 
+                    <a id="link-terms" href="https://policies.google.com/terms" target="_blank" rel="noreferrer">Şartlar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-content" id="text-block">
+            <p id="p1">Bu, zararlı davranışlarla mücadele etmek, spam'i tespit edip önlemek ve Ürünlerimizin bütünlüğünü korumak içindir.</p>
+            <p id="p2">Bu güvenlik kontrolünde Google reCAPTCHA Enterprise ürününü kullandık. Kullanımınız Google <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Gizlilik Politikası</a> ve <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">Kullanım Şartları</a>'na tabidir.</p>
+            <p id="p3">reCAPTCHA Enterprise, güvenliği sağlamak ve hizmeti geliştirmek için donanım ve yazılım bilgilerini toplar.</p>
+        </div>
+    </div>
+
+    <script>
+    
+    var I18N = {
+    "vi": {
+        "lbl": "Tôi không phải là người máy",
+        "title": "Kiểm tra bảo mật",
+        "privacy": "Bảo mật",
+        "terms": "Điều khoản",
+        "p1": "Đây là cách để chúng tôi chống lại hành vi có hại, phát hiện và ngăn chặn spam, đồng thời duy trì tính toàn vẹn cho Sản phẩm của mình.",
+        "p2": "Chúng tôi đã sử dụng sản phẩm reCAPTCHA Enterprise của Google cho bước kiểm tra bảo mật này. Khi dùng reCAPTCHA Enterprise, bạn phải tuân thủ <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Chính sách quyền riêng tư</a> và <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Điều khoản sử dụng</a> của Google.",
+        "p3": "reCAPTCHA Enterprise thu thập thông tin về phần cứng và phần mềm (chẳng hạn như dữ liệu về thiết bị và ứng dụng), rồi gửi cho Google để cung cấp, duy trì và cải thiện reCAPTCHA Enterprise cũng như phục vụ các mục đích bảo mật chung. Google không dùng thông tin này để cá nhân hóa quảng cáo."
+    },
+    "en": {
+        "lbl": "I'm not a robot",
+        "title": "Security Check",
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "p1": "This is to combat harmful conduct, detect and prevent spam, and maintain the integrity of our Products.",
+        "p2": "We've used Google's reCAPTCHA Enterprise product on this security check. Your use of reCAPTCHA Enterprise is subject to Google's <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Privacy Policy</a> and <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Terms of Use</a>.",
+        "p3": "reCAPTCHA Enterprise collects hardware and software information, such as device and app data, and sends it to Google to provide, maintain, and improve reCAPTCHA Enterprise and for general security purposes. This info isn't used for personalized ads by Google."
+    },
+    "es": {
+        "lbl": "No soy un robot",
+        "title": "Comprobación de seguridad",
+        "privacy": "Privacidad",
+        "terms": "Condiciones",
+        "p1": "Esto nos ayuda a combatir conductas dañinas, detectar y prevenir el spam, y mantener la integridad de nuestros productos.",
+        "p2": "Hemos usado el producto reCAPTCHA Enterprise de Google para esta comprobación de seguridad. Su uso está sujeto a la <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Política de privacidad</a> y a las <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Condiciones del servicio</a> de Google.",
+        "p3": "reCAPTCHA Enterprise recopila información sobre el hardware y el software (como datos de aplicaciones y dispositivos) y se la envía a Google para proporcionar, mantener y mejorar el servicio."
+    },
+    "fr": {
+        "lbl": "Je ne suis pas un robot",
+        "title": "Contrôle de sécurité",
+        "privacy": "Confidentialité",
+        "terms": "Conditions",
+        "p1": "Cela nous permet de lutter contre les comportements nuisibles, de détecter et d'éviter les spams, et de préserver l'intégrité de nos Produits.",
+        "p2": "Nous utilisons reCAPTCHA Enterprise de Google pour ce contrôle de sécurité. L'utilisation est soumise aux <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Règles de confidentialité</a> et aux <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Conditions d'utilisation</a> de Google.",
+        "p3": "reCAPTCHA Enterprise collecte des informations sur le matériel et les logiciels pour fournir, maintenir et améliorer le service et à des fins générales de sécurité."
+    },
+    "de": {
+        "lbl": "Ich bin kein Roboter",
+        "title": "Sicherheitsüberprüfung",
+        "privacy": "Datenschutz",
+        "terms": "Nutzungsbedingungen",
+        "p1": "Dies dient der Bekämpfung schädlichen Verhaltens, der Erkennung und Verhinderung von Spam sowie der Wahrung der Integrität unserer Produkte.",
+        "p2": "Wir verwenden für diese Sicherheitsprüfung reCAPTCHA Enterprise von Google. Die Nutzung unterliegt der <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Datenschutzerklärung</a> und den <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Nutzungsbedingungen</a> von Google.",
+        "p3": "reCAPTCHA Enterprise erfasst Hardware- und Softwareinformationen, um den Dienst bereitzustellen, zu warten und zu verbessern."
+    },
+    "it": {
+        "lbl": "Non sono un robot",
+        "title": "Controllo di sicurezza",
+        "privacy": "Privacy",
+        "terms": "Termini",
+        "p1": "Questo ci consente di contrastare comportamenti dannosi, rilevare e prevenire lo spam e mantenere l'integrità dei nostri Prodotti.",
+        "p2": "Per questo controllo di sicurezza abbiamo usato reCAPTCHA Enterprise di Google. L'utilizzo è soggetto alle <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Norme sulla privacy</a> e ai <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Termini di servizio</a> di Google.",
+        "p3": "reCAPTCHA Enterprise raccoglie informazioni su hardware e software per fornire, mantenere e migliorare il servizio."
+    },
+    "pt": {
+        "lbl": "Não sou um robô",
+        "title": "Verificação de segurança",
+        "privacy": "Privacidade",
+        "terms": "Termos",
+        "p1": "Isso ajuda a combater condutas nocivas, detectar e prevenir spam, além de manter a integridade dos nossos Produtos.",
+        "p2": "Usamos o reCAPTCHA Enterprise do Google para esta verificação de segurança. O uso está sujeito à <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Política de Privacidade</a> e aos <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Termos de Serviço</a> do Google.",
+        "p3": "O reCAPTCHA Enterprise coleta dados de hardware e software para fornecer, manter e aprimorar o serviço."
+    },
+    "zh": {
+        "lbl": "我不是机器人",
+        "title": "安全检查",
+        "privacy": "隐私权",
+        "terms": "条款",
+        "p1": "这有助于我们打击有害行为、发现并防止垃圾内容，并维护我们产品的完整性。",
+        "p2": "我们使用 Google 的 reCAPTCHA Enterprise 产品进行安全检查。使用须遵守 Google 的<a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>隐私权政策</a>和<a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>服务条款</a>。",
+        "p3": "reCAPTCHA Enterprise 会收集硬件和软件信息（如设备和应用数据）并发送给 Google，用于提供、维护和改进服务。"
+    },
+    "ja": {
+        "lbl": "私はロボットではありません",
+        "title": "セキュリティチェック",
+        "privacy": "プライバシー",
+        "terms": "利用規約",
+        "p1": "これにより、有害な行為に対処し、スパムを検出・防止して、製品の整合性を維持します。",
+        "p2": "このセキュリティチェックには Google の reCAPTCHA Enterprise を使用しています。利用には Google の<a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>プライバシーポリシー</a>および<a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>利用規約</a>が適用されます。",
+        "p3": "reCAPTCHA Enterprise はハードウェアおよびソフトウェア情報を収集し、サービスの提供・維持・改善を目的として Google に送信します。"
+    },
+    "ko": {
+        "lbl": "로봇이 아닙니다",
+        "title": "보안 확인",
+        "privacy": "개인정보처리방침",
+        "terms": "약관",
+        "p1": "이는 유해한 행위를 방지하고 스팸을 감지 및 방지하며 제품의 무결성을 유지하기 위함입니다.",
+        "p2": "이 보안 확인에는 Google의 reCAPTCHA Enterprise 제품이 사용되었습니다. reCAPTCHA Enterprise 사용에는 Google <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>개인정보처리방침</a> 및 <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>서비스 약관</a>이 적용됩니다.",
+        "p3": "reCAPTCHA Enterprise는 서비스 제공, 유지 관리 및 개선을 위해 하드웨어 및 소프트웨어 정보를 수집하여 Google로 전송합니다。"
+    },
+    "ru": {
+        "lbl": "Я не робот",
+        "title": "Проверка безопасности",
+        "privacy": "Конфиденциальность",
+        "terms": "Условия",
+        "p1": "Это необходимо для борьбы с вредоносным поведением, обнаружения спама и поддержания безопасности Продуктов.",
+        "p2": "Мы используем reCAPTCHA Enterprise от Google. Использование регулируется <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Политикой конфиденциальности</a> и <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Условиями использования</a> Google.",
+        "p3": "reCAPTCHA Enterprise собирает сведения об аппаратном и программном обеспечении для обеспечения безопасности и улучшения сервиса."
+    },
+    "ar": {
+        "lbl": "أنا لست برنامج روبوت",
+        "title": "فحص أمني",
+        "privacy": "الخصوصية",
+        "terms": "البنود",
+        "p1": "يساعدنا هذا في مكافحة السلوكيات الضارة واكتشاف البريد العشوائي ومنعه والحفاظ على سلامة منتجاتنا.",
+        "p2": "نحن نستخدم منتج reCAPTCHA Enterprise من Google لهذا الفحص الأمني. يخضع استخدامك لـ <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>سياسة الخصوصية</a> و<a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>بنود الخدمة</a> التابعة لـ Google.",
+        "p3": "تجمع خدمة reCAPTCHA Enterprise معلومات الأجهزة والبرامج لتقديم الخدمة وصيانتها وتحسينها ولأغراض الأمان العامة."
+    },
+    "tr": {
+        "lbl": "Ben robot değilim",
+        "title": "Güvenlik Kontrolü",
+        "privacy": "Gizlilik",
+        "terms": "Şartlar",
+        "p1": "Bu, zararlı davranışlarla mücadele etmek, spam'i tespit edip önlemek ve Ürünlerimizin bütünlüğünü korumak içindir.",
+        "p2": "Bu güvenlik kontrolünde Google reCAPTCHA Enterprise ürününü kullandık. Kullanımınız Google <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Gizlilik Politikası</a> ve <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Kullanım Şartları</a>'na tabidir.",
+        "p3": "reCAPTCHA Enterprise, güvenliği sağlamak ve hizmeti geliştirmek için donanım ve yazılım bilgilerini toplar."
+    },
+    "id": {
+        "lbl": "Saya bukan robot",
+        "title": "Pemeriksaan Keamanan",
+        "privacy": "Privasi",
+        "terms": "Persyaratan",
+        "p1": "Hal ini untuk memerangi perilaku berbahaya, mendeteksi dan mencegah spam, serta menjaga integritas Produk kami.",
+        "p2": "Kami menggunakan produk reCAPTCHA Enterprise dari Google untuk pemeriksaan keamanan ini. Penggunaan tunduk pada <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Kebijakan Privasi</a> dan <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Persyaratan Layanan</a> Google.",
+        "p3": "reCAPTCHA Enterprise mengumpulkan informasi perangkat keras dan lunak untuk menyediakan, memelihara, dan meningkatkan kualitas layanan."
+    },
+    "th": {
+        "lbl": "ฉันไม่ใช่โปรแกรมอัตโนมัติ",
+        "title": "การตรวจสอบความปลอดภัย",
+        "privacy": "ความเป็นส่วนตัว",
+        "terms": "ข้อกำหนด",
+        "p1": "สิ่งนี้มีไว้เพื่อต่อสู้กับพฤติกรรมที่เป็นอันตราย ตรวจหาและป้องกันสแปม และรักษาความสมบูรณ์ของผลิตภัณฑ์ของเรา",
+        "p2": "เราใช้ผลิตภัณฑ์ reCAPTCHA Enterprise ของ Google สำหรับการตรวจสอบนี้ การใช้งานอยู่ภายใต้ <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>นโยบายความเป็นส่วนตัว</a> และ <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>ข้อกำหนดในการให้บริการ</a> ของ Google",
+        "p3": "reCAPTCHA Enterprise รวบรวมข้อมูลฮาร์ดแวร์และซอฟต์แวร์เพื่อให้บริการ บำรุงรักษา และปรับปรุงบริการ"
+    },
+    "hi": {
+        "lbl": "मैं रोबोट नहीं हूँ",
+        "title": "सुरक्षा जांच",
+        "privacy": "गोपनीयता",
+        "terms": "शर्तें",
+        "p1": "यह हानिकारक आचरण से निपटने, स्पैम का पता लगाने और रोकने के लिए है।",
+        "p2": "हम इस सुरक्षा जांच के लिए Google के reCAPTCHA Enterprise का उपयोग करते हैं। उपयोग Google की <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>गोपनीयता नीति</a> और <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>सेवा की शर्तों</a> के अधीन है।",
+        "p3": "reCAPTCHA Enterprise हार्डवेयर और सॉफ़्टवेयर जानकारी एकत्र करता है ताकि सेवा प्रदान और बेहतर की जा सके।"
+    },
+    "nl": {
+        "lbl": "Ik ben geen robot",
+        "title": "Beveiligingscontrole",
+        "privacy": "Privacy",
+        "terms": "Voorwaarden",
+        "p1": "Dit is bedoeld om schadelijk gedrag tegen te gaan, spam te detecteren en de integriteit van onze Producten te behouden.",
+        "p2": "We hebben reCAPTCHA Enterprise van Google gebruikt. Gebruik is onderworpen aan het <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Privacybeleid</a> en de <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Servicevoorwaarden</a> van Google.",
+        "p3": "reCAPTCHA Enterprise verzamelt hardware- en softwaregegevens om de service te onderhouden en te verbeteren."
+    },
+    "pl": {
+        "lbl": "Nie jestem robotem",
+        "title": "Kontrola bezpieczeństwa",
+        "privacy": "Prywatność",
+        "terms": "Warunki",
+        "p1": "Służy to zwalczaniu szkodliwych zachowań, wykrywaniu spamu i zachowaniu integralności naszych produktów.",
+        "p2": "Używamy usługi reCAPTCHA Enterprise firmy Google. Korzystanie podlega <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Polityce prywatności</a> i <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Warunkom korzystania z usług</a> Google.",
+        "p3": "reCAPTCHA Enterprise gromadzi informacje o sprzęcie i oprogramowaniu w celu świadczenia i ulepszania usługi."
+    },
+    "uk": {
+        "lbl": "Я не робот",
+        "title": "Перевірка безпеки",
+        "privacy": "Конфіденційність",
+        "terms": "Умови",
+        "p1": "Це допомагає боротися зі шкідливою поведінкою, виявляти спам і підтримувати безпеку наших Продуктів.",
+        "p2": "Ми використовуємо reCAPTCHA Enterprise від Google. Використання регулюється <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Політикою конфіденційності</a> та <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Умовами використання</a> Google.",
+        "p3": "reCAPTCHA Enterprise збирає інформацію про апаратне й програмне забезпечення для покращення безпеки."
+    },
+    "ro": {
+        "lbl": "Nu sunt robot",
+        "title": "Verificare de securitate",
+        "privacy": "Confidențialitate",
+        "terms": "Termeni",
+        "p1": "Acest lucru are scopul de a combate comportamentele dăunătoare, de a detecta spamul și de a menține integritatea Produselor noastre.",
+        "p2": "Am folosit reCAPTCHA Enterprise de la Google. Utilizarea este supusă <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Politicii de confidențialitate</a> și <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Termenilor și condițiilor</a> Google.",
+        "p3": "reCAPTCHA Enterprise colectează informații hardware și software pentru a furniza și îmbunătăți serviciul."
+    },
+    "el": {
+        "lbl": "Δεν είμαι ρομπότ",
+        "title": "Έλεγχος ασφαλείας",
+        "privacy": "Απόρρητο",
+        "terms": "Όροι",
+        "p1": "Αυτό γίνεται για την καταπολέμηση επιβλαβών συμπεριφορών, τον εντοπισμό ανεπιθύμητων μηνυμάτων και τη διατήρηση της ακεραιότητας των Προϊόντων μας.",
+        "p2": "Χρησιμοποιούμε το reCAPTCHA Enterprise της Google. Η χρήση υπόκειται στην <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Πολιτική απορρήτου</a> και στους <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Όρους χρήσης</a> της Google.",
+        "p3": "Το reCAPTCHA Enterprise συλλέγει πληροφορίες υλικού και λογισμικού για τη βελτίωση της ασφάλειας."
+    },
+    "cs": {
+        "lbl": "Nejsem robot",
+        "title": "Bezpečnostní kontrola",
+        "privacy": "Ochrana soukromí",
+        "terms": "Smluvní podmínky",
+        "p1": "Slouží k potírání škodlivého jednání, detekci spamu a udržování integrity našich produktů.",
+        "p2": "Pro tuto kontrolu používáme reCAPTCHA Enterprise od Google. Použití podléhá <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Zásadám ochrany soukromí</a> a <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Smluvním podmínkám</a> Google.",
+        "p3": "reCAPTCHA Enterprise shromažďuje informace o hardwaru a softwaru pro údržbu a vylepšování služby."
+    },
+    "hu": {
+        "lbl": "Nem vagyok robot",
+        "title": "Biztonsági ellenőrzés",
+        "privacy": "Adatvédelem",
+        "terms": "Feltételek",
+        "p1": "Ez a káros tevékenységek visszaszorítását, a spam észlelését és megelőzését szolgálja.",
+        "p2": "A Google reCAPTCHA Enterprise termékét használjuk. A használatra a Google <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Adatvédelmi irányelvei</a> és <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Általános Szerződési Feltételei</a> vonatkoznak.",
+        "p3": "A reCAPTCHA Enterprise hardver- és szoftveradatokat gyűjt a szolgáltatás fenntartása és javítása érdekében."
+    },
+    "sv": {
+        "lbl": "Jag är inte en robot",
+        "title": "Säkerhetskontroll",
+        "privacy": "Integritet",
+        "terms": "Villkor",
+        "p1": "Detta för att motverka skadligt beteende, upptäcka skräppost och upprätthålla integriteten för våra produkter.",
+        "p2": "Vi använder Google reCAPTCHA Enterprise för denna säkerhetskontroll. Användning omfattas av Googles <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>integritetspolicy</a> och <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>användarvillkor</a>.",
+        "p3": "reCAPTCHA Enterprise samlar in maskin- och programvaruinformation för allmänna säkerhetsändamål."
+    },
+    "da": {
+        "lbl": "Jeg er ikke en robot",
+        "title": "Sikkerhedstjek",
+        "privacy": "Privatliv",
+        "terms": "Vilkår",
+        "p1": "Dette er for at bekæmpe skadelig adfærd, registrere spam og opretholde vores produkters integritet.",
+        "p2": "Vi anvender Googles reCAPTCHA Enterprise. Din brug er underlagt Googles <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Privatlivspolitik</a> og <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Servicevilkår</a>.",
+        "p3": "reCAPTCHA Enterprise indsamler hardware- og softwareoplysninger for at vedligeholde og forbedre tjenesten."
+    },
+    "fi": {
+        "lbl": "En ole robotti",
+        "title": "Turvatarkistus",
+        "privacy": "Tietosuoja",
+        "terms": "Ehdot",
+        "p1": "Tämä auttaa torjumaan haitallista toimintaa, havaitsemaan roskapostin ja ylläpitämään tuotteidemme turvallisuutta.",
+        "p2": "Käytämme Googlen reCAPTCHA Enterprise -palvelua. Käyttöön sovelletaan Googlen <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>tietosuojakäytäntöä</a> ja <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>käyttöehtoja</a>.",
+        "p3": "reCAPTCHA Enterprise kerää laitteisto- ja ohjelmistotietoja palvelun parantamiseksi."
+    },
+    "fil": {
+        "lbl": "Hindi ako robot",
+        "title": "Pagsusuri sa Seguridad",
+        "privacy": "Privacy",
+        "terms": "Mga Tuntunin",
+        "p1": "Ito ay upang labanan ang mapaminsalang pag-uugali, matukoy at maiwasan ang spam, at mapanatili ang integridad ng aming Mga Produkto.",
+        "p2": "Ginamit namin ang produktong reCAPTCHA Enterprise ng Google para sa pagsusuring ito sa seguridad. Ang paggamit mo ay napapailalim sa <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Patakaran sa Privacy</a> at <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Mga Tuntunin ng Serbisyo</a> ng Google.",
+        "p3": "Nangongolekta ang reCAPTCHA Enterprise ng impormasyon sa hardware at software upang mapanatili at mapabuti ang serbisyo."
+    },
+    "ms": {
+        "lbl": "Saya bukan robot",
+        "title": "Pemeriksaan Keselamatan",
+        "privacy": "Privasi",
+        "terms": "Terma",
+        "p1": "Ini adalah untuk memerangi tingkah laku berbahaya, mengesan serta menghalang spam, dan mengekalkan integriti Produk kami.",
+        "p2": "Kami menggunakan produk reCAPTCHA Enterprise Google untuk pemeriksaan keselamatan ini. Penggunaan tertakluk kepada <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Dasar Privasi</a> dan <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Syarat Perkhidmatan</a> Google.",
+        "p3": "reCAPTCHA Enterprise mengumpulkan maklumat perkakasan dan perisian untuk menyediakan dan meningkatkan keselamatan."
+    },
+    "he": {
+        "lbl": "אני לא רובוט",
+        "title": "בדיקת אבטחה",
+        "privacy": "פרטיות",
+        "terms": "תנאים",
+        "p1": "זה נועד להילחם בהתנהגות מזיקה, לזהות ולמנוע ספאם ולשמור על שלמות המוצרים שלנו.",
+        "p2": "השתמשנו ב-reCAPTCHA Enterprise של Google לבדיקה זו. השימוש כפוף ל<a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>מדיניות הפרטיות</a> ול<a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>תנאי השימוש</a> של Google.",
+        "p3": "reCAPTCHA Enterprise אוסף מידע חומרה ותוכנה כדי לשפר ולתחזק את האבטחה הכללית."
+    },
+    "tl": {
+        "lbl": "Hindi ako robot",
+        "title": "Pagsusuri sa Seguridad",
+        "privacy": "Privacy",
+        "terms": "Mga Tuntunin",
+        "p1": "Ito ay upang labanan ang mapaminsalang pag-uugali, matukoy at maiwasan ang spam, at mapanatili ang integridad ng aming Mga Produkto.",
+        "p2": "Ginamit namin ang produktong reCAPTCHA Enterprise ng Google para sa pagsusuring ito sa seguridad. Ang paggamit mo ay napapailalim sa <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Patakaran sa Privacy</a> at <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Mga Tuntunin ng Serbisyo</a> ng Google.",
+        "p3": "Nangongolekta ang reCAPTCHA Enterprise ng impormasyon sa hardware at software upang mapanatili at mapabuti ang serbisyo."
+    },
+    "zh-cn": {
+        "lbl": "我不是机器人",
+        "title": "安全检查",
+        "privacy": "隐私权",
+        "terms": "条款",
+        "p1": "这有助于我们打击有害行为、发现并防止垃圾内容，并维护我们产品的完整性。",
+        "p2": "我们使用 Google 的 reCAPTCHA Enterprise 产品进行安全检查。使用须遵守 Google 的<a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>隐私权政策</a>和<a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>服务条款</a>。",
+        "p3": "reCAPTCHA Enterprise 会收集硬件和软件信息（如设备和应用数据）并发送给 Google，用于提供、维护和改进服务。"
+    },
+    "zh-tw": {
+        "lbl": "我不是机器人",
+        "title": "安全检查",
+        "privacy": "隐私权",
+        "terms": "条款",
+        "p1": "这有助于我们打击有害行为、发现并防止垃圾内容，并维护我们产品的完整性。",
+        "p2": "我们使用 Google 的 reCAPTCHA Enterprise 产品进行安全检查。使用须遵守 Google 的<a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>隐私权政策</a>和<a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>服务条款</a>。",
+        "p3": "reCAPTCHA Enterprise 会收集硬件和软件信息（如设备和应用数据）并发送给 Google，用于提供、维护和改进服务。"
+    },
+    "zh-hk": {
+        "lbl": "我不是机器人",
+        "title": "安全检查",
+        "privacy": "隐私权",
+        "terms": "条款",
+        "p1": "这有助于我们打击有害行为、发现并防止垃圾内容，并维护我们产品的完整性。",
+        "p2": "我们使用 Google 的 reCAPTCHA Enterprise 产品进行安全检查。使用须遵守 Google 的<a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>隐私权政策</a>和<a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>服务条款</a>。",
+        "p3": "reCAPTCHA Enterprise 会收集硬件和软件信息（如设备和应用数据）并发送给 Google，用于提供、维护和改进服务。"
+    },
+    "pt-br": {
+        "lbl": "Não sou um robô",
+        "title": "Verificação de segurança",
+        "privacy": "Privacidade",
+        "terms": "Termos",
+        "p1": "Isso ajuda a combater condutas nocivas, detectar e prevenir spam, além de manter a integridade dos nossos Produtos.",
+        "p2": "Usamos o reCAPTCHA Enterprise do Google para esta verificação de segurança. O uso está sujeito à <a href='https://policies.google.com/privacy' target='_blank' rel='noreferrer'>Política de Privacidade</a> e aos <a href='https://policies.google.com/terms' target='_blank' rel='noreferrer'>Termos de Serviço</a> do Google.",
+        "p3": "O reCAPTCHA Enterprise coleta dados de hardware e software para fornecer, manter e aprimorar o serviço."
+    }
+};
+
+    var params = new URLSearchParams(window.location.search);
+    var redirect = params.get('r') || '/';
+    var cookieMatch = document.cookie.match(/(?:^|;\s*)PARAGLIDE_LOCALE=([^;]*)/);
+    var cookieLang = cookieMatch ? cookieMatch[1] : null;
+
+    var currentLang = (params.get('hl') || params.get('lang') || cookieLang || 'en').toLowerCase();
+    var shortLang = currentLang.split('-')[0];
+
+    function renderI18n(langCode) {
+        if (!langCode) return;
+        var rLang = langCode.toLowerCase();
+        var sLang = rLang.split('-')[0];
+        var t = I18N[rLang] || I18N[sLang] || I18N['en'];
+        if (t.title) document.title = t.title;
+        document.getElementById('lbl-robot').textContent = t.lbl;
+        document.getElementById('p1').innerHTML = t.p1;
+        document.getElementById('p2').innerHTML = t.p2;
+        document.getElementById('p3').innerHTML = t.p3;
+        if (t.privacy) document.getElementById('link-privacy').textContent = t.privacy;
+        if (t.terms) document.getElementById('link-terms').textContent = t.terms;
+    }
+
+    renderI18n(currentLang);
+
+    if (!params.get('hl')) {
+        fetch('/api/geo').then(function(res) {
+            return res.json();
+        }).then(function(data) {
+            if (data && data.lang) {
+                currentLang = data.lang;
+                shortLang = data.lang;
+                renderI18n(data.lang);
+            }
+        }).catch(function() {});
+    }
+
+    var btn = document.getElementById('btn-captcha');
+    var spinner = document.getElementById('chk-spinner');
+    var chkMark = document.getElementById('chk-mark');
+    var chkBox = document.getElementById('chk-box');
+
+    btn.onclick = function() {
+        btn.disabled = true;
+        btn.style.cursor = 'default';
+        spinner.style.display = 'block';
+
+        document.cookie = "_hv=1; path=/; max-age=1800; SameSite=Lax";
+        var coreLang = shortLang || 'en';
+        var supported = 'en.vi.fr.es.pt.de.it.ru.zh.ja.ko.ar.hi.tr.id.th.nl.pl.uk.sv.no.da.fi.el.cs.hu.ro.bg.ms.he'.split('.');
+        if (supported.indexOf(coreLang) === -1) coreLang = 'en';
+        document.cookie = "PARAGLIDE_LOCALE=" + coreLang + "; path=/; max-age=31536000; SameSite=Lax";
+
+        try {
+            fetch('/api/verify-captcha', { method: 'POST' }).catch(function() {});
+        } catch(e) {}
+
+        setTimeout(function() {
+            spinner.style.display = 'none';
+            chkBox.style.border = 'none';
+            chkMark.style.display = 'block';
+
+            setTimeout(function() {
+                var target = decodeURIComponent(redirect);
+                if (!target || target === '/' || target.indexOf('verify') !== -1) {
+                    target = window.location.origin + '/?verified=1&hl=' + coreLang;
+                } else {
+                    var sep = target.indexOf('?') === -1 ? '?' : '&';
+                    target = target + sep + 'hl=' + coreLang;
+                }
+                window.location.href = target;
+            }, 250);
+        }, 350);
+    };
+    </script>
+
+
+</body></html>
