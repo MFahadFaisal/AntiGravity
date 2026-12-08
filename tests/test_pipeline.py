@@ -274,3 +274,97 @@ def test_model_export_endpoints():
     onnx_res = client.get("/api/model/onnx")
     assert onnx_res.status_code == 200
     assert len(onnx_res.content) > 100_000
+
+
+# ----------------------------------------------------------------------
+# 6. DEEP DOMAIN INTELLIGENCE (RDAP/WHOIS/LEXICAL) & MERGED NLP TESTS
+# ----------------------------------------------------------------------
+def test_domain_intel_host_and_registrable():
+    """Verify host extraction and multi-level TLD registrable domain parsing."""
+    from domain_intel import extract_host, registrable_domain
+
+    assert extract_host("https://Login.ZiraatBank.com.tr:8443/giris?x=1") == "login.ziraatbank.com.tr"
+    assert registrable_domain("login.ziraatbank.com.tr") == "ziraatbank.com.tr"
+    assert registrable_domain("sub.example.co.uk") == "example.co.uk"
+
+
+def test_domain_intel_lexical_signals_and_typosquatting():
+    """Verify brand spoofing, typosquatting, suspicious TLD, and clean brand handling."""
+    from domain_intel import lexical_signals, _age_signal
+
+    # Official domain should not trigger brand spoofing
+    clean_sigs = lexical_signals("trendyol.com", "trendyol.com")
+    assert all(s.severity != "high" for s in clean_sigs)
+
+    # Spoofed Turkish/global brand + suspicious keywords + suspicious TLD
+    spoof_sigs = lexical_signals("bedava-netflix-hediyesi-2026.xyz", "bedava-netflix-hediyesi-2026.xyz")
+    assert sum(s.points for s in spoof_sigs) >= 55
+    assert any(s.severity == "high" for s in spoof_sigs)
+
+    # Typosquatting detection
+    typo_sigs = lexical_signals("trendyool.com", "trendyool.com")
+    assert any("typosquatting" in s.text.lower() for s in typo_sigs)
+
+    # Domain age risk tiers
+    assert _age_signal(3).points == 45
+    assert _age_signal(20).points == 35
+    assert _age_signal(400) is None
+
+
+def test_turkish_brand_spoofing_in_feature_extractor():
+    """Verify merged Turkish banking/e-commerce brands in feature_extractor."""
+    assert bool(check_brand_spoofing("https://ziraat-giris-dogrula.xyz/login", "ziraat-giris-dogrula.xyz")) is True
+    assert bool(check_brand_spoofing("https://www.ziraatbank.com.tr/tr", "ziraatbank.com.tr")) is False
+    assert bool(check_brand_spoofing("https://trendyol-hediye-kupon.top/claim", "trendyol-hediye-kupon.top")) is True
+    assert bool(check_brand_spoofing("https://www.trendyol.com/", "trendyol.com")) is False
+
+
+def test_takedown_notice_includes_forensics_intel():
+    """Verify takedown notice embeds registrar, IPs, and age when forensics data is present."""
+    entry = {
+        "id": 99,
+        "url": "https://bedava-netflix-hediyesi.xyz/giris",
+        "domain": "bedava-netflix-hediyesi.xyz",
+        "detector": "T1583.001: Deep Domain Forensics",
+        "url_score": 90,
+        "reason": "High Risk Domain",
+        "timestamp": "2026-12-06 12:00:00",
+        "forensics": {
+            "registrar": "Example Registrar LLC",
+            "ips": ["203.0.113.42"],
+            "age_days": 4,
+            "created": "2026-12-02T00:00:00+00:00",
+            "nameservers": ["ns1.badhost.xyz"],
+            "risk_score": 90,
+            "risk_level": "HIGH",
+        },
+    }
+    notice = generate_takedown_notice(entry)
+    assert notice["registrar"] == "Example Registrar LLC"
+    assert "203.0.113.42" in notice["resolved_ips"]
+    assert "DOMAIN FORENSICS INTELLIGENCE" in notice["plain_text"]
+    assert "Example Registrar LLC" in notice["plain_text"]
+
+
+def test_health_reports_merged_capabilities():
+    """Verify /health reports text_model_loaded and domain_intel_ready."""
+    res = client.get("/health")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["domain_intel_ready"] is True
+    assert data["text_model_loaded"] is True
+
+
+def test_manual_forensics_api_endpoint():
+    """Verify POST /api/forensics/analyze returns structured DomainReport."""
+    res = client.post(
+        "/api/forensics/analyze",
+        json={"target": "bedava-netflix-hediyesi-2026.com", "tls": False, "use_cache": True},
+    )
+    assert res.status_code == 200
+    payload = res.json()
+    assert payload["status"] == "success"
+    report = payload["data"]
+    assert report["host"] == "bedava-netflix-hediyesi-2026.com"
+    assert report["risk_score"] >= 55
+    assert isinstance(report["signals"], list) and len(report["signals"]) > 0

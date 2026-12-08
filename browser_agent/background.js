@@ -7,6 +7,35 @@ try {
 const tabSecurityStatus = {};
 const DEFAULT_SERVER_URL = "http://127.0.0.1:8001";
 
+function saveTabStatus(tabId, payload) {
+    const key = `tab_${tabId}`;
+    tabSecurityStatus[tabId] = payload;
+    if (chrome.storage && chrome.storage.session) {
+        chrome.storage.session.set({ [key]: payload }, () => {
+            if (chrome.runtime.lastError) {
+                console.debug("Session storage write error:", chrome.runtime.lastError.message);
+            }
+        });
+    }
+}
+
+function loadTabStatus(tabId) {
+    return new Promise((resolve) => {
+        if (tabSecurityStatus[tabId]) {
+            resolve(tabSecurityStatus[tabId]);
+            return;
+        }
+        if (chrome.storage && chrome.storage.session) {
+            const key = `tab_${tabId}`;
+            chrome.storage.session.get([key], (res) => {
+                resolve((res && res[key]) ? res[key] : null);
+            });
+        } else {
+            resolve(null);
+        }
+    });
+}
+
 const FREE_HOSTING_SUFFIXES = [
     "pages.dev", "firebaseapp.com", "vercel.app", "netlify.app",
     "ngrok.io", "ngrok-free.app", "github.io", "glitch.me", "000webhostapp.com",
@@ -65,8 +94,9 @@ function evaluateEdgeZeroTrust(request) {
             }
         }
 
-        // 3. Raw IP Host with Password Trap
-        if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) && (request.has_password_field || request.has_credit_card_field)) {
+        // 3. Raw IP Host with Password Trap (exclude local loopback 127.0.0.1 / localhost)
+        const isLoopback = host === "127.0.0.1" || host === "localhost" || host === "::1";
+        if (!isLoopback && /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) && (request.has_password_field || request.has_credit_card_field)) {
             return {
                 is_fake: true,
                 is_hard_block: true,
@@ -87,34 +117,40 @@ function evaluateEdgeZeroTrust(request) {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     // 1. Tehdit / Sayfa Analiz İstemi
     if (request.action === "analyze") {
-        const tabId = sender?.tab?.id || "active";
+        const tabId = request.tabId || sender?.tab?.id || "active";
 
         // Fast-path Edge Zero-Trust evaluation
         const edgeDecision = evaluateEdgeZeroTrust(request);
         if (edgeDecision) {
-            tabSecurityStatus[tabId] = {
+            saveTabStatus(tabId, {
                 url: request.url,
                 data: edgeDecision,
                 timestamp: Date.now()
-            };
+            });
             sendResponse(edgeDecision);
             return true;
         }
 
         // Sub-millisecond Client AI Pre-evaluation (32-Feature Offline Model)
         let clientDecision = null;
-        if (typeof AntiGravityClientEngine !== 'undefined') {
+        let isLocalhostUrl = false;
+        try {
+            const h = new URL(request.url).hostname.toLowerCase();
+            isLocalhostUrl = (h === "127.0.0.1" || h === "localhost" || h === "::1");
+        } catch (e) {}
+
+        if (!isLocalhostUrl && typeof AntiGravityClientEngine !== 'undefined') {
             try {
                 clientDecision = AntiGravityClientEngine.predict(request.url);
                 // If definitive zero-day threat with extreme confidence, edge block immediately
                 if (clientDecision && clientDecision.is_fake && clientDecision.url_score >= 88) {
                     clientDecision.is_hard_block = true;
                     clientDecision.block = true;
-                    tabSecurityStatus[tabId] = {
+                    saveTabStatus(tabId, {
                         url: request.url,
                         data: clientDecision,
                         timestamp: Date.now()
-                    };
+                    });
                     sendResponse(clientDecision);
                     return true;
                 }
@@ -123,8 +159,30 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
             }
         }
 
+        // Capture visible tab PNG screenshot via privileged MV3 service worker API (when permitted)
+        const captureScreenshot = () => new Promise((resolve) => {
+            try {
+                const winId = sender && sender.tab && typeof sender.tab.windowId === "number"
+                    ? sender.tab.windowId
+                    : null;
+                if (chrome.tabs && typeof chrome.tabs.captureVisibleTab === "function") {
+                    chrome.tabs.captureVisibleTab(winId, { format: "png" }, (dataUrl) => {
+                        if (chrome.runtime.lastError || !dataUrl) {
+                            resolve("");
+                        } else {
+                            resolve(dataUrl);
+                        }
+                    });
+                } else {
+                    resolve("");
+                }
+            } catch (e) {
+                resolve("");
+            }
+        });
+
         // Full SOC Deep Inspection via Python AI Engine
-        getServerUrl().then((serverUrl) => {
+        Promise.all([getServerUrl(), captureScreenshot()]).then(([serverUrl, screenshotDataUrl]) => {
             fetch(`${serverUrl}/analyze`, {
                 method: "POST",
                 headers: {
@@ -132,20 +190,30 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                 },
                 body: JSON.stringify({
                     url: request.url,
-                    page_text: request.page_text,
-                    html_source: request.html_source,
+                    page_title: request.page_title || "",
+                    page_text: request.page_text || "",
+                    html_source: request.html_source || "",
                     has_password_field: Boolean(request.has_password_field),
                     has_credit_card_field: Boolean(request.has_credit_card_field),
-                    favicon_url: request.favicon_url || ""
+                    form_actions: Array.isArray(request.form_actions) ? request.form_actions : [],
+                    favicon_url: request.favicon_url || "",
+                    referrer: request.referrer || "",
+                    user_agent: request.user_agent || "",
+                    language: request.language || "",
+                    captured_at_utc: request.captured_at_utc || new Date().toISOString(),
+                    screenshot_data_url: screenshotDataUrl || ""
                 })
             })
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.json();
+            })
             .then(data => {
-                tabSecurityStatus[tabId] = {
+                saveTabStatus(tabId, {
                     url: request.url,
                     data: data,
                     timestamp: Date.now()
-                };
+                });
                 sendResponse(data);
             })
             .catch(error => {
@@ -155,11 +223,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                     details: "Sunucu çevrimdışı - Edge koruma devrede",
                     status: "offline"
                 };
-                tabSecurityStatus[tabId] = {
+                saveTabStatus(tabId, {
                     url: request.url,
                     data: fallback,
                     timestamp: Date.now()
-                };
+                });
                 sendResponse(fallback);
             });
         });
@@ -207,8 +275,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     // 3. Popup Arayüzü için Aktif Sekme Durumu
     if (request.action === "getTabStatus") {
         const tabId = request.tabId || "active";
-        const result = tabSecurityStatus[tabId] || tabSecurityStatus["active"] || null;
-        sendResponse({ status: "success", result });
+        loadTabStatus(tabId).then((result) => {
+            sendResponse({ status: "success", result });
+        });
         return true;
     }
 

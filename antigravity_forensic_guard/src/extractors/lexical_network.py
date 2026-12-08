@@ -173,7 +173,7 @@ class LexicalNetworkExtractor:
         return features
 
     def extract_whois_features(self, registered_domain: str) -> Dict[str, Any]:
-        """Queries WHOIS registration age and expiration duration in days."""
+        """Queries RDAP (primary, Port 443) with WHOIS fallback for registration age and duration."""
         features = {
             "domain_age_days": 365,       # Default fallback
             "registration_duration_days": 365,
@@ -182,6 +182,30 @@ class LexicalNetworkExtractor:
         if not registered_domain:
             return features
 
+        # Primary: RDAP + cached lookup via shared ai_engine/domain_intel.py
+        try:
+            import sys
+            from pathlib import Path
+            ai_engine_dir = str(Path(__file__).resolve().parents[3] / "ai_engine")
+            if ai_engine_dir not in sys.path:
+                sys.path.insert(0, ai_engine_dir)
+            from domain_intel import registration_lookup, _to_utc
+
+            reg = registration_lookup(registered_domain, use_cache=True)
+            if reg.get("status") == "registered":
+                created_dt = _to_utc(reg.get("created"))
+                expires_dt = _to_utc(reg.get("expires"))
+                if created_dt:
+                    now_utc = datetime.now(timezone.utc)
+                    features["domain_age_days"] = max(0, (now_utc - created_dt).days)
+                    features["whois_available"] = 1
+                    if expires_dt:
+                        features["registration_duration_days"] = max(0, (expires_dt - created_dt).days)
+                    return features
+        except Exception:
+            pass
+
+        # Fallback: direct Port 43 python-whois
         try:
             w = whois.whois(registered_domain)
             now = datetime.now()

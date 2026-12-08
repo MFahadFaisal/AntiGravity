@@ -9,7 +9,11 @@ TARGET_BRANDS = [
     "chase", "meta", "instagram", "facebook", "whatsapp", "binance",
     "coinbase", "metamask", "wellsfargo", "bankofamerica", "steam",
     "allegro", "outlook", "yahoo", "icloud", "dropbox", "spotify",
-    "twitter", "x.com", "linkedin", "tiktok", "adobe", "telegram"
+    "twitter", "x.com", "linkedin", "tiktok", "adobe", "telegram",
+    # High-value Turkish banking, e-commerce, telecom & e-gov targets (merged from domain_intel)
+    "trendyol", "hepsiburada", "papara", "enpara", "isbank", "akbank",
+    "ziraat", "yapikredi", "vakifbank", "halkbank", "garantibbva",
+    "turkcell", "vodafone", "edevlet"
 ]
 
 # Legitimate parent domains for the above brands
@@ -41,7 +45,21 @@ LEGIT_BRAND_DOMAINS = {
     "linkedin": ["linkedin.com"],
     "tiktok": ["tiktok.com"],
     "adobe": ["adobe.com"],
-    "telegram": ["telegram.org", "t.me"]
+    "telegram": ["telegram.org", "t.me"],
+    "trendyol": ["trendyol.com"],
+    "hepsiburada": ["hepsiburada.com"],
+    "papara": ["papara.com"],
+    "enpara": ["enpara.com"],
+    "isbank": ["isbank.com.tr"],
+    "akbank": ["akbank.com"],
+    "ziraat": ["ziraatbank.com.tr", "ziraat.com.tr"],
+    "yapikredi": ["yapikredi.com.tr"],
+    "vakifbank": ["vakifbank.com.tr"],
+    "halkbank": ["halkbank.com.tr"],
+    "garantibbva": ["garantibbva.com.tr"],
+    "turkcell": ["turkcell.com.tr"],
+    "vodafone": ["vodafone.com.tr", "vodafone.com"],
+    "edevlet": ["turkiye.gov.tr"]
 }
 
 HIGH_RISK_TLDS = {
@@ -71,7 +89,10 @@ PHISHING_KEYWORDS = [
     "login", "verify", "account", "banking", "secure", "update", "signin",
     "wallet", "support", "confirm", "auth", "password", "service",
     "security", "portal", "admin", "recover", "validation", "authenticate",
-    "billing", "invoice", "suspended", "unusual", "activity", "kyc"
+    "billing", "invoice", "suspended", "unusual", "activity", "kyc",
+    # Turkish phishing triggers (merged from domain_intel)
+    "giris", "dogrula", "odeme", "bedava", "hediye", "kampanya",
+    "fatura", "kargo", "kupon", "cekilis"
 ]
 
 SENSITIVE_DIRECTORIES = {

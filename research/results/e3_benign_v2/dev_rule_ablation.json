@@ -1,0 +1,1900 @@
+{
+  "generated_utc": "2026-12-07T06:37:46.506222+00:00",
+  "dev_sets": {
+    "dev_set_r1": {
+      "n": 155,
+      "configs": {
+        "v1_baseline": {
+          "fp": 15,
+          "fpr": 0.0968,
+          "fps_removed_vs_v1": 0,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [],
+          "flipped_to_fp_pages": []
+        },
+        "only_fix1_brand_title": {
+          "fp": 9,
+          "fpr": 0.0581,
+          "fps_removed_vs_v1": 6,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [
+            "SETR-016-FINA-EN (wise.com)",
+            "SETR-019-COMM-ES (www.mediavida.com)",
+            "SETR-045-EDUC-TR (kimlik.ege.edu.tr)",
+            "SETR-052-EDUC-TR (bys.marmara.edu.tr)",
+            "SETR-116-COMM-ES (www.verkami.com)",
+            "SETR-123-FINA-EN (www.investing.com)"
+          ],
+          "flipped_to_fp_pages": []
+        },
+        "only_fix2_domain_sim": {
+          "fp": 11,
+          "fpr": 0.071,
+          "fps_removed_vs_v1": 4,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [
+            "SETR-027-ECOM-TR (www.idefix.com)",
+            "SETR-083-COMM-EN (login.metafilter.com)",
+            "SETR-095-COMM-EN (meta.discourse.org)",
+            "SETR-139-DEVE-DE (forum.proxmox.com)"
+          ],
+          "flipped_to_fp_pages": []
+        },
+        "only_fix3_urgency": {
+          "fp": 12,
+          "fpr": 0.0774,
+          "fps_removed_vs_v1": 3,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [
+            "SETR-030-GOVE-TR (enabiz.gov.tr)",
+            "SETR-041-FINA-EN (online.lloydsbank.co.uk)",
+            "SETR-124-TELE-EN (voip.ms)"
+          ],
+          "flipped_to_fp_pages": []
+        },
+        "only_fix4_free_host": {
+          "fp": 15,
+          "fpr": 0.0968,
+          "fps_removed_vs_v1": 0,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [],
+          "flipped_to_fp_pages": []
+        },
+        "v2_all_4_fixes": {
+          "fp": 1,
+          "fpr": 0.0065,
+          "fps_removed_vs_v1": 14,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [
+            "SETR-016-FINA-EN (wise.com)",
+            "SETR-019-COMM-ES (www.mediavida.com)",
+            "SETR-027-ECOM-TR (www.idefix.com)",
+            "SETR-030-GOVE-TR (enabiz.gov.tr)",
+            "SETR-041-FINA-EN (online.lloydsbank.co.uk)",
+            "SETR-045-EDUC-TR (kimlik.ege.edu.tr)",
+            "SETR-052-EDUC-TR (bys.marmara.edu.tr)",
+            "SETR-083-COMM-EN (login.metafilter.com)",
+            "SETR-095-COMM-EN (meta.discourse.org)",
+            "SETR-104-DEVE-EN (dashboard.render.com)",
+            "SETR-116-COMM-ES (www.verkami.com)",
+            "SETR-123-FINA-EN (www.investing.com)",
+            "SETR-124-TELE-EN (voip.ms)",
+            "SETR-139-DEVE-DE (forum.proxmox.com)"
+          ],
+          "flipped_to_fp_pages": [],
+          "remaining_fps": [
+            {
+              "page_id": "SETR-025-TRAV-EN",
+              "domain": "www.hilton.com",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 43,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.43,
+                "text_prob": 0.6562,
+                "forensics_score": 0,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [
+                  "expired",
+                  "verify your account",
+                  "temporarily locked"
+                ],
+                "triggers": [
+                  "dom_rule:urgency_v2_hits=['expired', 'verify your account', 'temporarily locked']"
+                ],
+                "categories": [
+                  "urgency_heuristic"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "dev_set_l_all": {
+      "n": 300,
+      "configs": {
+        "v1_baseline": {
+          "fp": 57,
+          "fpr": 0.19,
+          "fps_removed_vs_v1": 0,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [],
+          "flipped_to_fp_pages": []
+        },
+        "only_fix1_brand_title": {
+          "fp": 57,
+          "fpr": 0.19,
+          "fps_removed_vs_v1": 0,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [],
+          "flipped_to_fp_pages": []
+        },
+        "only_fix2_domain_sim": {
+          "fp": 57,
+          "fpr": 0.19,
+          "fps_removed_vs_v1": 0,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [],
+          "flipped_to_fp_pages": []
+        },
+        "only_fix3_urgency": {
+          "fp": 57,
+          "fpr": 0.19,
+          "fps_removed_vs_v1": 0,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [],
+          "flipped_to_fp_pages": []
+        },
+        "only_fix4_free_host": {
+          "fp": 57,
+          "fpr": 0.19,
+          "fps_removed_vs_v1": 0,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [],
+          "flipped_to_fp_pages": []
+        },
+        "v2_all_4_fixes": {
+          "fp": 57,
+          "fpr": 0.19,
+          "fps_removed_vs_v1": 0,
+          "flipped_tn_to_fp_vs_v1": 0,
+          "removed_pages": [],
+          "flipped_to_fp_pages": [],
+          "remaining_fps": [
+            {
+              "page_id": "SETL-TES-SAAS-F2V0",
+              "domain": "projektwerk-f2v0.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 87,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.875,
+                "text_prob": 0.6775,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F2V1",
+              "domain": "gestornube-f2v1.es",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 72,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.72,
+                "text_prob": 0.7327,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F2V2",
+              "domain": "metricboard-f2v2.dev",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 44,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.4483,
+                "text_prob": 0.3267,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F2V3",
+              "domain": "taskloom-f2v3.io",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 2,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.02,
+                "text_prob": 0.2827,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F2V4",
+              "domain": "bulutofis-f2v4.com.tr",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 92,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.92,
+                "text_prob": 0.6262,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F4V0",
+              "domain": "metricboard-f4v0.dev",
+              "decision": {
+                "pred": 1,
+                "score": 97,
+                "url_score": 97,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.975,
+                "text_prob": 0.3267,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F4V1",
+              "domain": "taskloom-f4v1.io",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 63,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.63,
+                "text_prob": 0.2827,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F4V2",
+              "domain": "bulutofis-f4v2.com.tr",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 61,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.61,
+                "text_prob": 0.6262,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F4V3",
+              "domain": "projektwerk-f4v3.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 18,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.1833,
+                "text_prob": 0.6775,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SAAS-F4V4",
+              "domain": "gestornube-f4v4.es",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 78,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.7827,
+                "text_prob": 0.7327,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F2V0",
+              "domain": "hs-bergstadt-f2v0.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 93,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.935,
+                "text_prob": 0.5046,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F2V1",
+              "domain": "uni-sierranevada-f2v1.es",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 80,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.8033,
+                "text_prob": 0.7234,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F2V2",
+              "domain": "lakesidetech-f2v2.edu",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 38,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.38,
+                "text_prob": 0.2099,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F2V3",
+              "domain": "northfield-state-f2v3.edu",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 42,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.42,
+                "text_prob": 0.0821,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F2V4",
+              "domain": "egebilim-obs-f2v4.edu.tr",
+              "decision": {
+                "pred": 1,
+                "score": 100,
+                "url_score": 100,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 1.0,
+                "text_prob": 0.3191,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F4V0",
+              "domain": "lakesidetech-f4v0.edu",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 79,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.795,
+                "text_prob": 0.2099,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F4V1",
+              "domain": "northfield-state-f4v1.edu",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 65,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.655,
+                "text_prob": 0.0821,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F4V2",
+              "domain": "egebilim-obs-f4v2.edu.tr",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 68,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.68,
+                "text_prob": 0.3191,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F4V3",
+              "domain": "hs-bergstadt-f4v3.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 49,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.4926,
+                "text_prob": 0.5046,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-UNIV-F4V4",
+              "domain": "uni-sierranevada-f4v4.es",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 93,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.934,
+                "text_prob": 0.7234,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-ECOM-F1V2",
+              "domain": "artesaniaiberica-f1v2.es",
+              "decision": {
+                "pred": 1,
+                "score": 86,
+                "url_score": 51,
+                "text_score": 86,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.5108,
+                "text_prob": 0.8604,
+                "forensics_score": 0,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": true,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.860>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TEM-GOVE-F0V3",
+              "domain": "valleverde-ciudad-f0v3.es",
+              "decision": {
+                "pred": 1,
+                "score": 86,
+                "url_score": 52,
+                "text_score": 86,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.5275,
+                "text_prob": 0.8627,
+                "forensics_score": 5,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.863>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-GOVE-F1V2",
+              "domain": "valleverde-ciudad-f1v2.es",
+              "decision": {
+                "pred": 1,
+                "score": 87,
+                "url_score": 40,
+                "text_score": 87,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.4033,
+                "text_prob": 0.8716,
+                "forensics_score": 5,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.872>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-GOVE-F2V1",
+              "domain": "valleverde-ciudad-f2v1.es",
+              "decision": {
+                "pred": 1,
+                "score": 86,
+                "url_score": 82,
+                "text_score": 86,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.8233,
+                "text_prob": 0.8627,
+                "forensics_score": 5,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.863>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-GOVE-F3V0",
+              "domain": "valleverde-ciudad-f3v0.es",
+              "decision": {
+                "pred": 1,
+                "score": 91,
+                "url_score": 91,
+                "text_score": 86,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.915,
+                "text_prob": 0.8627,
+                "forensics_score": 5,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.863>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-GOVE-F4V4",
+              "domain": "valleverde-ciudad-f4v4.es",
+              "decision": {
+                "pred": 1,
+                "score": 92,
+                "url_score": 92,
+                "text_score": 86,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.9233,
+                "text_prob": 0.8627,
+                "forensics_score": 5,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.863>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TEM-SSO_-F0V0",
+              "domain": "vanguardia-logistics-f0v0.com",
+              "decision": {
+                "pred": 1,
+                "score": 99,
+                "url_score": 99,
+                "text_score": 92,
+                "forensics_score": 13
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.99,
+                "text_prob": 0.9225,
+                "forensics_score": 13,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form",
+                  "text_model:prob=0.923>=0.85"
+                ],
+                "categories": [
+                  "form_action",
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TEM-SSO_-F0V1",
+              "domain": "silverpine-arch-f0v1.com",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 76,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.7667,
+                "text_prob": 0.4957,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TEM-SSO_-F0V2",
+              "domain": "marmaralojistik-f0v2.com.tr",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 65,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.65,
+                "text_prob": 0.6262,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TEM-SSO_-F0V3",
+              "domain": "bavaria-maschinen-f0v3.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 49,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.49,
+                "text_prob": 0.5949,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TEM-SSO_-F0V4",
+              "domain": "redwood-biolabs-f0v4.org",
+              "decision": {
+                "pred": 1,
+                "score": 98,
+                "url_score": 98,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.98,
+                "text_prob": 0.1176,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F1V0",
+              "domain": "silverpine-arch-f1v0.com",
+              "decision": {
+                "pred": 1,
+                "score": 97,
+                "url_score": 97,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.975,
+                "text_prob": 0.5007,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F1V1",
+              "domain": "marmaralojistik-f1v1.com.tr",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 85,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.85,
+                "text_prob": 0.6262,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F1V2",
+              "domain": "bavaria-maschinen-f1v2.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 50,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.5,
+                "text_prob": 0.6168,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F1V3",
+              "domain": "redwood-biolabs-f1v3.org",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 46,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.4633,
+                "text_prob": 0.1523,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F1V4",
+              "domain": "vanguardia-logistics-f1v4.com",
+              "decision": {
+                "pred": 1,
+                "score": 99,
+                "url_score": 99,
+                "text_score": 91,
+                "forensics_score": 13
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.99,
+                "text_prob": 0.9133,
+                "forensics_score": 13,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form",
+                  "text_model:prob=0.913>=0.85"
+                ],
+                "categories": [
+                  "form_action",
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F2V0",
+              "domain": "marmaralojistik-f2v0.com.tr",
+              "decision": {
+                "pred": 1,
+                "score": 100,
+                "url_score": 100,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 1.0,
+                "text_prob": 0.6262,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F2V1",
+              "domain": "bavaria-maschinen-f2v1.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 68,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.685,
+                "text_prob": 0.5949,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F2V2",
+              "domain": "redwood-biolabs-f2v2.org",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 49,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.49,
+                "text_prob": 0.1176,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F2V3",
+              "domain": "vanguardia-logistics-f2v3.com",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 50,
+                "text_score": 92,
+                "forensics_score": 13
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.5075,
+                "text_prob": 0.9225,
+                "forensics_score": 13,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form",
+                  "text_model:prob=0.923>=0.85"
+                ],
+                "categories": [
+                  "form_action",
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F2V4",
+              "domain": "silverpine-arch-f2v4.com",
+              "decision": {
+                "pred": 1,
+                "score": 97,
+                "url_score": 97,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.975,
+                "text_prob": 0.4957,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F3V0",
+              "domain": "bavaria-maschinen-f3v0.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 90,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.905,
+                "text_prob": 0.5949,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F3V1",
+              "domain": "redwood-biolabs-f3v1.org",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 79,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.7917,
+                "text_prob": 0.1176,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F3V2",
+              "domain": "vanguardia-logistics-f3v2.com",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 51,
+                "text_score": 92,
+                "forensics_score": 13
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.51,
+                "text_prob": 0.9225,
+                "forensics_score": 13,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form",
+                  "text_model:prob=0.923>=0.85"
+                ],
+                "categories": [
+                  "form_action",
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F3V3",
+              "domain": "silverpine-arch-f3v3.com",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 44,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.4467,
+                "text_prob": 0.4957,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F3V4",
+              "domain": "marmaralojistik-f3v4.com.tr",
+              "decision": {
+                "pred": 1,
+                "score": 99,
+                "url_score": 99,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.99,
+                "text_prob": 0.6262,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F4V0",
+              "domain": "redwood-biolabs-f4v0.org",
+              "decision": {
+                "pred": 1,
+                "score": 96,
+                "url_score": 96,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.9633,
+                "text_prob": 0.1176,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F4V1",
+              "domain": "vanguardia-logistics-f4v1.com",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 76,
+                "text_score": 92,
+                "forensics_score": 13
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.7667,
+                "text_prob": 0.9225,
+                "forensics_score": 13,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form",
+                  "text_model:prob=0.923>=0.85"
+                ],
+                "categories": [
+                  "form_action",
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F4V2",
+              "domain": "silverpine-arch-f4v2.com",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 46,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.46,
+                "text_prob": 0.4957,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F4V3",
+              "domain": "marmaralojistik-f4v3.com.tr",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 65,
+                "text_score": 90,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.65,
+                "text_prob": 0.6262,
+                "forensics_score": 0,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-SSO_-F4V4",
+              "domain": "bavaria-maschinen-f4v4.de",
+              "decision": {
+                "pred": 1,
+                "score": 95,
+                "url_score": 93,
+                "text_score": 90,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.9373,
+                "text_prob": 0.5949,
+                "forensics_score": 5,
+                "external_form_action": true,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "dom_rule:external_form_action_with_credential_form"
+                ],
+                "categories": [
+                  "form_action"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TEM-MFA_-F0V3",
+              "domain": "nominafacil-f0v3.es",
+              "decision": {
+                "pred": 1,
+                "score": 86,
+                "url_score": 21,
+                "text_score": 86,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.2175,
+                "text_prob": 0.8627,
+                "forensics_score": 0,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.863>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-MFA_-F1V2",
+              "domain": "nominafacil-f1v2.es",
+              "decision": {
+                "pred": 1,
+                "score": 87,
+                "url_score": 38,
+                "text_score": 87,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.38,
+                "text_prob": 0.8716,
+                "forensics_score": 0,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.872>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-MFA_-F2V1",
+              "domain": "nominafacil-f2v1.es",
+              "decision": {
+                "pred": 1,
+                "score": 86,
+                "url_score": 54,
+                "text_score": 86,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.5483,
+                "text_prob": 0.8627,
+                "forensics_score": 0,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.863>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-MFA_-F3V0",
+              "domain": "nominafacil-f3v0.es",
+              "decision": {
+                "pred": 1,
+                "score": 94,
+                "url_score": 94,
+                "text_score": 86,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.945,
+                "text_prob": 0.8627,
+                "forensics_score": 0,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.863>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-MFA_-F4V4",
+              "domain": "nominafacil-f4v4.es",
+              "decision": {
+                "pred": 1,
+                "score": 94,
+                "url_score": 94,
+                "text_score": 86,
+                "forensics_score": 0
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.94,
+                "text_prob": 0.8627,
+                "forensics_score": 0,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.863>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            },
+            {
+              "page_id": "SETL-TES-MULT-F1V2",
+              "domain": "aulavirtual-sur-f1v2.es",
+              "decision": {
+                "pred": 1,
+                "score": 85,
+                "url_score": 38,
+                "text_score": 85,
+                "forensics_score": 5
+              },
+              "diagnostic": {
+                "allowlisted_safe_domain": false,
+                "url_prob": 0.3867,
+                "text_prob": 0.8521,
+                "forensics_score": 5,
+                "external_form_action": false,
+                "has_password_field": true,
+                "has_credit_card_field": false,
+                "title_brand_mismatch": false,
+                "brand_spoof": false,
+                "free_host": false,
+                "urgency_hits": [],
+                "triggers": [
+                  "text_model:prob=0.852>=0.85"
+                ],
+                "categories": [
+                  "text_model"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -9,7 +9,28 @@ node_modules/
 *.log
 .DS_Store
 *.DS_Store
+~$*
 ai_engine/datasets/CEAS_08.csv
 sync_metrics.json
 catboost_info/
 .agents/
+
+# Local duplicate workspace & caches
+taha ai engine/
+ai_engine/domain_intel_cache.json
+antigravity_forensic_guard/data/forensic_cases/CASE_20261201_*
+
+# Large raw captures, unpacked archives & frozen review ZIPs (kept locally / GitHub Releases)
+cloaktrace_ai_*review_bundle.zip
+research/results/*/cloaktrace_ai_*review_bundle.zip
+research/results/*/evidence_cases/
+research/results/*/screenshots/
+research/results/*/html/
+research/results/*/dom/
+research/results/*/sampled_sealed_cases/
+research/results/*/sample_sealed_cases/
+research/results/*/rdap_raw/
+
+# Generated local previews & unpacked Overleaf mirror
+presentation/previews/
+paper/cloaktrace_ai_ieee_overleaf/

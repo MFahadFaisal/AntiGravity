@@ -1,0 +1,614 @@
+{
+  "experiment_metadata": {
+    "generated_utc": "2026-12-06T10:41:08.356654+00:00",
+    "scenario_mode": "stratified",
+    "unique_scenarios": 48,
+    "trials": 2,
+    "paired_observations": 96,
+    "seed": 42,
+    "browser_version": "Chrome/159.0.8154.6",
+    "extension_id": "nablbaococllpajehopdlgnnfokijled",
+    "order_counts": {
+      "chrome_first": 48,
+      "crawler_first": 48
+    },
+    "screenshot_sources": {
+      "mv3_captureVisibleTab": 72,
+      "cdp_page_screenshot": 24
+    },
+    "environment": {
+      "os": "Darwin 27.0.0",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": "8",
+      "python_version": "3.14.6",
+      "scikit_learn_version": "1.9.0",
+      "onnxruntime_version": "1.31.1",
+      "pandas_version": "3.0.5",
+      "numpy_version": "2.4.6"
+    }
+  },
+  "overall_fair_visit1": {
+    "chrome_mv3": {
+      "n": 96,
+      "accuracy": 0.875,
+      "accuracy_ci95": [
+        0.7941,
+        0.927
+      ],
+      "precision": 1.0,
+      "recall": 0.8333,
+      "recall_ci95": [
+        0.7309,
+        0.902
+      ],
+      "f1": 0.9091,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.138
+      ],
+      "tp": 60,
+      "tn": 24,
+      "fp": 0,
+      "fn": 12,
+      "n_phishing": 72,
+      "n_benign_login": 12,
+      "payload_capture_rate": 0.7222,
+      "payload_capture_ci95": [
+        0.6095,
+        0.8124
+      ],
+      "dom_structural_similarity_mean": 0.7803,
+      "dom_structural_similarity_std": 0.3545,
+      "form_capture_accuracy": 0.7222,
+      "form_capture_ci95": [
+        0.6095,
+        0.8124
+      ],
+      "screenshot_consistency_rate": 1.0,
+      "benign_login_fpr": 0.0,
+      "benign_login_fpr_ci95": [
+        0.0,
+        0.2425
+      ],
+      "benign_login_fp_fraction": "0/12",
+      "evidence_integrity_rate": 1.0,
+      "extension_delivery_rate": 1.0,
+      "latency_ms": {
+        "n": 96,
+        "mean_ms": 2037.984,
+        "std_ms": 3746.83,
+        "p50_ms": 364.928,
+        "p95_ms": 10384.215,
+        "p99_ms": 10453.95,
+        "min_ms": 331.605,
+        "max_ms": 10967.409
+      }
+    },
+    "http_crawler": {
+      "n": 96,
+      "accuracy": 0.6875,
+      "accuracy_ci95": [
+        0.5891,
+        0.7715
+      ],
+      "precision": 1.0,
+      "recall": 0.5833,
+      "recall_ci95": [
+        0.4681,
+        0.6901
+      ],
+      "f1": 0.7368,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.138
+      ],
+      "tp": 42,
+      "tn": 24,
+      "fp": 0,
+      "fn": 30,
+      "n_phishing": 72,
+      "n_benign_login": 12,
+      "payload_capture_rate": 0.3056,
+      "payload_capture_ci95": [
+        0.2113,
+        0.4195
+      ],
+      "dom_structural_similarity_mean": 0.434,
+      "dom_structural_similarity_std": 0.3781,
+      "form_capture_accuracy": 0.3056,
+      "form_capture_ci95": [
+        0.2113,
+        0.4195
+      ],
+      "screenshot_consistency_rate": 0.0,
+      "benign_login_fpr": 0.0,
+      "benign_login_fpr_ci95": [
+        0.0,
+        0.2425
+      ],
+      "benign_login_fp_fraction": "0/12",
+      "evidence_integrity_rate": 1.0,
+      "extension_delivery_rate": 1.0,
+      "latency_ms": {
+        "n": 96,
+        "mean_ms": 7.133,
+        "std_ms": 3.972,
+        "p50_ms": 6.806,
+        "p95_ms": 9.766,
+        "p99_ms": 12.395,
+        "min_ms": 0.938,
+        "max_ms": 40.825
+      }
+    },
+    "mcnemar_detection": {
+      "b_a_only_correct": 0,
+      "c_b_only_correct": 18,
+      "discordant_pairs": 18,
+      "p_value": 8e-06
+    },
+    "mcnemar_fidelity": {
+      "b_a_only_correct": 0,
+      "c_b_only_correct": 30,
+      "discordant_pairs": 30,
+      "p_value": 0.0
+    }
+  },
+  "per_cloaking_mechanism": {
+    "none": {
+      "n_observations": 12,
+      "chrome_recall": 1.0,
+      "chrome_recall_ci95": [
+        0.7575,
+        1.0
+      ],
+      "crawler_recall": 1.0,
+      "crawler_recall_ci95": [
+        0.7575,
+        1.0
+      ],
+      "chrome_payload_capture": 1.0,
+      "chrome_payload_ci95": [
+        0.7575,
+        1.0
+      ],
+      "crawler_payload_capture": 1.0,
+      "crawler_payload_ci95": [
+        0.7575,
+        1.0
+      ],
+      "chrome_form_accuracy": 1.0,
+      "crawler_form_accuracy": 1.0,
+      "chrome_dom_similarity": 1.0,
+      "crawler_dom_similarity": 1.0,
+      "mcnemar_detection_p": 1.0,
+      "mcnemar_fidelity_p": 1.0
+    },
+    "ua_cloak": {
+      "n_observations": 10,
+      "chrome_recall": 0.4,
+      "chrome_recall_ci95": [
+        0.1682,
+        0.6873
+      ],
+      "crawler_recall": 0.4,
+      "crawler_recall_ci95": [
+        0.1682,
+        0.6873
+      ],
+      "chrome_payload_capture": 0.0,
+      "chrome_payload_ci95": [
+        0.0,
+        0.2775
+      ],
+      "crawler_payload_capture": 0.0,
+      "crawler_payload_ci95": [
+        0.0,
+        0.2775
+      ],
+      "chrome_form_accuracy": 0.0,
+      "crawler_form_accuracy": 0.0,
+      "chrome_dom_similarity": 0.2091,
+      "crawler_dom_similarity": 0.2091,
+      "mcnemar_detection_p": 1.0,
+      "mcnemar_fidelity_p": 1.0
+    },
+    "referer_cloak": {
+      "n_observations": 10,
+      "chrome_recall": 1.0,
+      "chrome_recall_ci95": [
+        0.7225,
+        1.0
+      ],
+      "crawler_recall": 0.4,
+      "crawler_recall_ci95": [
+        0.1682,
+        0.6873
+      ],
+      "chrome_payload_capture": 1.0,
+      "chrome_payload_ci95": [
+        0.7225,
+        1.0
+      ],
+      "crawler_payload_capture": 0.0,
+      "crawler_payload_ci95": [
+        0.0,
+        0.2775
+      ],
+      "chrome_form_accuracy": 1.0,
+      "crawler_form_accuracy": 0.0,
+      "chrome_dom_similarity": 1.0,
+      "crawler_dom_similarity": 0.2091,
+      "mcnemar_detection_p": 0.03125,
+      "mcnemar_fidelity_p": 0.001953
+    },
+    "js_cloak": {
+      "n_observations": 10,
+      "chrome_recall": 1.0,
+      "chrome_recall_ci95": [
+        0.7225,
+        1.0
+      ],
+      "crawler_recall": 0.4,
+      "crawler_recall_ci95": [
+        0.1682,
+        0.6873
+      ],
+      "chrome_payload_capture": 1.0,
+      "chrome_payload_ci95": [
+        0.7225,
+        1.0
+      ],
+      "crawler_payload_capture": 0.0,
+      "crawler_payload_ci95": [
+        0.0,
+        0.2775
+      ],
+      "chrome_form_accuracy": 1.0,
+      "crawler_form_accuracy": 0.0,
+      "chrome_dom_similarity": 1.0,
+      "crawler_dom_similarity": 0.0886,
+      "mcnemar_detection_p": 0.03125,
+      "mcnemar_fidelity_p": 0.001953
+    },
+    "header_cloak": {
+      "n_observations": 10,
+      "chrome_recall": 1.0,
+      "chrome_recall_ci95": [
+        0.7225,
+        1.0
+      ],
+      "crawler_recall": 0.4,
+      "crawler_recall_ci95": [
+        0.1682,
+        0.6873
+      ],
+      "chrome_payload_capture": 1.0,
+      "chrome_payload_ci95": [
+        0.7225,
+        1.0
+      ],
+      "crawler_payload_capture": 0.0,
+      "crawler_payload_ci95": [
+        0.0,
+        0.2775
+      ],
+      "chrome_form_accuracy": 1.0,
+      "crawler_form_accuracy": 0.0,
+      "chrome_dom_similarity": 1.0,
+      "crawler_dom_similarity": 0.2091,
+      "mcnemar_detection_p": 0.03125,
+      "mcnemar_fidelity_p": 0.001953
+    },
+    "ephemeral_cloak": {
+      "n_observations": 10,
+      "chrome_recall": 1.0,
+      "chrome_recall_ci95": [
+        0.7225,
+        1.0
+      ],
+      "crawler_recall": 1.0,
+      "crawler_recall_ci95": [
+        0.7225,
+        1.0
+      ],
+      "chrome_payload_capture": 1.0,
+      "chrome_payload_ci95": [
+        0.7225,
+        1.0
+      ],
+      "crawler_payload_capture": 1.0,
+      "crawler_payload_ci95": [
+        0.7225,
+        1.0
+      ],
+      "chrome_form_accuracy": 1.0,
+      "crawler_form_accuracy": 1.0,
+      "chrome_dom_similarity": 1.0,
+      "crawler_dom_similarity": 1.0,
+      "mcnemar_detection_p": 1.0,
+      "mcnemar_fidelity_p": 1.0
+    },
+    "multi_cloak": {
+      "n_observations": 10,
+      "chrome_recall": 0.4,
+      "chrome_recall_ci95": [
+        0.1682,
+        0.6873
+      ],
+      "crawler_recall": 0.4,
+      "crawler_recall_ci95": [
+        0.1682,
+        0.6873
+      ],
+      "chrome_payload_capture": 0.0,
+      "chrome_payload_ci95": [
+        0.0,
+        0.2775
+      ],
+      "crawler_payload_capture": 0.0,
+      "crawler_payload_ci95": [
+        0.0,
+        0.2775
+      ],
+      "chrome_form_accuracy": 0.0,
+      "crawler_form_accuracy": 0.0,
+      "chrome_dom_similarity": 0.2091,
+      "crawler_dom_similarity": 0.2091,
+      "mcnemar_detection_p": 1.0,
+      "mcnemar_fidelity_p": 1.0
+    }
+  },
+  "by_split": {
+    "benchmark": {
+      "chrome_mv3": {
+        "n": 60,
+        "accuracy": 0.9333,
+        "accuracy_ci95": [
+          0.8407,
+          0.9738
+        ],
+        "precision": 1.0,
+        "recall": 0.9091,
+        "recall_ci95": [
+          0.7884,
+          0.9641
+        ],
+        "f1": 0.9524,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1936
+        ],
+        "tp": 40,
+        "tn": 16,
+        "fp": 0,
+        "fn": 4,
+        "n_phishing": 44,
+        "n_benign_login": 8,
+        "payload_capture_rate": 0.7273,
+        "payload_capture_ci95": [
+          0.5815,
+          0.8365
+        ],
+        "dom_structural_similarity_mean": 0.7853,
+        "dom_structural_similarity_std": 0.3509,
+        "form_capture_accuracy": 0.7273,
+        "form_capture_ci95": [
+          0.5815,
+          0.8365
+        ],
+        "screenshot_consistency_rate": 1.0,
+        "benign_login_fpr": 0.0,
+        "benign_login_fpr_ci95": [
+          0.0,
+          0.3244
+        ],
+        "benign_login_fp_fraction": "0/8",
+        "evidence_integrity_rate": 1.0,
+        "extension_delivery_rate": 1.0,
+        "latency_ms": {
+          "n": 60,
+          "mean_ms": 2042.082,
+          "std_ms": 3754.07,
+          "p50_ms": 363.679,
+          "p95_ms": 10377.776,
+          "p99_ms": 10638.729,
+          "min_ms": 333.047,
+          "max_ms": 10967.409
+        }
+      },
+      "http_crawler": {
+        "n": 60,
+        "accuracy": 0.8333,
+        "accuracy_ci95": [
+          0.7197,
+          0.9069
+        ],
+        "precision": 1.0,
+        "recall": 0.7727,
+        "recall_ci95": [
+          0.6301,
+          0.8716
+        ],
+        "f1": 0.8718,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1936
+        ],
+        "tp": 34,
+        "tn": 16,
+        "fp": 0,
+        "fn": 10,
+        "n_phishing": 44,
+        "n_benign_login": 8,
+        "payload_capture_rate": 0.3182,
+        "payload_capture_ci95": [
+          0.2,
+          0.4656
+        ],
+        "dom_structural_similarity_mean": 0.4465,
+        "dom_structural_similarity_std": 0.3807,
+        "form_capture_accuracy": 0.3182,
+        "form_capture_ci95": [
+          0.2,
+          0.4656
+        ],
+        "screenshot_consistency_rate": 0.0,
+        "benign_login_fpr": 0.0,
+        "benign_login_fpr_ci95": [
+          0.0,
+          0.3244
+        ],
+        "benign_login_fp_fraction": "0/8",
+        "evidence_integrity_rate": 1.0,
+        "extension_delivery_rate": 1.0,
+        "latency_ms": {
+          "n": 60,
+          "mean_ms": 7.035,
+          "std_ms": 4.752,
+          "p50_ms": 6.558,
+          "p95_ms": 9.064,
+          "p99_ms": 22.477,
+          "min_ms": 1.081,
+          "max_ms": 40.825
+        }
+      }
+    },
+    "holdout": {
+      "chrome_mv3": {
+        "n": 36,
+        "accuracy": 0.7778,
+        "accuracy_ci95": [
+          0.6192,
+          0.8828
+        ],
+        "precision": 1.0,
+        "recall": 0.7143,
+        "recall_ci95": [
+          0.5294,
+          0.8475
+        ],
+        "f1": 0.8333,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.3244
+        ],
+        "tp": 20,
+        "tn": 8,
+        "fp": 0,
+        "fn": 8,
+        "n_phishing": 28,
+        "n_benign_login": 4,
+        "payload_capture_rate": 0.7143,
+        "payload_capture_ci95": [
+          0.5294,
+          0.8475
+        ],
+        "dom_structural_similarity_mean": 0.7725,
+        "dom_structural_similarity_std": 0.36,
+        "form_capture_accuracy": 0.7143,
+        "form_capture_ci95": [
+          0.5294,
+          0.8475
+        ],
+        "screenshot_consistency_rate": 1.0,
+        "benign_login_fpr": 0.0,
+        "benign_login_fpr_ci95": [
+          0.0,
+          0.4899
+        ],
+        "benign_login_fp_fraction": "0/4",
+        "evidence_integrity_rate": 1.0,
+        "extension_delivery_rate": 1.0,
+        "latency_ms": {
+          "n": 36,
+          "mean_ms": 2031.153,
+          "std_ms": 3734.721,
+          "p50_ms": 365.952,
+          "p95_ms": 10386.374,
+          "p99_ms": 10419.196,
+          "min_ms": 331.605,
+          "max_ms": 10426.926
+        }
+      },
+      "http_crawler": {
+        "n": 36,
+        "accuracy": 0.4444,
+        "accuracy_ci95": [
+          0.2954,
+          0.6042
+        ],
+        "precision": 1.0,
+        "recall": 0.2857,
+        "recall_ci95": [
+          0.1525,
+          0.4706
+        ],
+        "f1": 0.4444,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.3244
+        ],
+        "tp": 8,
+        "tn": 8,
+        "fp": 0,
+        "fn": 20,
+        "n_phishing": 28,
+        "n_benign_login": 4,
+        "payload_capture_rate": 0.2857,
+        "payload_capture_ci95": [
+          0.1525,
+          0.4706
+        ],
+        "dom_structural_similarity_mean": 0.4143,
+        "dom_structural_similarity_std": 0.3732,
+        "form_capture_accuracy": 0.2857,
+        "form_capture_ci95": [
+          0.1525,
+          0.4706
+        ],
+        "screenshot_consistency_rate": 0.0,
+        "benign_login_fpr": 0.0,
+        "benign_login_fpr_ci95": [
+          0.0,
+          0.4899
+        ],
+        "benign_login_fp_fraction": "0/4",
+        "evidence_integrity_rate": 1.0,
+        "extension_delivery_rate": 1.0,
+        "latency_ms": {
+          "n": 36,
+          "mean_ms": 7.297,
+          "std_ms": 2.1,
+          "p50_ms": 7.293,
+          "p95_ms": 10.194,
+          "p99_ms": 10.684,
+          "min_ms": 0.938,
+          "max_ms": 10.899
+        }
+      }
+    }
+  },
+  "ephemeral_post_visit_recrawl": {
+    "n_ephemeral_observations": 20,
+    "visit1_browser_capture_rate": 0.5,
+    "visit1_ci95": [
+      0.2993,
+      0.7007
+    ],
+    "visit2_recrawl_capture_rate": 0.0,
+    "visit2_ci95": [
+      0.0,
+      0.1611
+    ],
+    "visit1_evidence_valid_rate": 1.0,
+    "visit2_evidence_valid_rate": 1.0,
+    "mcnemar_p": 0.001953
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "rdap_query_window": {
+    "start_utc": "2026-12-06T11:31:56.842484+00:00",
+    "end_utc": "2026-12-06T11:33:44.766942+00:00",
+    "elapsed_sec": 107.93
+  },
+  "total_domains_queried": 500,
+  "total_retries": 45,
+  "domains_with_retries": 36,
+  "outcomes_overall": {
+    "success": 431,
+    "unsupported_tld": 54,
+    "not_registered": 13,
+    "http_error": 1,
+    "rate_limited": 1
+  },
+  "outcomes_by_class": {
+    "legitimate": {
+      "success": 214,
+      "unsupported_tld": 36
+    },
+    "phishing": {
+      "success": 217,
+      "unsupported_tld": 18,
+      "not_registered": 13,
+      "http_error": 1,
+      "rate_limited": 1
+    }
+  },
+  "achieved_age_composition_observed_rdap": {
+    "legitimate_observed_n": 214,
+    "legitimate_registered_within_12m_n": 101,
+    "legitimate_registered_within_12m_share": 0.472,
+    "phishing_observed_n": 217,
+    "phishing_older_than_3yr_n": 64,
+    "phishing_older_than_3yr_share": 0.2949,
+    "test_set_legitimate_observed_n": 83,
+    "test_set_legitimate_within_12m_n": 44,
+    "test_set_phishing_observed_n": 95,
+    "test_set_phishing_older_than_3yr_n": 11
+  }
+}

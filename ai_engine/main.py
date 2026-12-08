@@ -33,7 +33,15 @@ from siem_exporter import dispatch_siem_event, format_cef_event
 from takedown_generator import generate_takedown_notice
 from dns_sinkhole import DNSSinkholeServer
 
-app = FastAPI(title="AntiGravity SOC - Real-Time Zero-Trust AI Engine", version="2.0.0")
+# Deep Domain Forensics Engine (RDAP / WHOIS / DNS / TLS / Brand Typosquatting)
+try:
+    from domain_intel import analyze_domain_deep, extract_host, registrable_domain, lexical_signals, DomainReport
+    DOMAIN_INTEL_READY = True
+except ImportError as e:
+    print(f"[!] UYARI: domain_intel.py modülü yüklenemedi. Derin istihbarat devre dışı! Hata: {e}")
+    DOMAIN_INTEL_READY = False
+
+app = FastAPI(title="AntiGravity SOC - Real-Time Zero-Trust AI Engine", version="2.6.0")
 
 ALLOWED_ORIGIN_RE = re.compile(r"^(chrome-extension://[a-z]{32}|https?://(127\.0\.0\.1|localhost)(:\d+)?)$")
 
@@ -56,6 +64,7 @@ async def origin_guard(request: Request, call_next):
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(BASE_DIR, "antigravity_logs.db")
 MODEL_FILE = os.path.join(BASE_DIR, "antigravity_url_model.pkl")
+TEXT_MODEL_FILE = os.path.join(BASE_DIR, "antigravity_text_model.pkl")
 EVIDENCE_LIMIT = 150_000
 
 # ------------------------------------------------------------------
@@ -120,6 +129,8 @@ def init_db():
         cols = [row["name"] for row in conn.execute("PRAGMA table_info(logs)").fetchall()]
         if "evidence" not in cols:
             conn.execute("ALTER TABLE logs ADD COLUMN evidence TEXT")
+        if "forensics" not in cols:
+            conn.execute("ALTER TABLE logs ADD COLUMN forensics TEXT")
 
         conn.execute("""
             CREATE TABLE IF NOT EXISTS whitelist (
@@ -142,6 +153,13 @@ def init_db():
             CREATE TABLE IF NOT EXISTS settings (
                 key TEXT PRIMARY KEY,
                 value TEXT
+            )
+        """)
+
+        # Automatic log rotation: retain latest 5,000 operational entries
+        conn.execute("""
+            DELETE FROM logs WHERE id NOT IN (
+                SELECT id FROM logs ORDER BY id DESC LIMIT 5000
             )
         """)
 
@@ -175,7 +193,7 @@ def set_setting(key: str, value: str):
 
 LOG_COLUMNS = (
     "id, timestamp, time, date, url, domain, action, reason, target_url, details, detector, "
-    "created_at, source, url_score, text_score, status, "
+    "created_at, source, url_score, text_score, status, forensics, "
     "(evidence IS NOT NULL AND evidence != '') AS has_evidence"
 )
 
@@ -184,13 +202,13 @@ def save_log_to_db(log: dict) -> int:
         cursor = conn.execute("""
             INSERT INTO logs (
                 timestamp, time, date, url, domain, action, reason,
-                target_url, details, detector, created_at, source, url_score, text_score, status, evidence
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                target_url, details, detector, created_at, source, url_score, text_score, status, evidence, forensics
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             log["timestamp"], log["time"], log["date"], log["url"], log["domain"],
             log["action"], log["reason"], log["target_url"], log["details"],
             log["detector"], log["created_at"], log["source"], log["url_score"],
-            log["text_score"], log["status"], log.get("evidence")
+            log["text_score"], log["status"], log.get("evidence"), log.get("forensics")
         ))
         log_id = cursor.lastrowid
     return log_id
@@ -207,9 +225,9 @@ def get_stats_from_db():
     return total, total - blocked, blocked
 
 # ------------------------------------------------------------------
-# MODEL YÜKLEME (Modern 22-Özellikli Random Forest)
+# MODEL YÜKLEME (Modern 32-Özellikli Random Forest + NLP Metin Modeli)
 # ------------------------------------------------------------------
-print("[*] AntiGravity 2.0 AI Motoru Başlatılıyor...")
+print("[*] AntiGravity 2.6 AI Motoru Başlatılıyor...")
 url_model = None
 try:
     if os.path.exists(MODEL_FILE):
@@ -225,6 +243,15 @@ try:
 except Exception as e:
     print(f"[!] HATA: Model yüklenemedi! {e}")
     url_model = None
+
+text_model = None
+try:
+    if os.path.exists(TEXT_MODEL_FILE):
+        text_model = joblib.load(TEXT_MODEL_FILE)
+        print("[✓] NLP Metin Analiz Pipeline Modeli Başarıyla Yüklendi.")
+except Exception as e:
+    print(f"[!] UYARI: NLP Metin Modeli yüklenemedi: {e}")
+    text_model = None
 
 class TrafficData(BaseModel):
     url: str = ""
@@ -255,6 +282,11 @@ class SiemSettings(BaseModel):
     siem_syslog_port: str = "514"
     siem_syslog_proto: str = "UDP"
     siem_enabled: bool = True
+
+class ForensicsRequest(BaseModel):
+    target: str
+    tls: bool = False
+    use_cache: bool = False
 
 async def dispatch_webhook_alerts(log_entry: dict):
     """Dispatches real-time incident alerts to Discord, Slack, and Telegram."""
@@ -334,7 +366,8 @@ OSINT_CACHE = {}
 SYSTEM_SAFE_DOMAINS = (
     "google.com", "gemini.google.com", "youtube.com", "gstatic.com",
     "googleapis.com", "openai.com", "chatgpt.com", "github.com",
-    "microsoft.com", "apple.com", "127.0.0.1", "localhost"
+    "microsoft.com", "apple.com", "127.0.0.1", "localhost",
+    "sozcu.com.tr", "hurriyet.com.tr", "milliyet.com.tr", "haberturk.com", "trt.gov.tr"
 )
 
 def is_system_safe(domain: str) -> bool:
@@ -552,8 +585,12 @@ async def gatekeeper_decision(data: TrafficData):
     osint_result = {"is_scam": False, "details": ""}
     phishing_found = False
     ai_confidence = 0.0
+    text_score = 0
+    forensics_json = None
+    forensics_score = 0
+    forensics_level = "LOW"
 
-    # 3. Model Prediction (Trained on Modern 22 Lexical Features)
+    # 3. Model Prediction (32-D URL Random Forest + NLP Text Pipeline + Deep Domain Forensics)
     if is_system_safe(domain):
         phishing_found = False
     else:
@@ -569,12 +606,64 @@ async def gatekeeper_decision(data: TrafficData):
             except Exception:
                 phishing_found = features_dict["suspicious_tld"] == 1 or brand_spoof_found
 
+        # 3b. NLP Page Text Analysis (with news/claim false-positive mitigation)
+        content_to_analyze = f"{data.page_title or ''} {data.page_text or ''}".strip()
+        if text_model and content_to_analyze:
+            try:
+                sample = [content_to_analyze[:10000]]
+                raw_text_pred = int(text_model.predict(sample)[0])
+                if raw_text_pred == 1:
+                    lower_content = content_to_analyze.lower()
+                    if "iddia" in lower_content or "haber" in lower_content:
+                        text_score = 25  # News/article context kept below block threshold
+                    elif hasattr(text_model, "predict_proba"):
+                        probs_t = text_model.predict_proba(sample)[0]
+                        text_score = max(75, int(float(probs_t[1]) * 100)) if len(probs_t) > 1 else 75
+                    else:
+                        text_score = 75
+            except Exception as e:
+                print(f"[!] Metin Analiz Hatası: {e}")
+
+        # 3c. Deep Domain Intelligence (RDAP / WHOIS / DNS / Typosquatting / Brand Forensics)
+        if DOMAIN_INTEL_READY and not whitelisted and domain:
+            try:
+                f_report = await asyncio.wait_for(
+                    asyncio.to_thread(analyze_domain_deep, domain, tls=False, use_cache=True, quiet=True),
+                    timeout=2.5,
+                )
+                f_dict = f_report.to_dict()
+                forensics_score = f_report.risk_score
+                forensics_level = f_report.risk_level
+                forensics_json = json.dumps(f_dict, ensure_ascii=False)
+            except asyncio.TimeoutError:
+                try:
+                    host = extract_host(domain)
+                    reg = registrable_domain(host)
+                    sigs = lexical_signals(host, reg)
+                    forensics_score = min(100, sum(s.points for s in sigs))
+                    forensics_level = "HIGH" if forensics_score >= 55 else ("MEDIUM" if forensics_score >= 25 else "LOW")
+                    f_report = DomainReport(
+                        input=domain,
+                        host=host,
+                        registrable=reg,
+                        registration_status="unknown",
+                        signals=sigs,
+                        risk_score=forensics_score,
+                        risk_level=forensics_level,
+                        error="Fast-path lexical evaluation (RDAP/DNS timeout)",
+                    )
+                    forensics_json = json.dumps(f_report.to_dict(), ensure_ascii=False)
+                except Exception:
+                    pass
+            except Exception as e:
+                print(f"[!] Derin İstihbarat Hatası: {e}")
+
     action = "ALLOW"
     reason = "AI Model: Temiz ve Güvenli Trafik"
     is_hard_block = False
     show_toast = False
-    url_score = int(ai_confidence * 100)
-    text_score = 0
+    url_score = max(int(ai_confidence * 100), forensics_score)
+    phishing_found_in_text = text_score >= 60
     mitre_tag = "None"
 
     if not whitelisted and not local_threat["is_scam"] and not is_system_safe(domain):
@@ -639,6 +728,18 @@ async def gatekeeper_decision(data: TrafficData):
             is_hard_block = True
             reason = f"PhishTank İstihbaratı: '{short_url}' onaylanmış sahte site!"
 
+    elif forensics_level == "HIGH" or forensics_score >= 70:
+        url_score = max(url_score, forensics_score)
+        mitre_tag = "T1583.001: Deep Domain Forensics High Risk"
+        if search_page:
+            action = "SUSPICIOUS"
+            show_toast = True
+            reason = "Arama Motoru Uyarısı: Şüpheli domain yapısı ve istihbarat sinyalleri tespit edildi."
+        else:
+            action = "BLOCK"
+            is_hard_block = True
+            reason = f"Derin İstihbarat (Forensics): Yüksek Riskli Alan Adı Tespit Edildi! (Risk Skoru: {forensics_score}/100)"
+
     elif phishing_found:
         url_score = max(url_score, 95)
         mitre_tag = "T1566.002: Machine Learning Phishing Detection"
@@ -650,6 +751,17 @@ async def gatekeeper_decision(data: TrafficData):
             action = "BLOCK"
             is_hard_block = True
             reason = f"AI Model Tespiti: '{short_url}' Sahte/Oltalama URL Yapısı (%{url_score} Risk)!"
+
+    elif phishing_found_in_text:
+        mitre_tag = "T1566: NLP Phishing Content Detection"
+        if search_page:
+            action = "SUSPICIOUS"
+            show_toast = True
+            reason = "Arama Motoru Uyarısı: Sayfa içeriğinde şüpheli oltalama kalıpları tespit edildi."
+        else:
+            action = "BLOCK"
+            is_hard_block = True
+            reason = f"NLP Metin Analiz Modülü: Sayfada oltalama/dolandırıcılık içeriği algılandı! (Skor: %{text_score})"
 
     elif osint_result["is_scam"]:
         url_score = 98
@@ -698,13 +810,14 @@ async def gatekeeper_decision(data: TrafficData):
         "reason": reason,
         "target_url": url,
         "details": reason,
-        "detector": f"AntiGravity AI Engine (v2.0 - {mitre_tag})",
+        "detector": f"AntiGravity AI Engine (v2.6 - {mitre_tag})",
         "created_at": now_timestamp,
-        "source": "AI / OSINT / Intel / Heuristics",
+        "source": "AI / NLP / Forensics / OSINT / Intel",
         "url_score": url_score,
         "text_score": text_score,
         "status": action,
         "evidence": evidence,
+        "forensics": forensics_json,
     }
     log_id = save_log_to_db(log_entry)
     log_entry["id"] = log_id
@@ -736,8 +849,29 @@ async def gatekeeper_decision(data: TrafficData):
         "reason": reason,
         "url_score": url_score,
         "text_score": text_score,
+        "forensics_score": forensics_score,
+        "forensics_level": forensics_level,
         "mitre_tag": mitre_tag,
     }
+
+# ------------------------------------------------------------------
+# 1b. MANUEL DERİN ALAN ADI İSTİHBARATI (DEEP FORENSICS API)
+# ------------------------------------------------------------------
+@app.post("/api/forensics/analyze")
+async def manual_forensics_api(req: ForensicsRequest):
+    if not DOMAIN_INTEL_READY:
+        return JSONResponse(status_code=500, content={"status": "error", "message": "domain_intel modülü yüklenemedi."})
+    try:
+        report = await asyncio.to_thread(
+            analyze_domain_deep,
+            req.target,
+            tls=req.tls,
+            use_cache=req.use_cache,
+            quiet=True,
+        )
+        return {"status": "success", "data": report.to_dict()}
+    except Exception as e:
+        return JSONResponse(status_code=500, content={"status": "error", "message": str(e)})
 
 # ------------------------------------------------------------------
 # 2. WEBSOCKET ENDPOINT
@@ -772,6 +906,16 @@ def format_log(log: dict) -> dict:
     else:
         durum = "Güvenli"
 
+    forensics_parsed = None
+    if log.get("forensics"):
+        if isinstance(log["forensics"], dict):
+            forensics_parsed = log["forensics"]
+        else:
+            try:
+                forensics_parsed = json.loads(log["forensics"])
+            except Exception:
+                pass
+
     return {
         **log,
         "action": act,
@@ -786,6 +930,7 @@ def format_log(log: dict) -> dict:
         "url_score": log.get("url_score") or 0,
         "text_score": log.get("text_score") or 0,
         "has_evidence": bool(log.get("has_evidence")),
+        "forensics_data": forensics_parsed,
         "zaman": log.get("timestamp"),
         "hedef_url": log.get("url"),
         "hedefUrl": log.get("url"),
@@ -868,6 +1013,11 @@ def export_report():
     for row in rows:
         rec = dict(row)
         rec["has_evidence"] = bool(rec.get("has_evidence"))
+        if rec.get("forensics"):
+            try:
+                rec["forensics"] = json.loads(rec["forensics"])
+            except Exception:
+                pass
         records.append(rec)
 
     total = len(records)
@@ -965,8 +1115,10 @@ def health_check():
     return {
         "status": "healthy",
         "service": "AntiGravity SOC Engine",
-        "version": "2.1.0",
+        "version": "2.6.0",
         "model_loaded": url_model is not None,
+        "text_model_loaded": text_model is not None,
+        "domain_intel_ready": DOMAIN_INTEL_READY,
         "database": os.path.exists(DB_FILE)
     }
 

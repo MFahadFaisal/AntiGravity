@@ -1,16 +1,25 @@
-window.addEventListener("load", () => {
+let antiGravityScanStarted = false;
+
+function runAntiGravityScan() {
+    if (antiGravityScanStarted) return;
+    antiGravityScanStarted = true;
+
     // Uzantı bağlamı geçersiz kılındıysa hatayı önlemek için kontrol et
     if (!chrome.runtime?.id) return;
 
     const currentUrl = window.location.href;
-    const pageText = document.body ? document.body.innerText.substring(0, 1500) : "";
-    const htmlSource = document.documentElement ? document.documentElement.outerHTML.substring(0, 100000) : "";
+    const pageTitle = document.title || "";
+    const pageText = document.body ? document.body.innerText.substring(0, 4000) : "";
+    const htmlSource = document.documentElement ? document.documentElement.outerHTML.substring(0, 150000) : "";
 
     if (currentUrl.includes("127.0.0.1:8001") || currentUrl.startsWith("chrome-extension://")) return;
 
     // Zero-Day Trap: Sayfadaki kimlik avı formları ve kart giriş alanlarını tara
     const hasPassword = document.querySelector('input[type="password"]') !== null;
     const hasCreditCard = document.querySelector('input[autocomplete*="cc"], input[name*="card"], input[name*="cvv"], input[name*="cvc"], input[id*="card"]') !== null;
+    const formActions = Array.from(document.querySelectorAll("form"))
+        .map(f => f.getAttribute("action") || "")
+        .slice(0, 10);
 
     // Visual Spoofing Trap: Favicon URL tespiti
     const faviconEl = document.querySelector('link[rel*="icon"]');
@@ -50,14 +59,20 @@ window.addEventListener("load", () => {
 
     try {
         chrome.runtime.sendMessage(
-            { 
-                action: "analyze", 
-                url: currentUrl, 
+            {
+                action: "analyze",
+                url: currentUrl,
+                page_title: pageTitle,
                 page_text: pageText,
                 html_source: htmlSource,
                 has_password_field: hasPassword,
                 has_credit_card_field: hasCreditCard,
-                favicon_url: faviconUrl
+                form_actions: formActions,
+                favicon_url: faviconUrl,
+                referrer: document.referrer || "",
+                user_agent: navigator.userAgent || "",
+                language: navigator.language || "",
+                captured_at_utc: new Date().toISOString()
             },
             (response) => {
                 if (chrome.runtime.lastError || !response) return;
@@ -89,7 +104,19 @@ window.addEventListener("load", () => {
     } catch (err) {
         console.log("AntiGravity bağlam hatası yakalandı:", err);
     }
-});
+}
+
+// Chrome MV3 document_idle often injects after window.onload has already fired.
+// Allow a brief 250ms hydration settle window so dynamically injected JS DOM payloads render first.
+function scheduleAntiGravityScan() {
+    setTimeout(runAntiGravityScan, 250);
+}
+if (document.readyState === "complete") {
+    scheduleAntiGravityScan();
+} else {
+    window.addEventListener("load", scheduleAntiGravityScan, { once: true });
+    document.addEventListener("DOMContentLoaded", scheduleAntiGravityScan, { once: true });
+}
 
 let linkInterceptionActive = false;
 

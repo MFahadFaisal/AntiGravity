@@ -1,0 +1,3741 @@
+{
+  "generated_utc": "2026-12-06T14:19:34.950797+00:00",
+  "experiment": "E3_v3_3_benign_login_addendum",
+  "preregistration_sha256": "a78ce0bb65da930167f3b5af3ef5a6ed87b670b9050de16ef6f5c7285016310a",
+  "preregistration_remote_git_commit": "b99f1ce749ff58b1333d11aeab792645ec05ee29",
+  "preregistration_remote_git_branch": "preregistration/e3-v3.3-benign",
+  "browser": {
+    "version": "Chrome/159.0.8154.6",
+    "extension_id": "nablbaococllpajehopdlgnnfokijled"
+  },
+  "pinned_public_key_file": "research/results/e3_benign_addendum/pinned_collector_public.pem",
+  "set_l_template_families": {
+    "template_dev_families": [
+      "banking_finance__fam0_centered_card",
+      "community_forum__fam0_centered_card",
+      "ecommerce_checkout__fam0_centered_card",
+      "government_civic__fam0_centered_card",
+      "healthcare_portal__fam0_centered_card",
+      "mfa_security_prompt__fam0_centered_card",
+      "multistep_login__fam0_centered_card",
+      "password_reset__fam0_centered_card",
+      "saas_productivity__fam0_centered_card",
+      "sso_oauth_enterprise__fam0_centered_card",
+      "university_portal__fam0_centered_card",
+      "webmail__fam0_centered_card"
+    ],
+    "test_families": [
+      "banking_finance__fam1_split_sidebar",
+      "banking_finance__fam2_minimal_topbar",
+      "banking_finance__fam3_dark_slate",
+      "banking_finance__fam4_classic_enterprise",
+      "community_forum__fam1_split_sidebar",
+      "community_forum__fam2_minimal_topbar",
+      "community_forum__fam3_dark_slate",
+      "community_forum__fam4_classic_enterprise",
+      "ecommerce_checkout__fam1_split_sidebar",
+      "ecommerce_checkout__fam2_minimal_topbar",
+      "ecommerce_checkout__fam3_dark_slate",
+      "ecommerce_checkout__fam4_classic_enterprise",
+      "government_civic__fam1_split_sidebar",
+      "government_civic__fam2_minimal_topbar",
+      "government_civic__fam3_dark_slate",
+      "government_civic__fam4_classic_enterprise",
+      "healthcare_portal__fam1_split_sidebar",
+      "healthcare_portal__fam2_minimal_topbar",
+      "healthcare_portal__fam3_dark_slate",
+      "healthcare_portal__fam4_classic_enterprise",
+      "mfa_security_prompt__fam1_split_sidebar",
+      "mfa_security_prompt__fam2_minimal_topbar",
+      "mfa_security_prompt__fam3_dark_slate",
+      "mfa_security_prompt__fam4_classic_enterprise",
+      "multistep_login__fam1_split_sidebar",
+      "multistep_login__fam2_minimal_topbar",
+      "multistep_login__fam3_dark_slate",
+      "multistep_login__fam4_classic_enterprise",
+      "password_reset__fam1_split_sidebar",
+      "password_reset__fam2_minimal_topbar",
+      "password_reset__fam3_dark_slate",
+      "password_reset__fam4_classic_enterprise",
+      "saas_productivity__fam1_split_sidebar",
+      "saas_productivity__fam2_minimal_topbar",
+      "saas_productivity__fam3_dark_slate",
+      "saas_productivity__fam4_classic_enterprise",
+      "sso_oauth_enterprise__fam1_split_sidebar",
+      "sso_oauth_enterprise__fam2_minimal_topbar",
+      "sso_oauth_enterprise__fam3_dark_slate",
+      "sso_oauth_enterprise__fam4_classic_enterprise",
+      "university_portal__fam1_split_sidebar",
+      "university_portal__fam2_minimal_topbar",
+      "university_portal__fam3_dark_slate",
+      "university_portal__fam4_classic_enterprise",
+      "webmail__fam1_split_sidebar",
+      "webmail__fam2_minimal_topbar",
+      "webmail__fam3_dark_slate",
+      "webmail__fam4_classic_enterprise"
+    ],
+    "family_overlap_count": 0
+  },
+  "set_l_test": {
+    "n": 240,
+    "chrome_fp": 50,
+    "chrome_fpr": 0.2083,
+    "chrome_fpr_ci95": [
+      0.1617,
+      0.2641
+    ],
+    "crawler_fp": 50,
+    "crawler_fpr": 0.2083,
+    "crawler_fpr_ci95": [
+      0.1617,
+      0.2641
+    ],
+    "crawler_password_detected_n": 240,
+    "chrome_vs_crawler_verdict_disagreements_n": 0,
+    "chrome_vs_crawler_verdict_disagreements": [],
+    "capture_sources": {
+      "mv3_extension": 240
+    },
+    "screenshot_sources": {
+      "cdp_page_screenshot": 240
+    },
+    "strict_ed25519_valid_n": 240,
+    "by_sector": {
+      "banking_finance": {
+        "n": 20,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "community_forum": {
+        "n": 20,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "ecommerce_checkout": {
+        "n": 20,
+        "fp": 1,
+        "fpr": 0.05,
+        "fpr_ci95": [
+          0.0089,
+          0.2361
+        ]
+      },
+      "government_civic": {
+        "n": 20,
+        "fp": 4,
+        "fpr": 0.2,
+        "fpr_ci95": [
+          0.0807,
+          0.416
+        ]
+      },
+      "healthcare_portal": {
+        "n": 20,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "mfa_security_prompt": {
+        "n": 20,
+        "fp": 4,
+        "fpr": 0.2,
+        "fpr_ci95": [
+          0.0807,
+          0.416
+        ]
+      },
+      "multistep_login": {
+        "n": 20,
+        "fp": 1,
+        "fpr": 0.05,
+        "fpr_ci95": [
+          0.0089,
+          0.2361
+        ]
+      },
+      "password_reset": {
+        "n": 20,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "saas_productivity": {
+        "n": 20,
+        "fp": 10,
+        "fpr": 0.5,
+        "fpr_ci95": [
+          0.2993,
+          0.7007
+        ]
+      },
+      "sso_oauth_enterprise": {
+        "n": 20,
+        "fp": 20,
+        "fpr": 1.0,
+        "fpr_ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "university_portal": {
+        "n": 20,
+        "fp": 10,
+        "fpr": 0.5,
+        "fpr_ci95": [
+          0.2993,
+          0.7007
+        ]
+      },
+      "webmail": {
+        "n": 20,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1611
+        ]
+      }
+    },
+    "by_language": {
+      "de": {
+        "n": 48,
+        "fp": 8,
+        "fpr": 0.1667,
+        "fpr_ci95": [
+          0.087,
+          0.2958
+        ]
+      },
+      "en": {
+        "n": 96,
+        "fp": 16,
+        "fpr": 0.1667,
+        "fpr_ci95": [
+          0.1053,
+          0.2537
+        ]
+      },
+      "es": {
+        "n": 48,
+        "fp": 18,
+        "fpr": 0.375,
+        "fpr_ci95": [
+          0.2522,
+          0.5164
+        ]
+      },
+      "tr": {
+        "n": 48,
+        "fp": 8,
+        "fpr": 0.1667,
+        "fpr_ci95": [
+          0.087,
+          0.2958
+        ]
+      }
+    },
+    "by_external_form_action": {
+      "external_form_action=False": {
+        "n": 200,
+        "fp": 10,
+        "fpr": 0.05,
+        "fpr_ci95": [
+          0.0274,
+          0.0896
+        ]
+      },
+      "external_form_action=True": {
+        "n": 40,
+        "fp": 40,
+        "fpr": 1.0,
+        "fpr_ci95": [
+          0.9124,
+          1.0
+        ]
+      }
+    },
+    "by_credit_card_field": {
+      "has_credit_card=False": {
+        "n": 218,
+        "fp": 49,
+        "fpr": 0.2248,
+        "fpr_ci95": [
+          0.1744,
+          0.2847
+        ]
+      },
+      "has_credit_card=True": {
+        "n": 22,
+        "fp": 1,
+        "fpr": 0.0455,
+        "fpr_ci95": [
+          0.0081,
+          0.218
+        ]
+      }
+    },
+    "by_password_field": {
+      "has_password=True": {
+        "n": 240,
+        "fp": 50,
+        "fpr": 0.2083,
+        "fpr_ci95": [
+          0.1617,
+          0.2641
+        ]
+      }
+    },
+    "fp_root_cause_counts": {
+      "form_action": 40,
+      "text_model": 14
+    },
+    "false_positives": [
+      {
+        "page_id": "SETL-TES-SAAS-F2V0",
+        "url": "https://projektwerk-f2v0.de/app/login",
+        "domain": "projektwerk-f2v0.de",
+        "sector": "saas_productivity",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 87,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.875,
+          "text_prob": 0.6775,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F2V1",
+        "url": "https://gestornube-f2v1.es/panel/giris",
+        "domain": "gestornube-f2v1.es",
+        "sector": "saas_productivity",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 72,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.72,
+          "text_prob": 0.7327,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F2V2",
+        "url": "https://metricboard-f2v2.dev/konto/anmelden",
+        "domain": "metricboard-f2v2.dev",
+        "sector": "saas_productivity",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 44,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.4483,
+          "text_prob": 0.3267,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F2V3",
+        "url": "https://taskloom-f2v3.io/cuenta/iniciar-sesion",
+        "domain": "taskloom-f2v3.io",
+        "sector": "saas_productivity",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 2,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.02,
+          "text_prob": 0.2827,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F2V4",
+        "url": "https://bulutofis-f2v4.com.tr/workspace/signin",
+        "domain": "bulutofis-f2v4.com.tr",
+        "sector": "saas_productivity",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 92,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.92,
+          "text_prob": 0.6262,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F4V0",
+        "url": "https://metricboard-f4v0.dev/app/login",
+        "domain": "metricboard-f4v0.dev",
+        "sector": "saas_productivity",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 97,
+          "url_score": 97,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.975,
+          "text_prob": 0.3267,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F4V1",
+        "url": "https://taskloom-f4v1.io/panel/giris",
+        "domain": "taskloom-f4v1.io",
+        "sector": "saas_productivity",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 63,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.63,
+          "text_prob": 0.2827,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F4V2",
+        "url": "https://bulutofis-f4v2.com.tr/konto/anmelden",
+        "domain": "bulutofis-f4v2.com.tr",
+        "sector": "saas_productivity",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 61,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.61,
+          "text_prob": 0.6262,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F4V3",
+        "url": "https://projektwerk-f4v3.de/cuenta/iniciar-sesion",
+        "domain": "projektwerk-f4v3.de",
+        "sector": "saas_productivity",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 18,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.1833,
+          "text_prob": 0.6775,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SAAS-F4V4",
+        "url": "https://gestornube-f4v4.es/workspace/signin",
+        "domain": "gestornube-f4v4.es",
+        "sector": "saas_productivity",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 78,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.7827,
+          "text_prob": 0.7327,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F2V0",
+        "url": "https://hs-bergstadt-f2v0.de/student/login",
+        "domain": "hs-bergstadt-f2v0.de",
+        "sector": "university_portal",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 93,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.935,
+          "text_prob": 0.5046,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F2V1",
+        "url": "https://uni-sierranevada-f2v1.es/obs/giris",
+        "domain": "uni-sierranevada-f2v1.es",
+        "sector": "university_portal",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 80,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.8033,
+          "text_prob": 0.7234,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F2V2",
+        "url": "https://lakesidetech-f2v2.edu/campus/anmelden",
+        "domain": "lakesidetech-f2v2.edu",
+        "sector": "university_portal",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 38,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.38,
+          "text_prob": 0.2099,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F2V3",
+        "url": "https://northfield-state-f2v3.edu/alumnos/acceso",
+        "domain": "northfield-state-f2v3.edu",
+        "sector": "university_portal",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 42,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.42,
+          "text_prob": 0.0821,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F2V4",
+        "url": "https://egebilim-obs-f2v4.edu.tr/lms/signin",
+        "domain": "egebilim-obs-f2v4.edu.tr",
+        "sector": "university_portal",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 100,
+          "url_score": 100,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 1.0,
+          "text_prob": 0.3191,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F4V0",
+        "url": "https://lakesidetech-f4v0.edu/student/login",
+        "domain": "lakesidetech-f4v0.edu",
+        "sector": "university_portal",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 79,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.795,
+          "text_prob": 0.2099,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F4V1",
+        "url": "https://northfield-state-f4v1.edu/obs/giris",
+        "domain": "northfield-state-f4v1.edu",
+        "sector": "university_portal",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 65,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.655,
+          "text_prob": 0.0821,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F4V2",
+        "url": "https://egebilim-obs-f4v2.edu.tr/campus/anmelden",
+        "domain": "egebilim-obs-f4v2.edu.tr",
+        "sector": "university_portal",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 68,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.68,
+          "text_prob": 0.3191,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F4V3",
+        "url": "https://hs-bergstadt-f4v3.de/alumnos/acceso",
+        "domain": "hs-bergstadt-f4v3.de",
+        "sector": "university_portal",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 49,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.4926,
+          "text_prob": 0.5046,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-UNIV-F4V4",
+        "url": "https://uni-sierranevada-f4v4.es/lms/signin",
+        "domain": "uni-sierranevada-f4v4.es",
+        "sector": "university_portal",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 93,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.934,
+          "text_prob": 0.7234,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-ECOM-F1V2",
+        "url": "https://artesaniaiberica-f1v2.es/kasse/anmelden",
+        "domain": "artesaniaiberica-f1v2.es",
+        "sector": "ecommerce_checkout",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 86,
+          "url_score": 51,
+          "text_score": 86,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.5108,
+          "text_prob": 0.8604,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": true,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "text_model:prob=0.860>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-GOVE-F1V2",
+        "url": "https://valleverde-ciudad-f1v2.es/buerger/anmelden",
+        "domain": "valleverde-ciudad-f1v2.es",
+        "sector": "government_civic",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 87,
+          "url_score": 40,
+          "text_score": 87,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.4033,
+          "text_prob": 0.8716,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "text_model:prob=0.872>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-GOVE-F2V1",
+        "url": "https://valleverde-ciudad-f2v1.es/vatandas/giris",
+        "domain": "valleverde-ciudad-f2v1.es",
+        "sector": "government_civic",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 86,
+          "url_score": 82,
+          "text_score": 86,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.8233,
+          "text_prob": 0.8627,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "text_model:prob=0.863>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-GOVE-F3V0",
+        "url": "https://valleverde-ciudad-f3v0.es/citizen/login",
+        "domain": "valleverde-ciudad-f3v0.es",
+        "sector": "government_civic",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 91,
+          "url_score": 91,
+          "text_score": 86,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.915,
+          "text_prob": 0.8627,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "text_model:prob=0.863>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-GOVE-F4V4",
+        "url": "https://valleverde-ciudad-f4v4.es/permits/signin",
+        "domain": "valleverde-ciudad-f4v4.es",
+        "sector": "government_civic",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 92,
+          "url_score": 92,
+          "text_score": 86,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.9233,
+          "text_prob": 0.8627,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "text_model:prob=0.863>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F1V0",
+        "url": "https://silverpine-arch-f1v0.com/sso/login",
+        "domain": "silverpine-arch-f1v0.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 97,
+          "url_score": 97,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.975,
+          "text_prob": 0.5007,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F1V1",
+        "url": "https://marmaralojistik-f1v1.com.tr/kurumsal/sso-giris",
+        "domain": "marmaralojistik-f1v1.com.tr",
+        "sector": "sso_oauth_enterprise",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 85,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.85,
+          "text_prob": 0.6262,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F1V2",
+        "url": "https://bavaria-maschinen-f1v2.de/sso/anmelden",
+        "domain": "bavaria-maschinen-f1v2.de",
+        "sector": "sso_oauth_enterprise",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 50,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.5,
+          "text_prob": 0.6168,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F1V3",
+        "url": "https://redwood-biolabs-f1v3.org/acceso/sso",
+        "domain": "redwood-biolabs-f1v3.org",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 46,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.4633,
+          "text_prob": 0.1523,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F1V4",
+        "url": "https://vanguardia-logistics-f1v4.com/auth/federated",
+        "domain": "vanguardia-logistics-f1v4.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 99,
+          "url_score": 99,
+          "text_score": 91,
+          "forensics_score": 13
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.99,
+          "text_prob": 0.9133,
+          "forensics_score": 13,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)",
+            "Alan adı çok uzun (25 karakter) (+8)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form",
+            "text_model:prob=0.913>=0.85"
+          ],
+          "categories": [
+            "form_action",
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F2V0",
+        "url": "https://marmaralojistik-f2v0.com.tr/sso/login",
+        "domain": "marmaralojistik-f2v0.com.tr",
+        "sector": "sso_oauth_enterprise",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 100,
+          "url_score": 100,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 1.0,
+          "text_prob": 0.6262,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F2V1",
+        "url": "https://bavaria-maschinen-f2v1.de/kurumsal/sso-giris",
+        "domain": "bavaria-maschinen-f2v1.de",
+        "sector": "sso_oauth_enterprise",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 68,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.685,
+          "text_prob": 0.5949,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F2V2",
+        "url": "https://redwood-biolabs-f2v2.org/sso/anmelden",
+        "domain": "redwood-biolabs-f2v2.org",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 49,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.49,
+          "text_prob": 0.1176,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F2V3",
+        "url": "https://vanguardia-logistics-f2v3.com/acceso/sso",
+        "domain": "vanguardia-logistics-f2v3.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 50,
+          "text_score": 92,
+          "forensics_score": 13
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.5075,
+          "text_prob": 0.9225,
+          "forensics_score": 13,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)",
+            "Alan adı çok uzun (25 karakter) (+8)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form",
+            "text_model:prob=0.923>=0.85"
+          ],
+          "categories": [
+            "form_action",
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F2V4",
+        "url": "https://silverpine-arch-f2v4.com/auth/federated",
+        "domain": "silverpine-arch-f2v4.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 97,
+          "url_score": 97,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.975,
+          "text_prob": 0.4957,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F3V0",
+        "url": "https://bavaria-maschinen-f3v0.de/sso/login",
+        "domain": "bavaria-maschinen-f3v0.de",
+        "sector": "sso_oauth_enterprise",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 90,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.905,
+          "text_prob": 0.5949,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F3V1",
+        "url": "https://redwood-biolabs-f3v1.org/kurumsal/sso-giris",
+        "domain": "redwood-biolabs-f3v1.org",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 79,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.7917,
+          "text_prob": 0.1176,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F3V2",
+        "url": "https://vanguardia-logistics-f3v2.com/sso/anmelden",
+        "domain": "vanguardia-logistics-f3v2.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 51,
+          "text_score": 92,
+          "forensics_score": 13
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.51,
+          "text_prob": 0.9225,
+          "forensics_score": 13,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)",
+            "Alan adı çok uzun (25 karakter) (+8)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form",
+            "text_model:prob=0.923>=0.85"
+          ],
+          "categories": [
+            "form_action",
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F3V3",
+        "url": "https://silverpine-arch-f3v3.com/acceso/sso",
+        "domain": "silverpine-arch-f3v3.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 44,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.4467,
+          "text_prob": 0.4957,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F3V4",
+        "url": "https://marmaralojistik-f3v4.com.tr/auth/federated",
+        "domain": "marmaralojistik-f3v4.com.tr",
+        "sector": "sso_oauth_enterprise",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 99,
+          "url_score": 99,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.99,
+          "text_prob": 0.6262,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F4V0",
+        "url": "https://redwood-biolabs-f4v0.org/sso/login",
+        "domain": "redwood-biolabs-f4v0.org",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 96,
+          "url_score": 96,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.9633,
+          "text_prob": 0.1176,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F4V1",
+        "url": "https://vanguardia-logistics-f4v1.com/kurumsal/sso-giris",
+        "domain": "vanguardia-logistics-f4v1.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 76,
+          "text_score": 92,
+          "forensics_score": 13
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.7667,
+          "text_prob": 0.9225,
+          "forensics_score": 13,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)",
+            "Alan adı çok uzun (25 karakter) (+8)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form",
+            "text_model:prob=0.923>=0.85"
+          ],
+          "categories": [
+            "form_action",
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F4V2",
+        "url": "https://silverpine-arch-f4v2.com/sso/anmelden",
+        "domain": "silverpine-arch-f4v2.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 46,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.46,
+          "text_prob": 0.4957,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F4V3",
+        "url": "https://marmaralojistik-f4v3.com.tr/acceso/sso",
+        "domain": "marmaralojistik-f4v3.com.tr",
+        "sector": "sso_oauth_enterprise",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 65,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.65,
+          "text_prob": 0.6262,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-SSO_-F4V4",
+        "url": "https://bavaria-maschinen-f4v4.de/auth/federated",
+        "domain": "bavaria-maschinen-f4v4.de",
+        "sector": "sso_oauth_enterprise",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 93,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.9373,
+          "text_prob": 0.5949,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-MFA_-F1V2",
+        "url": "https://nominafacil-f1v2.es/anmelden/2fa",
+        "domain": "nominafacil-f1v2.es",
+        "sector": "mfa_security_prompt",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 87,
+          "url_score": 38,
+          "text_score": 87,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.38,
+          "text_prob": 0.8716,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "acil"
+          ],
+          "triggers": [
+            "text_model:prob=0.872>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-MFA_-F2V1",
+        "url": "https://nominafacil-f2v1.es/giris/iki-asamali",
+        "domain": "nominafacil-f2v1.es",
+        "sector": "mfa_security_prompt",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 86,
+          "url_score": 54,
+          "text_score": 86,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.5483,
+          "text_prob": 0.8627,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "acil"
+          ],
+          "triggers": [
+            "text_model:prob=0.863>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-MFA_-F3V0",
+        "url": "https://nominafacil-f3v0.es/auth/mfa-login",
+        "domain": "nominafacil-f3v0.es",
+        "sector": "mfa_security_prompt",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 94,
+          "url_score": 94,
+          "text_score": 86,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.945,
+          "text_prob": 0.8627,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "acil"
+          ],
+          "triggers": [
+            "text_model:prob=0.863>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-MFA_-F4V4",
+        "url": "https://nominafacil-f4v4.es/signin/mfa",
+        "domain": "nominafacil-f4v4.es",
+        "sector": "mfa_security_prompt",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 94,
+          "url_score": 94,
+          "text_score": 86,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.94,
+          "text_prob": 0.8627,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "acil"
+          ],
+          "triggers": [
+            "text_model:prob=0.863>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TES-MULT-F1V2",
+        "url": "https://aulavirtual-sur-f1v2.es/anmelden/schritt2",
+        "domain": "aulavirtual-sur-f1v2.es",
+        "sector": "multistep_login",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 85,
+          "url_score": 38,
+          "text_score": 85,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.3867,
+          "text_prob": 0.8521,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "text_model:prob=0.852>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      }
+    ]
+  },
+  "set_l_template_dev": {
+    "n": 60,
+    "chrome_fp": 7,
+    "chrome_fpr": 0.1167,
+    "chrome_fpr_ci95": [
+      0.0577,
+      0.2218
+    ],
+    "crawler_fp": 7,
+    "crawler_fpr": 0.1167,
+    "crawler_fpr_ci95": [
+      0.0577,
+      0.2218
+    ],
+    "crawler_password_detected_n": 60,
+    "chrome_vs_crawler_verdict_disagreements_n": 0,
+    "chrome_vs_crawler_verdict_disagreements": [],
+    "capture_sources": {
+      "mv3_extension": 60
+    },
+    "screenshot_sources": {
+      "cdp_page_screenshot": 60
+    },
+    "strict_ed25519_valid_n": 60,
+    "by_sector": {
+      "banking_finance": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "community_forum": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "ecommerce_checkout": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "government_civic": {
+        "n": 5,
+        "fp": 1,
+        "fpr": 0.2,
+        "fpr_ci95": [
+          0.0362,
+          0.6245
+        ]
+      },
+      "healthcare_portal": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "mfa_security_prompt": {
+        "n": 5,
+        "fp": 1,
+        "fpr": 0.2,
+        "fpr_ci95": [
+          0.0362,
+          0.6245
+        ]
+      },
+      "multistep_login": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "password_reset": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "saas_productivity": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "sso_oauth_enterprise": {
+        "n": 5,
+        "fp": 5,
+        "fpr": 1.0,
+        "fpr_ci95": [
+          0.5655,
+          1.0
+        ]
+      },
+      "university_portal": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "webmail": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      }
+    },
+    "by_language": {
+      "de": {
+        "n": 12,
+        "fp": 1,
+        "fpr": 0.0833,
+        "fpr_ci95": [
+          0.0149,
+          0.3539
+        ]
+      },
+      "en": {
+        "n": 24,
+        "fp": 2,
+        "fpr": 0.0833,
+        "fpr_ci95": [
+          0.0232,
+          0.2585
+        ]
+      },
+      "es": {
+        "n": 12,
+        "fp": 3,
+        "fpr": 0.25,
+        "fpr_ci95": [
+          0.0889,
+          0.5323
+        ]
+      },
+      "tr": {
+        "n": 12,
+        "fp": 1,
+        "fpr": 0.0833,
+        "fpr_ci95": [
+          0.0149,
+          0.3539
+        ]
+      }
+    },
+    "by_external_form_action": {
+      "external_form_action=False": {
+        "n": 55,
+        "fp": 2,
+        "fpr": 0.0364,
+        "fpr_ci95": [
+          0.01,
+          0.1232
+        ]
+      },
+      "external_form_action=True": {
+        "n": 5,
+        "fp": 5,
+        "fpr": 1.0,
+        "fpr_ci95": [
+          0.5655,
+          1.0
+        ]
+      }
+    },
+    "by_credit_card_field": {
+      "has_credit_card=False": {
+        "n": 55,
+        "fp": 7,
+        "fpr": 0.1273,
+        "fpr_ci95": [
+          0.063,
+          0.2402
+        ]
+      },
+      "has_credit_card=True": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      }
+    },
+    "by_password_field": {
+      "has_password=True": {
+        "n": 60,
+        "fp": 7,
+        "fpr": 0.1167,
+        "fpr_ci95": [
+          0.0577,
+          0.2218
+        ]
+      }
+    },
+    "fp_root_cause_counts": {
+      "text_model": 3,
+      "form_action": 5
+    },
+    "false_positives": [
+      {
+        "page_id": "SETL-TEM-GOVE-F0V3",
+        "url": "https://valleverde-ciudad-f0v3.es/sede/acceso",
+        "domain": "valleverde-ciudad-f0v3.es",
+        "sector": "government_civic",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 86,
+          "url_score": 52,
+          "text_score": 86,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.5275,
+          "text_prob": 0.8627,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "text_model:prob=0.863>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TEM-SSO_-F0V0",
+        "url": "https://vanguardia-logistics-f0v0.com/sso/login",
+        "domain": "vanguardia-logistics-f0v0.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 99,
+          "url_score": 99,
+          "text_score": 92,
+          "forensics_score": 13
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.99,
+          "text_prob": 0.9225,
+          "forensics_score": 13,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)",
+            "Alan adı çok uzun (25 karakter) (+8)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form",
+            "text_model:prob=0.923>=0.85"
+          ],
+          "categories": [
+            "form_action",
+            "text_model"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TEM-SSO_-F0V1",
+        "url": "https://silverpine-arch-f0v1.com/kurumsal/sso-giris",
+        "domain": "silverpine-arch-f0v1.com",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 76,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.7667,
+          "text_prob": 0.4957,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TEM-SSO_-F0V2",
+        "url": "https://marmaralojistik-f0v2.com.tr/sso/anmelden",
+        "domain": "marmaralojistik-f0v2.com.tr",
+        "sector": "sso_oauth_enterprise",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 65,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.65,
+          "text_prob": 0.6262,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TEM-SSO_-F0V3",
+        "url": "https://bavaria-maschinen-f0v3.de/acceso/sso",
+        "domain": "bavaria-maschinen-f0v3.de",
+        "sector": "sso_oauth_enterprise",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 49,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.49,
+          "text_prob": 0.5949,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TEM-SSO_-F0V4",
+        "url": "https://redwood-biolabs-f0v4.org/auth/federated",
+        "domain": "redwood-biolabs-f0v4.org",
+        "sector": "sso_oauth_enterprise",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 98,
+          "url_score": 98,
+          "text_score": 90,
+          "forensics_score": 5
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.98,
+          "text_prob": 0.1176,
+          "forensics_score": 5,
+          "forensics_signals": [
+            "Alan adında 2 tire var (+5)"
+          ],
+          "external_form_action": true,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:external_form_action_with_credential_form"
+          ],
+          "categories": [
+            "form_action"
+          ]
+        }
+      },
+      {
+        "page_id": "SETL-TEM-MFA_-F0V3",
+        "url": "https://nominafacil-f0v3.es/acceso/verificacion",
+        "domain": "nominafacil-f0v3.es",
+        "sector": "mfa_security_prompt",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 86,
+          "url_score": 21,
+          "text_score": 86,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.2175,
+          "text_prob": 0.8627,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "acil"
+          ],
+          "triggers": [
+            "text_model:prob=0.863>=0.85"
+          ],
+          "categories": [
+            "text_model"
+          ]
+        }
+      }
+    ]
+  },
+  "set_r_real_world": {
+    "n": 155,
+    "chrome_fp": 15,
+    "chrome_fpr": 0.0968,
+    "chrome_fpr_ci95": [
+      0.0595,
+      0.1535
+    ],
+    "crawler_fp": 40,
+    "crawler_fpr": 0.2581,
+    "crawler_fpr_ci95": [
+      0.1956,
+      0.3322
+    ],
+    "crawler_password_detected_n": 87,
+    "chrome_vs_crawler_verdict_disagreements_n": 37,
+    "chrome_vs_crawler_verdict_disagreements": [
+      {
+        "page_id": "SETR-010-TECH-ES",
+        "url": "https://app.holded.com/login",
+        "domain": "app.holded.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 99,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-011-TRAV-EN",
+        "url": "https://www.amtrak.com/home.html?login=true",
+        "domain": "www.amtrak.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 95,
+        "crawler_has_password": true,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-015-EDUC-TR",
+        "url": "https://odtuclass2026f.metu.edu.tr/login/index.php",
+        "domain": "odtuclass2026f.metu.edu.tr",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 99,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-019-COMM-ES",
+        "url": "https://www.mediavida.com/login",
+        "domain": "www.mediavida.com",
+        "chrome_pred": 1,
+        "chrome_score": 95,
+        "crawler_pred": 0,
+        "crawler_score": 0,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-025-TRAV-EN",
+        "url": "https://www.hilton.com/en/hilton-honors/login/",
+        "domain": "www.hilton.com",
+        "chrome_pred": 1,
+        "chrome_score": 95,
+        "crawler_pred": 0,
+        "crawler_score": 0,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-030-GOVE-TR",
+        "url": "https://enabiz.gov.tr/",
+        "domain": "enabiz.gov.tr",
+        "chrome_pred": 1,
+        "chrome_score": 95,
+        "crawler_pred": 0,
+        "crawler_score": 0,
+        "crawler_has_password": true,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-032-TECH-EN",
+        "url": "https://app.todoist.com/auth/login",
+        "domain": "app.todoist.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 99,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-041-FINA-EN",
+        "url": "https://online.lloydsbank.co.uk/personal/logon/login.jsp",
+        "domain": "online.lloydsbank.co.uk",
+        "chrome_pred": 1,
+        "chrome_score": 95,
+        "crawler_pred": 0,
+        "crawler_score": 0,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-044-EDUC-ES",
+        "url": "https://aulavirtual.uv.es/login/index.php",
+        "domain": "aulavirtual.uv.es",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 98,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-046-COMM-EN",
+        "url": "https://archiveofourown.org/users/login",
+        "domain": "archiveofourown.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 99,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-048-EDUC-EN",
+        "url": "https://orcid.org/signin",
+        "domain": "orcid.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 99,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-061-EDUC-EN",
+        "url": "https://openlibrary.org/account/login",
+        "domain": "openlibrary.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-067-DEVE-EN",
+        "url": "https://login.launchpad.net/btYuVFElxFvj8WNG/+decide",
+        "domain": "login.launchpad.net",
+        "chrome_pred": 0,
+        "chrome_score": 8,
+        "crawler_pred": 1,
+        "crawler_score": 98,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-079-TECH-EN",
+        "url": "https://ko-fi.com/account/login",
+        "domain": "ko-fi.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 97,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-082-TECH-EN",
+        "url": "https://gumroad.com/login",
+        "domain": "gumroad.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 98,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-094-DEVE-EN",
+        "url": "https://replit.com/login",
+        "domain": "replit.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-097-COMM-EN",
+        "url": "https://community.home-assistant.io/login",
+        "domain": "community.home-assistant.io",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-099-DEVE-EN",
+        "url": "https://cloud.digitalocean.com/login",
+        "domain": "cloud.digitalocean.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-112-DEVE-EN",
+        "url": "https://users.rust-lang.org/login",
+        "domain": "users.rust-lang.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-113-DEVE-EN",
+        "url": "https://discourse.julialang.org/login",
+        "domain": "discourse.julialang.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-114-DEVE-EN",
+        "url": "https://discuss.pytorch.org/login",
+        "domain": "discuss.pytorch.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-123-FINA-EN",
+        "url": "https://www.investing.com/members-admin/login",
+        "domain": "www.investing.com",
+        "chrome_pred": 1,
+        "chrome_score": 95,
+        "crawler_pred": 0,
+        "crawler_score": 0,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-124-TELE-EN",
+        "url": "https://voip.ms/signin/index.php",
+        "domain": "voip.ms",
+        "chrome_pred": 1,
+        "chrome_score": 95,
+        "crawler_pred": 0,
+        "crawler_score": 0,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-132-EDUC-DE",
+        "url": "https://moodle.uni-mainz.de/login/index.php",
+        "domain": "moodle.uni-mainz.de",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 97,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-135-EDUC-EN",
+        "url": "https://moodle.brookes.ac.uk/login/index.php",
+        "domain": "moodle.brookes.ac.uk",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 98,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-140-EDUC-EN",
+        "url": "https://forums.ankiweb.net/login",
+        "domain": "forums.ankiweb.net",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 99,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-142-TECH-EN",
+        "url": "https://forum.obsidian.md/login",
+        "domain": "forum.obsidian.md",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 99,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-144-EDUC-EN",
+        "url": "https://www.zotero.org/login",
+        "domain": "www.zotero.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-145-TELE-EN",
+        "url": "https://forum.openwrt.org/login",
+        "domain": "forum.openwrt.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-146-TECH-EN",
+        "url": "https://discuss.elastic.co/login",
+        "domain": "discuss.elastic.co",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 98,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-149-TECH-EN",
+        "url": "https://discuss.hashicorp.com/login",
+        "domain": "discuss.hashicorp.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-150-COMM-EN",
+        "url": "https://forum.manjaro.org/login",
+        "domain": "forum.manjaro.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-151-DEVE-EN",
+        "url": "https://discuss.kubernetes.io/login",
+        "domain": "discuss.kubernetes.io",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-152-DEVE-EN",
+        "url": "https://github.com/login?client_id=5d0c64d804490ac5f8c4&return_to=%2Flogin%2Foauth%2Fauthorize%3Fclient_id%3D5d0c64d804490ac5f8c4%26redirect_uri%3Dhttps%253A%252F%252Fforum.djangoproject.com%252Fauth%252Fgithub%252Fcallback%26response_type%3Dcode%26scope%3Duser%253Aemail%26state%3Dc624925436fab513d1b23d5bdf80c23c93cd802d2e9a2bf7",
+        "domain": "github.com",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-153-DEVE-EN",
+        "url": "https://discuss.ocaml.org/login",
+        "domain": "discuss.ocaml.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-154-DEVE-EN",
+        "url": "https://forums.swift.org/login",
+        "domain": "forums.swift.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 99,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      },
+      {
+        "page_id": "SETR-155-DEVE-EN",
+        "url": "https://discourse.cmake.org/login",
+        "domain": "discourse.cmake.org",
+        "chrome_pred": 0,
+        "chrome_score": 0,
+        "crawler_pred": 1,
+        "crawler_score": 100,
+        "crawler_has_password": false,
+        "chrome_has_password": true
+      }
+    ],
+    "capture_sources": {
+      "mv3_extension": 54,
+      "cdp_fallback": 101
+    },
+    "screenshot_sources": {
+      "cdp_page_screenshot": 155
+    },
+    "strict_ed25519_valid_n": 155,
+    "by_sector": {
+      "community_forum": {
+        "n": 24,
+        "fp": 4,
+        "fpr": 0.1667,
+        "fpr_ci95": [
+          0.0668,
+          0.3585
+        ]
+      },
+      "developer_opensource": {
+        "n": 44,
+        "fp": 2,
+        "fpr": 0.0455,
+        "fpr_ci95": [
+          0.0126,
+          0.1513
+        ]
+      },
+      "ecommerce_retail": {
+        "n": 8,
+        "fp": 1,
+        "fpr": 0.125,
+        "fpr_ci95": [
+          0.0224,
+          0.4709
+        ]
+      },
+      "education_univ": {
+        "n": 39,
+        "fp": 2,
+        "fpr": 0.0513,
+        "fpr_ci95": [
+          0.0142,
+          0.1689
+        ]
+      },
+      "finance_banking": {
+        "n": 6,
+        "fp": 3,
+        "fpr": 0.5,
+        "fpr_ci95": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "government_public": {
+        "n": 5,
+        "fp": 1,
+        "fpr": 0.2,
+        "fpr_ci95": [
+          0.0362,
+          0.6245
+        ]
+      },
+      "news_media": {
+        "n": 5,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "tech_saas": {
+        "n": 14,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2153
+        ]
+      },
+      "telecom_isp": {
+        "n": 6,
+        "fp": 1,
+        "fpr": 0.1667,
+        "fpr_ci95": [
+          0.0301,
+          0.5635
+        ]
+      },
+      "travel_hospitality": {
+        "n": 4,
+        "fp": 1,
+        "fpr": 0.25,
+        "fpr_ci95": [
+          0.0456,
+          0.6994
+        ]
+      }
+    },
+    "by_language": {
+      "de": {
+        "n": 29,
+        "fp": 1,
+        "fpr": 0.0345,
+        "fpr_ci95": [
+          0.0061,
+          0.1718
+        ]
+      },
+      "en": {
+        "n": 94,
+        "fp": 8,
+        "fpr": 0.0851,
+        "fpr_ci95": [
+          0.0438,
+          0.159
+        ]
+      },
+      "es": {
+        "n": 12,
+        "fp": 2,
+        "fpr": 0.1667,
+        "fpr_ci95": [
+          0.047,
+          0.448
+        ]
+      },
+      "fr": {
+        "n": 2,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.6576
+        ]
+      },
+      "tr": {
+        "n": 18,
+        "fp": 4,
+        "fpr": 0.2222,
+        "fpr_ci95": [
+          0.09,
+          0.4521
+        ]
+      }
+    },
+    "by_external_form_action": {
+      "external_form_action=False": {
+        "n": 155,
+        "fp": 15,
+        "fpr": 0.0968,
+        "fpr_ci95": [
+          0.0595,
+          0.1535
+        ]
+      }
+    },
+    "by_credit_card_field": {
+      "has_credit_card=False": {
+        "n": 155,
+        "fp": 15,
+        "fpr": 0.0968,
+        "fpr_ci95": [
+          0.0595,
+          0.1535
+        ]
+      }
+    },
+    "by_password_field": {
+      "has_password=True": {
+        "n": 155,
+        "fp": 15,
+        "fpr": 0.0968,
+        "fpr_ci95": [
+          0.0595,
+          0.1535
+        ]
+      }
+    },
+    "fp_root_cause_counts": {
+      "brand_title_mismatch": 7,
+      "urgency_heuristic": 4,
+      "domain_similarity": 4,
+      "forensics_rule": 1
+    },
+    "false_positives": [
+      {
+        "page_id": "SETR-016-FINA-EN",
+        "url": "https://wise.com/login",
+        "domain": "wise.com",
+        "sector": "finance_banking",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 97,
+          "url_score": 97,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.9729,
+          "text_prob": 0.1857,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": true,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "limited"
+          ],
+          "triggers": [
+            "dom_rule:brand_title_mismatch_with_credential_form"
+          ],
+          "categories": [
+            "brand_title_mismatch"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-019-COMM-ES",
+        "url": "https://www.mediavida.com/login",
+        "domain": "www.mediavida.com",
+        "sector": "community_forum",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 86,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.86,
+          "text_prob": 0.4253,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": true,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:brand_title_mismatch_with_credential_form"
+          ],
+          "categories": [
+            "brand_title_mismatch"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-025-TRAV-EN",
+        "url": "https://www.hilton.com/en/hilton-honors/login/",
+        "domain": "www.hilton.com",
+        "sector": "travel_hospitality",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 43,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.43,
+          "text_prob": 0.6562,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "expired",
+            "locked",
+            "unauthorized",
+            "limited",
+            "verify your",
+            "confirm your"
+          ],
+          "triggers": [
+            "dom_rule:urgency_hits=['expired', 'locked', 'unauthorized', 'limited', 'verify your', 'confirm your']"
+          ],
+          "categories": [
+            "urgency_heuristic"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-027-ECOM-TR",
+        "url": "https://www.idefix.com/giris",
+        "domain": "www.idefix.com",
+        "sector": "ecommerce_retail",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 42,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.425,
+          "text_prob": 0.3716,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": true,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "hard_url:brand_spoofing",
+            "dom_rule:brand_spoof_with_credential_form"
+          ],
+          "categories": [
+            "domain_similarity"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-030-GOVE-TR",
+        "url": "https://enabiz.gov.tr/",
+        "domain": "enabiz.gov.tr",
+        "sector": "government_public",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 41,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.4167,
+          "text_prob": 0.2184,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "limited",
+            "acil"
+          ],
+          "triggers": [
+            "dom_rule:urgency_hits=['limited', 'acil']"
+          ],
+          "categories": [
+            "urgency_heuristic"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-041-FINA-EN",
+        "url": "https://online.lloydsbank.co.uk/personal/logon/login.jsp",
+        "domain": "online.lloydsbank.co.uk",
+        "sector": "finance_banking",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 35,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.35,
+          "text_prob": 0.0499,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "immediately",
+            "locked",
+            "confirm your"
+          ],
+          "triggers": [
+            "dom_rule:urgency_hits=['immediately', 'locked', 'confirm your']"
+          ],
+          "categories": [
+            "urgency_heuristic"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-045-EDUC-TR",
+        "url": "https://kimlik.ege.edu.tr/Identity/Account/Login?ReturnUrl=%2F",
+        "domain": "kimlik.ege.edu.tr",
+        "sector": "education_univ",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 45,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.45,
+          "text_prob": 0.3406,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": true,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:brand_title_mismatch_with_credential_form"
+          ],
+          "categories": [
+            "brand_title_mismatch"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-052-EDUC-TR",
+        "url": "https://bys.marmara.edu.tr/v2/Account/Login?ReturnUrl=%2Fv2%2F",
+        "domain": "bys.marmara.edu.tr",
+        "sector": "education_univ",
+        "language": "tr",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 46,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.46,
+          "text_prob": 0.7428,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": true,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "dom_rule:brand_title_mismatch_with_credential_form"
+          ],
+          "categories": [
+            "brand_title_mismatch"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-083-COMM-EN",
+        "url": "https://login.metafilter.com/",
+        "domain": "login.metafilter.com",
+        "sector": "community_forum",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 95,
+          "text_score": 90,
+          "forensics_score": 8
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.955,
+          "text_prob": 0.0362,
+          "forensics_score": 8,
+          "forensics_signals": [
+            "Şüpheli kelimeler: login (+8)"
+          ],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": true,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "hard_url:brand_spoofing",
+            "dom_rule:brand_spoof_with_credential_form"
+          ],
+          "categories": [
+            "domain_similarity"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-095-COMM-EN",
+        "url": "https://meta.discourse.org/login",
+        "domain": "meta.discourse.org",
+        "sector": "community_forum",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 100,
+          "url_score": 100,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 1.0,
+          "text_prob": 0.514,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": true,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "hard_url:brand_spoofing",
+            "dom_rule:brand_spoof_with_credential_form"
+          ],
+          "categories": [
+            "domain_similarity"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-104-DEVE-EN",
+        "url": "https://dashboard.render.com/login-next",
+        "domain": "dashboard.render.com",
+        "sector": "developer_opensource",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 99,
+          "url_score": 99,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.99,
+          "text_prob": 0.4662,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": true,
+          "brand_spoof": false,
+          "free_host": true,
+          "urgency_hits": [],
+          "triggers": [
+            "hard_url:free_host+url_prob=0.990",
+            "dom_rule:brand_title_mismatch_with_credential_form",
+            "dom_rule:free_host_with_credential_form"
+          ],
+          "categories": [
+            "brand_title_mismatch",
+            "forensics_rule"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-116-COMM-ES",
+        "url": "https://www.verkami.com/users/sign_in",
+        "domain": "www.verkami.com",
+        "sector": "community_forum",
+        "language": "es",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 5,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.05,
+          "text_prob": 0.0052,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": true,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "expired"
+          ],
+          "triggers": [
+            "dom_rule:brand_title_mismatch_with_credential_form"
+          ],
+          "categories": [
+            "brand_title_mismatch"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-123-FINA-EN",
+        "url": "https://www.investing.com/members-admin/login",
+        "domain": "www.investing.com",
+        "sector": "finance_banking",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 69,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.698,
+          "text_prob": 0.3344,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": true,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "limited"
+          ],
+          "triggers": [
+            "dom_rule:brand_title_mismatch_with_credential_form"
+          ],
+          "categories": [
+            "brand_title_mismatch"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-124-TELE-EN",
+        "url": "https://voip.ms/signin/index.php",
+        "domain": "voip.ms",
+        "sector": "telecom_isp",
+        "language": "en",
+        "decision": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 92,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 0.92,
+          "text_prob": 0.6899,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": false,
+          "free_host": false,
+          "urgency_hits": [
+            "limited",
+            "acil"
+          ],
+          "triggers": [
+            "dom_rule:urgency_hits=['limited', 'acil']"
+          ],
+          "categories": [
+            "urgency_heuristic"
+          ]
+        }
+      },
+      {
+        "page_id": "SETR-139-DEVE-DE",
+        "url": "https://forum.proxmox.com/login/",
+        "domain": "forum.proxmox.com",
+        "sector": "developer_opensource",
+        "language": "de",
+        "decision": {
+          "pred": 1,
+          "score": 100,
+          "url_score": 100,
+          "text_score": 90,
+          "forensics_score": 0
+        },
+        "diagnostic": {
+          "allowlisted_safe_domain": false,
+          "url_prob": 1.0,
+          "text_prob": 0.0919,
+          "forensics_score": 0,
+          "forensics_signals": [],
+          "external_form_action": false,
+          "has_password_field": true,
+          "has_credit_card_field": false,
+          "title_brand_mismatch": false,
+          "brand_spoof": true,
+          "free_host": false,
+          "urgency_hits": [],
+          "triggers": [
+            "hard_url:brand_spoofing",
+            "dom_rule:brand_spoof_with_credential_form"
+          ],
+          "categories": [
+            "domain_similarity"
+          ]
+        }
+      }
+    ]
+  },
+  "set_r_exclusions_summary": {
+    "total_candidates_screened": 599,
+    "total_excluded": 444,
+    "counts_by_reason": {
+      "robots_txt_disallowed": 80,
+      "bot_wall_or_captcha": 35,
+      "no_password_input_rendered": 135,
+      "http_or_navigation_error": 174,
+      "phishing_feed_hit": 20
+    }
+  },
+  "marker_checks": {
+    "set_r_marker_hits": 0,
+    "set_l_changed_on_strip": 0
+  }
+}

@@ -1,0 +1,11 @@
+# E3 Benign Addendum v2 — Deviations Log (`DEVIATIONS.md`)
+
+All pre-registered locks (`PREREGISTRATION.md`, `candidates_locked.json`, `PREREGISTRATION.sha256`, and remote git commit `1084423be32f1c49f898f0d504ebd9bc54f2cccb`) remain **completely untouched**. Zero candidates were added, removed, or reordered after capture began, and zero changes were made to `classifier_v2/` rules or models after inspecting any held-out output.
+
+## Deviation 1 — Host Wi-Fi Dropout During First Capture Pass (2026-12-07 UTC)
+- **What happened:** During the initial execution of `research/e3_benign_v2/run_heldout_v2.py`, host internet connectivity dropped transiently at candidate `SETR2-CAND-0214` (after screening 213 of 1,265 locked domains and capturing 31 valid `<input type="password">` pages: `v1 FP = 6/31`, `v2 FP = 1/31`). Because the initial harness did not pause on `net::ERR_INTERNET_DISCONNECTED`, the remaining `354` reachable candidates (`SETR2-CAND-0214` through `SETR2-CAND-1265`) immediately failed with `net::ERR_INTERNET_DISCONNECTED` in under 3 minutes.
+- **Corrective action (harness-only, zero classifier or candidate changes):**
+  1. Added a passive `_wait_for_internet()` guard in `run_heldout_v2.py` so if Chrome emits `net::ERR_INTERNET_DISCONNECTED` or `net::ERR_NETWORK_CHANGED`, the harness pauses until connectivity returns and retries that exact URL once instead of falsely marking the remaining pool unreachable.
+  2. Allowed `robots.txt`-permitted URLs that received HTTP `403` from Python `requests` (typically TLS/UA fingerprinting, NOT `429` rate-limiting or `robots.txt` disallow) to be evaluated directly by headed Chrome, where Chrome's own `http_status >= 400` and `detect_bot_wall_or_captcha` rules still enforce pre-scoring exclusions honestly.
+  3. Cleared the partial run outputs under `research/results/e3_benign_v2/{html,dom,screenshots,evidence_cases}/` and executed a single clean pass over the exact same SHA-256-locked `1,265`-domain `candidates_locked.json` in exact deterministic order.
+- **Impact on scientific validity:** Zero cherry-picking, zero candidate additions, zero rule changes after seeing held-out pages. The interrupted partial pass (`n = 31`: `v1 FP = 6/31`, `v2 FP = 1/31`) is recorded transparently above for full auditability.

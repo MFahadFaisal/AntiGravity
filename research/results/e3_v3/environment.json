@@ -1,0 +1,191 @@
+{
+  "frozen_utc": "2026-12-06T11:14:57.145970+00:00",
+  "package_version": "E3_v3.2",
+  "browser": {
+    "version": "Chrome/159.0.8154.6",
+    "extension_id": "nablbaococllpajehopdlgnnfokijled",
+    "extension_path": "browser_agent/",
+    "launch_flags_desktop": [
+      "--disable-extensions-except=<repo>/browser_agent",
+      "--load-extension=<repo>/browser_agent",
+      "--remote-debugging-port=<ephemeral>",
+      "--user-data-dir=<temp_profile>",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-background-networking",
+      "--disable-sync",
+      "--window-size=1280,800",
+      "--lang=tr-TR"
+    ],
+    "launch_flags_headless_addition": [
+      "--headless=new"
+    ]
+  },
+  "host_environment": {
+    "os": "Darwin 27.0.0",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": "8",
+    "python_version": "3.14.6",
+    "scikit_learn_version": "1.9.0",
+    "onnxruntime_version": "1.31.1",
+    "pandas_version": "3.0.5",
+    "numpy_version": "2.4.6",
+    "platform_full": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "python_dependencies": {
+    "fastapi": "0.139.2",
+    "uvicorn": "0.51.0",
+    "requests": "2.34.2",
+    "beautifulsoup4": "4.15.0",
+    "scikit-learn": "1.9.0",
+    "pandas": "3.0.5",
+    "numpy": "2.4.6",
+    "joblib": "1.5.3",
+    "websockets": "17.3",
+    "pillow": "12.3.0",
+    "cryptography": "49.0.0",
+    "onnxruntime": "1.31.1",
+    "catboost": "1.2.10",
+    "pytest": "9.1.1"
+  },
+  "test_suite_accounting": {
+    "bundled_standalone_test_file": "tests/test_research_suite.py",
+    "bundled_pytest_collected": 9,
+    "full_repository_pytest_collected": 45,
+    "full_repository_test_files": [
+      "tests/test_research_suite.py (9 tests)",
+      "tests/test_pipeline.py (28 tests)",
+      "tests/test_dns_sinkhole.py (5 tests)",
+      "tests/test_client_engine.py (3 tests)"
+    ]
+  },
+  "bundled_production_models": {
+    "bundled": true,
+    "private_data_audit": "0 private keys, 0 email strings, 0 local filesystem paths detected",
+    "files": {
+      "ai_engine/antigravity_url_model.pkl": {
+        "size_bytes": 3170497,
+        "sha256": "ad699c847796c10fd07949486a8e7b2ddbbf1345ce51fddac3f2cecf69efadbc"
+      },
+      "ai_engine/antigravity_text_model.pkl": {
+        "size_bytes": 447348,
+        "sha256": "64622351af96e527a810c983e540cd57ea5fea975d1b3f9ab93e03c8cce08b3c"
+      }
+    }
+  },
+  "evidence_integrity_verification_scope": {
+    "independently_verifiable_from_zip": 3,
+    "recorded_live_run_cases_not_bundled": 96,
+    "recorded_ephemeral_recrawl_cases_not_bundled": 20,
+    "explanation": "Only the 3 sealed sample cases under research/results/e3_v3/sample_sealed_cases/ are independently verifiable from this ZIP against pinned_collector_public.pem. The '100.0% Ed25519 integrity across 96 cases' figure is a recorded result from the original live run; original case_dir values were temporary OS directories and are not included in this archive."
+  },
+  "sample_sealed_cases_verification": {
+    "directory": "research/results/e3_v3/sample_sealed_cases",
+    "pinned_public_key": "research/results/e3_v3/sample_sealed_cases/pinned_collector_public.pem",
+    "pinned_public_key_fingerprint": "8ad8113db27a2571152baed42a83234a8a57cfd362d35b0dd8f1dbc1256d6896",
+    "private_key_bundled": false,
+    "independently_verifiable_cases_in_zip": 3,
+    "recorded_live_run_integrity_note": "Only these 3 sealed sample cases are independently verifiable from the ZIP. The '100.0% Ed25519 integrity across 96 cases' (and 20 ephemeral cases) figure is a recorded result from the original live run; the original case_dir values pointed to temporary OS directories that were not persisted and are not included in the ZIP.",
+    "verification_command": "python3 -c \"from pathlib import Path; import sys; sys.path.insert(0, 'antigravity_forensic_guard'); from src.forensics.evidence_locker import verify_case; pub = Path('research/results/e3_v3/sample_sealed_cases/pinned_collector_public.pem').read_text(); print([(d.name, verify_case(d, trusted_public_key_pem=pub, strict=True)['is_valid']) for d in sorted(Path('research/results/e3_v3/sample_sealed_cases').iterdir()) if d.is_dir()])\""
+  },
+  "marker_ablation_audit": {
+    "report_file": "research/results/e3_v3/marker_ablation_check.json",
+    "status": "cannot_rerun_directly_from_raw_results_json",
+    "direct_rerun_possible": false,
+    "n_total_observations": 192,
+    "n_compared": 0,
+    "n_changed": null,
+    "supplementary_bundled_sample_cases": {
+      "n_compared": 3,
+      "n_changed_vs_marked": 0,
+      "n_changed_vs_recorded": 0
+    },
+    "supplementary_lab_scenario_templates": {
+      "n_unique_scenarios": 48,
+      "n_template_bodies_tested": 84,
+      "n_changed": 0
+    }
+  },
+  "experimental_design": {
+    "scenario_mode": "stratified",
+    "unique_scenarios": 48,
+    "trials": 2,
+    "random_seed": 42,
+    "paired_observations": 96,
+    "order_counts": {
+      "chrome_first": 48,
+      "crawler_first": 48
+    },
+    "failed_trials": 0
+  },
+  "reproduction_commands": {
+    "desktop_chrome_mv3": "python3 research/e3_v3/run_e3_v3.py --mode stratified --trials 2 --headed",
+    "headless_chrome_mv3": "python3 research/e3_v3/run_e3_v3.py --mode stratified --trials 2",
+    "verify_bundled_sample_cases": "python3 -c \"from pathlib import Path; import sys; sys.path.insert(0, 'antigravity_forensic_guard'); from src.forensics.evidence_locker import verify_case; pub = Path('research/results/e3_v3/sample_sealed_cases/pinned_collector_public.pem').read_text(); print([(d.name, verify_case(d, trusted_public_key_pem=pub, strict=True)['is_valid']) for d in sorted(Path('research/results/e3_v3/sample_sealed_cases').iterdir()) if d.is_dir()])\"",
+    "run_marker_ablation_check": "python3 research/e3_v3/marker_ablation_rerun.py",
+    "run_bundled_tests": "python3 -m pytest -v tests/test_research_suite.py"
+  },
+  "artifact_sha256_checksums": {
+    "research/cloaking_lab.py": "9df9adafa4e89ba3edad10c415cf7919d4a1d52d3770474a1ca19585e0b230dd",
+    "research/run_experiments_e1_to_e5.py": "7fb3a9d2d84cf2708bb733dbefe36f4afa4c0ee92345e2b88fea0d99a6af01ed",
+    "research/FORENSIC_TRUST_MODEL.md": "fa2d7eb614eb986729aac1ef06c0b4024a790e3cd8a10b295e54596ee41c63ca",
+    "research/e3_v3/__init__.py": "e5443a530593f2579b5df7f1356814e9ad1ff1966a013e1a064c3bdf16275c82",
+    "research/e3_v3/scenario_manager.py": "aa4eec8c927d4427e756ac28fdadaa64eb1da461a47667b47599b87cb30b60f5",
+    "research/e3_v3/dom_comparator.py": "4468f67217daea936a246fb64fc582967a1bc9f59e420d46e48cf5005413190a",
+    "research/e3_v3/evidence_validator.py": "787eae96ca99bcc94ae2084de07b44dcee54c79bcf7f4b84b1b9a8bbace116d6",
+    "research/e3_v3/crawler_runner.py": "29430a015a6ad4d2cbd79a9cf78e7110fc836eaaae8f81cad53be281f141861c",
+    "research/e3_v3/chrome_runner.py": "68c15710779b076229e5784a59f313cd86d0edd2e8359b5aa6228ff9709a9800",
+    "research/e3_v3/run_e3_v3.py": "6838362253a9dc1489bde66529d731cc713f6c91ef13a6f5ab433b15b8222998",
+    "research/e3_v3/freeze_e3_v3.py": "54689573e4117d44c27057b6e462c195f9be7c24f8da013b25ce9a56e05169d8",
+    "research/e3_v3/marker_ablation_rerun.py": "8051d4210b8e4d4b0c959cdc3f9f0fda743593528fd237dcbd7bbe7bd1e668f4",
+    "research/results/e3_v3/raw_results.json": "0b1d460f5d5df530a6b452a65dd7a79a08c6ca76aa3ceb8235d7ee346ec9f04f",
+    "research/results/e3_v3/metrics.json": "4f32fdb1d3cfcfd6bc15df4b774a64057a77599a08119c3bd21d58c27026fa46",
+    "research/results/e3_v3/metrics_headless.json": "0ad78e9485102b37d33a087fc0ba33a90bad9e321913cc8e7f819f3d34e86eae",
+    "research/results/e3_v3/marker_ablation_check.json": "af416473d8cac46806615564488ade6b8795b2c0d368b51d39bd9552b3f072a7",
+    "research/results/e3_v3/E3_V3_REPORT.md": "8fd1741efd264128f34a1aca0a4e8469bbe71ecf52b0136840e4157b3c2e3162",
+    "research/results/e3_v3/E3_V3_HEADLESS_REPORT.md": "cdf0fc84932babbab3f17718751e73bfe94cf03e41f940545ee8898926c7ba73",
+    "ai_engine/feature_extractor.py": "f8f1d10d2e23e53887fb6e17dfa79e2cde98e3fefc68491b6869dc63fadaa74f",
+    "ai_engine/domain_intel.py": "8b5cf804dd0f35d89bbb6b8b945bafd7741478528f0f66db056f7773db62d43f",
+    "ai_engine/visual_detector.py": "ce1893987fae316558ab0f3e626295e30a1f8fe70d95b1bf72707f87368c112c",
+    "ai_engine/antigravity_url_model.pkl": "ad699c847796c10fd07949486a8e7b2ddbbf1345ce51fddac3f2cecf69efadbc",
+    "ai_engine/antigravity_text_model.pkl": "64622351af96e527a810c983e540cd57ea5fea975d1b3f9ab93e03c8cce08b3c",
+    "antigravity_forensic_guard/src/forensics/evidence_locker.py": "76822660236f7604831c81ab2a66e26712a8823b099f56b225307a2817b43b9e",
+    "browser_agent/manifest.json": "a4f39b83311f5c20ff6992fb831cffb9b28179ad718c58564d9cd984d7cae970",
+    "browser_agent/background.js": "6893068e08f560b5cde6f409cebf41f121e350ea10b241d52ee140176fbc8c51",
+    "browser_agent/content.js": "e01706ae0deb95d1560ca1446615e5a4bbd38a1863ecb186af77a926616148eb",
+    "browser_agent/popup.js": "08ccc6705e3cb79d50207237352ec55e2af80dad305285b6ecf0de231f2b4d2c",
+    "browser_agent/options.js": "6605d110ae088a92d7be8e959b63c1d530994b80c4296a199b7c38872d04dc8f",
+    "tests/test_research_suite.py": "e2ffaaabeed670f541272518b338713899a103547882634d5bffe9e6bab13ea0",
+    "requirements.txt": "deb57209788f80dcc4fbfad726e238189a66246d5bee508133a10b46206ebacf",
+    "README.md": "7e48413f1cc65a4f79fe4f51afb39eeba9a2fa62757a32f665349f44daf23190",
+    "research/results/e3_v3/sample_sealed_cases/pinned_collector_public.pem": "c4561c8d79a80c112a49799a5516c74affcfb4a114e0c2515a24fb4ea3c12907",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/case_report.md": "97c50052f6282abfd258163b3c4a67e1e6c82c3e78f29839f120c23b2013d816",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/collector_public.pem": "c4561c8d79a80c112a49799a5516c74affcfb4a114e0c2515a24fb4ea3c12907",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/custody_log.jsonl": "10b9a0491cc2522e1aeb4ea505134d098746f39ac6764ce86db40a97083b1468",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/dom_snapshot.html": "128aff67bcabb1152ca44d5a6d999c2a07f73df472ea6a2dcd84f1e085755f55",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/manifest.json": "d0677aa62401afbf3543421078c32cbfced0eb5db0db9e11f0f59e8c548c5c36",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/manifest.sha256": "6651178388e160c509204c8d26d811faab3dc22f8592739ad7d4a3a1871ef31f",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/manifest.sig": "efb28a080059bffdb2aee897bafe8ed6070015d1c995712fcd9aeb331c5d994b",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/network_and_features.json": "32dfc00f691985df945739acd643a81a96263df714537bcf8b884e3105d83b21",
+    "research/results/e3_v3/sample_sealed_cases/sample_clean_HO-CLEAN-01/screenshot.png": "a1b53af37f7390c0aeb432f038e15fd3445b562e4d8eded2fc4c268f27ab2202",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/case_report.md": "b315e991d7222f917b3674bd15d40970f1e7689b400866bec513ffcd261c7d12",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/collector_public.pem": "c4561c8d79a80c112a49799a5516c74affcfb4a114e0c2515a24fb4ea3c12907",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/custody_log.jsonl": "40fb6e80ddc9163cd588897b4388075afc22daa50b81d1afdd1fbfa02075e033",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/dom_snapshot.html": "f2029fd23a72baf1ba2b699f2446a3f4edcc4fbd38b36138058f8c7fdd391de5",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/manifest.json": "71e7a58d4b21f9d883d7d80528c0852d2dc2071f8d1726bdc006769db043aff9",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/manifest.sha256": "bb8db81df387240124141638c8e2839dabb85ec1b86ff97d527484f0c9a603af",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/manifest.sig": "672364c22be6f5367f2b94b0e401c708b825322da1ba48d220764a7ba0a2f7c3",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/network_and_features.json": "4301e4b9056a6e546cdcfc9947318a0de8bb658358e081528b63a4a78d7ed8d7",
+    "research/results/e3_v3/sample_sealed_cases/sample_benign_login_BM-BLOGIN-01/screenshot.png": "a1b53af37f7390c0aeb432f038e15fd3445b562e4d8eded2fc4c268f27ab2202",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/case_report.md": "e1ef2f629728efb2cb3b1e7af08effdb9e5d23113dc2c44be49c96ba94263d55",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/collector_public.pem": "c4561c8d79a80c112a49799a5516c74affcfb4a114e0c2515a24fb4ea3c12907",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/custody_log.jsonl": "7e019091e307ea61f9b418e87cabd6080c26100be5901e12e8a7c96db3005c37",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/dom_snapshot.html": "4824495f86df344be65aaa68bac0ca221700c2157af419fc0ac116d3e7aaa5f1",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/manifest.json": "3a98f1841abd85e79e337afbda8007c1a6ee76b14ca6ea5e8542e59df7eac902",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/manifest.sha256": "370dd7f7da8ef943ae3470ac995d5b6f6f261b78cc799bf278fdf47395ac952e",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/manifest.sig": "53b9aa5aaf4628be7dab01a1559f746eaaa79d8e7803fa1929094d40bae47fc3",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/network_and_features.json": "276660334cc0ea7cc4d9301c3847eecfe0de734693ff86260120739510b9cb14",
+    "research/results/e3_v3/sample_sealed_cases/sample_cloaked_phish_BM-CLOAK-43/screenshot.png": "3ca7ede5c051436193328a8c57d18330e88b36215fbc73e8f1e89527696e58f5"
+  }
+}

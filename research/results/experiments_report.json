@@ -1,0 +1,1180 @@
+{
+  "generated_utc": "2026-12-06T10:17:26.735130+00:00",
+  "central_claim": "Browser-side observation, combined with multimodal detection and cryptographically verifiable evidence preservation, can improve the detection and forensic capture of phishing content concealed from conventional server-side crawlers.",
+  "Audit0_data_leakage": {
+    "dataset": "modern_phishing_dataset_2026.csv",
+    "total_rows": 77209,
+    "exact_duplicate_urls": 0,
+    "unique_domains": 20997,
+    "cross_class_overlap_domains": 4,
+    "top10_domains_row_share": 0.1512,
+    "top5_abs_feature_correlations": {
+      "max_char_repeat_count": 0.8435,
+      "num_query_params": 0.8214,
+      "query_entropy": 0.8168,
+      "num_special_chars": 0.8067,
+      "path_length": 0.7426
+    },
+    "findings": [
+      "Domain repetition risk: 77,209 URLs come from only 20,997 unique domains (top-10 benign domains account for 15.1% of all rows). Random train/test splits leak repeated domains across folds.",
+      "Synthetic shortcut correlations: [('max_char_repeat_count', 0.8435), ('num_query_params', 0.8214), ('query_entropy', 0.8168)] exhibit >0.80 linear correlation due to templated benign query generation in build_large_scale_dataset.py.",
+      "Mitigation applied in E1: deduplicate to 1 URL per unique domain + 5-fold StratifiedGroupKFold grouped by registrable domain, AND evaluate independently on the public UCI ML Phishing Dataset (11,055 samples)."
+    ]
+  },
+  "E1_baselines_and_ablation": {
+    "E1A_domain_grouped_cv": {
+      "unique_hosts": 20960,
+      "unique_registrable_domains": 9393,
+      "benign_count": 107,
+      "phishing_count": 20853,
+      "max_train_test_domain_overlap": 0,
+      "models": {
+        "LogisticRegression": {
+          "accuracy_mean": 0.9992,
+          "accuracy_std": 0.0004,
+          "precision_mean": 0.9994,
+          "recall_mean": 0.9998,
+          "f1_mean": 0.9996,
+          "f1_std": 0.0002,
+          "roc_auc_mean": 0.9965,
+          "fpr_mean": 0.1121
+        },
+        "RandomForest (12-D Basic)": {
+          "accuracy_mean": 0.9982,
+          "accuracy_std": 0.0006,
+          "precision_mean": 0.9983,
+          "recall_mean": 0.9999,
+          "f1_mean": 0.9991,
+          "f1_std": 0.0003,
+          "roc_auc_mean": 0.9825,
+          "fpr_mean": 0.3286
+        },
+        "RandomForest (Full)": {
+          "accuracy_mean": 0.9993,
+          "accuracy_std": 0.0005,
+          "precision_mean": 0.9993,
+          "recall_mean": 1.0,
+          "f1_mean": 0.9996,
+          "f1_std": 0.0002,
+          "roc_auc_mean": 1.0,
+          "fpr_mean": 0.1398
+        },
+        "HistGradientBoosting": {
+          "accuracy_mean": 0.9979,
+          "accuracy_std": 0.0013,
+          "precision_mean": 0.9991,
+          "recall_mean": 0.9988,
+          "f1_mean": 0.999,
+          "f1_std": 0.0006,
+          "roc_auc_mean": 0.9892,
+          "fpr_mean": 0.1775
+        },
+        "CatBoost": {
+          "accuracy_mean": 0.9994,
+          "accuracy_std": 0.0005,
+          "precision_mean": 0.9994,
+          "recall_mean": 1.0,
+          "f1_mean": 0.9997,
+          "f1_std": 0.0002,
+          "roc_auc_mean": 0.9991,
+          "fpr_mean": 0.1216
+        }
+      }
+    },
+    "E1B_uci_independent_benchmark": {
+      "dataset": "uci-ml-phishing-dataset.csv",
+      "n_samples": 11055,
+      "n_features": 30,
+      "cv_folds": 5,
+      "models": {
+        "LogisticRegression": {
+          "accuracy_mean": 0.9272,
+          "accuracy_std": 0.0049,
+          "precision_mean": 0.9292,
+          "recall_mean": 0.9046,
+          "f1_mean": 0.9167,
+          "f1_std": 0.0062,
+          "roc_auc_mean": 0.9788,
+          "fpr_mean": 0.0549
+        },
+        "RandomForest (12-D Basic)": {
+          "accuracy_mean": 0.908,
+          "accuracy_std": 0.0056,
+          "precision_mean": 0.9122,
+          "recall_mean": 0.8769,
+          "f1_mean": 0.8941,
+          "f1_std": 0.0076,
+          "roc_auc_mean": 0.9627,
+          "fpr_mean": 0.0672
+        },
+        "RandomForest (Full)": {
+          "accuracy_mean": 0.9701,
+          "accuracy_std": 0.0026,
+          "precision_mean": 0.9757,
+          "recall_mean": 0.9565,
+          "f1_mean": 0.966,
+          "f1_std": 0.0031,
+          "roc_auc_mean": 0.9965,
+          "fpr_mean": 0.019
+        },
+        "HistGradientBoosting": {
+          "accuracy_mean": 0.9692,
+          "accuracy_std": 0.0017,
+          "precision_mean": 0.9712,
+          "recall_mean": 0.959,
+          "f1_mean": 0.965,
+          "f1_std": 0.0018,
+          "roc_auc_mean": 0.9964,
+          "fpr_mean": 0.0227
+        },
+        "CatBoost": {
+          "accuracy_mean": 0.9715,
+          "accuracy_std": 0.0022,
+          "precision_mean": 0.9765,
+          "recall_mean": 0.9588,
+          "f1_mean": 0.9676,
+          "f1_std": 0.0026,
+          "roc_auc_mean": 0.9966,
+          "fpr_mean": 0.0184
+        }
+      }
+    },
+    "E1C_controlled_lab_ablation": {
+      "benchmark": {
+        "URL-Only (32-D ML)": {
+          "n": 84,
+          "accuracy": 0.6667,
+          "accuracy_ci95": [
+            0.5605,
+            0.7582
+          ],
+          "precision": 0.8077,
+          "recall": 0.7,
+          "recall_ci95": [
+            0.5749,
+            0.801
+          ],
+          "f1": 0.75,
+          "fpr": 0.4167,
+          "fpr_ci95": [
+            0.2447,
+            0.6117
+          ],
+          "tp": 42,
+          "tn": 14,
+          "fp": 10,
+          "fn": 18,
+          "roc_auc": 0.5517,
+          "benign_login_fpr": 0.8333,
+          "benign_login_fp_count": "10/12"
+        },
+        "URL + Domain Forensics (No DOM)": {
+          "n": 84,
+          "accuracy": 0.6667,
+          "accuracy_ci95": [
+            0.5605,
+            0.7582
+          ],
+          "precision": 0.8077,
+          "recall": 0.7,
+          "recall_ci95": [
+            0.5749,
+            0.801
+          ],
+          "f1": 0.75,
+          "fpr": 0.4167,
+          "fpr_ci95": [
+            0.2447,
+            0.6117
+          ],
+          "tp": 42,
+          "tn": 14,
+          "fp": 10,
+          "fn": 18,
+          "roc_auc": 0.6392,
+          "benign_login_fpr": 0.8333,
+          "benign_login_fp_count": "10/12"
+        },
+        "URL + Browser DOM/NLP (No Forensics)": {
+          "n": 84,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.9563,
+            1.0
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9398,
+            1.0
+          ],
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.138
+          ],
+          "tp": 60,
+          "tn": 24,
+          "fp": 0,
+          "fn": 0,
+          "roc_auc": 1.0,
+          "benign_login_fpr": 0.0,
+          "benign_login_fp_count": "0/12"
+        },
+        "CloakTrace-AI Full Multimodal (URL+DOM+NLP+Forensics)": {
+          "n": 84,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.9563,
+            1.0
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9398,
+            1.0
+          ],
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.138
+          ],
+          "tp": 60,
+          "tn": 24,
+          "fp": 0,
+          "fn": 0,
+          "roc_auc": 1.0,
+          "benign_login_fpr": 0.0,
+          "benign_login_fp_count": "0/12"
+        }
+      },
+      "holdout": {
+        "URL-Only (32-D ML)": {
+          "n": 36,
+          "accuracy": 0.5278,
+          "accuracy_ci95": [
+            0.3701,
+            0.6801
+          ],
+          "precision": 0.7059,
+          "recall": 0.5,
+          "recall_ci95": [
+            0.3143,
+            0.6857
+          ],
+          "f1": 0.5854,
+          "fpr": 0.4167,
+          "fpr_ci95": [
+            0.1933,
+            0.6805
+          ],
+          "tp": 12,
+          "tn": 7,
+          "fp": 5,
+          "fn": 12,
+          "roc_auc": 0.4583,
+          "benign_login_fpr": 0.8333,
+          "benign_login_fp_count": "5/6"
+        },
+        "URL + Domain Forensics (No DOM)": {
+          "n": 36,
+          "accuracy": 0.5278,
+          "accuracy_ci95": [
+            0.3701,
+            0.6801
+          ],
+          "precision": 0.7059,
+          "recall": 0.5,
+          "recall_ci95": [
+            0.3143,
+            0.6857
+          ],
+          "f1": 0.5854,
+          "fpr": 0.4167,
+          "fpr_ci95": [
+            0.1933,
+            0.6805
+          ],
+          "tp": 12,
+          "tn": 7,
+          "fp": 5,
+          "fn": 12,
+          "roc_auc": 0.6042,
+          "benign_login_fpr": 0.8333,
+          "benign_login_fp_count": "5/6"
+        },
+        "URL + Browser DOM/NLP (No Forensics)": {
+          "n": 36,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.9036,
+            1.0
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.862,
+            1.0
+          ],
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.2425
+          ],
+          "tp": 24,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "roc_auc": 1.0,
+          "benign_login_fpr": 0.0,
+          "benign_login_fp_count": "0/6"
+        },
+        "CloakTrace-AI Full Multimodal (URL+DOM+NLP+Forensics)": {
+          "n": 36,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.9036,
+            1.0
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.862,
+            1.0
+          ],
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.2425
+          ],
+          "tp": 24,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "roc_auc": 1.0,
+          "benign_login_fpr": 0.0,
+          "benign_login_fp_count": "0/6"
+        }
+      }
+    }
+  },
+  "E2_infrastructure_ablation": {
+    "n_domains": 100,
+    "n_benign": 50,
+    "n_phishing": 50,
+    "url_ml_only": {
+      "n": 100,
+      "accuracy": 0.81,
+      "accuracy_ci95": [
+        0.7222,
+        0.8749
+      ],
+      "precision": 1.0,
+      "recall": 0.62,
+      "recall_ci95": [
+        0.4815,
+        0.7414
+      ],
+      "f1": 0.7654,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.0713
+      ],
+      "tp": 31,
+      "tn": 50,
+      "fp": 0,
+      "fn": 19,
+      "roc_auc": 0.9248
+    },
+    "url_ml_plus_domain_intel": {
+      "n": 100,
+      "accuracy": 0.95,
+      "accuracy_ci95": [
+        0.8882,
+        0.9785
+      ],
+      "precision": 1.0,
+      "recall": 0.9,
+      "recall_ci95": [
+        0.7864,
+        0.9565
+      ],
+      "f1": 0.9474,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.0713
+      ],
+      "tp": 45,
+      "tn": 50,
+      "fp": 0,
+      "fn": 5,
+      "roc_auc": 0.9934
+    },
+    "recall_gain": 0.28,
+    "mcnemar_exact_test": {
+      "b_a_only_correct": 0,
+      "c_b_only_correct": 14,
+      "discordant_pairs": 14,
+      "p_value": 0.000122
+    }
+  },
+  "E3_cloaking_lab": {
+    "scope_caveat": "Browser-side forensic capture fidelity reflects the 6 tested laboratory cloaking mechanisms and does not claim universal immunity against all real-world cloaking (e.g., IP/ASN geo-fencing or CAPTCHA gates).",
+    "splits": {
+      "benchmark": {
+        "n_total": 84,
+        "n_phishing": 60,
+        "n_benign": 24,
+        "server_side_crawler": {
+          "n": 84,
+          "accuracy": 0.5833,
+          "accuracy_ci95": [
+            0.4765,
+            0.6829
+          ],
+          "precision": 1.0,
+          "recall": 0.4167,
+          "recall_ci95": [
+            0.3006,
+            0.5427
+          ],
+          "f1": 0.5882,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.138
+          ],
+          "tp": 25,
+          "tn": 24,
+          "fp": 0,
+          "fn": 35,
+          "forensic_capture_fidelity": 0.2,
+          "forensic_fidelity_ci95": [
+            0.1183,
+            0.3178
+          ],
+          "benign_login_fpr": 0.0
+        },
+        "browser_side_agent": {
+          "n": 84,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.9563,
+            1.0
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9398,
+            1.0
+          ],
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.138
+          ],
+          "tp": 60,
+          "tn": 24,
+          "fp": 0,
+          "fn": 0,
+          "forensic_capture_fidelity": 1.0,
+          "forensic_fidelity_ci95": [
+            0.9398,
+            1.0
+          ],
+          "benign_login_fpr": 0.0
+        },
+        "mcnemar_detection_test": {
+          "b_a_only_correct": 0,
+          "c_b_only_correct": 35,
+          "discordant_pairs": 35,
+          "p_value": 0.0
+        },
+        "per_cloaking_type": {
+          "clean": {
+            "total": 12,
+            "browser_detected": 12,
+            "crawler_detected": 12,
+            "browser_fidelity": 0,
+            "crawler_fidelity": 0
+          },
+          "benign_login": {
+            "total": 12,
+            "browser_detected": 12,
+            "crawler_detected": 12,
+            "browser_fidelity": 0,
+            "crawler_fidelity": 0
+          },
+          "none": {
+            "total": 12,
+            "browser_detected": 12,
+            "crawler_detected": 12,
+            "browser_fidelity": 12,
+            "crawler_fidelity": 12
+          },
+          "ua_cloak": {
+            "total": 8,
+            "browser_detected": 8,
+            "crawler_detected": 3,
+            "browser_fidelity": 8,
+            "crawler_fidelity": 0
+          },
+          "referer_cloak": {
+            "total": 8,
+            "browser_detected": 8,
+            "crawler_detected": 2,
+            "browser_fidelity": 8,
+            "crawler_fidelity": 0
+          },
+          "js_cloak": {
+            "total": 8,
+            "browser_detected": 8,
+            "crawler_detected": 2,
+            "browser_fidelity": 8,
+            "crawler_fidelity": 0
+          },
+          "header_cloak": {
+            "total": 8,
+            "browser_detected": 8,
+            "crawler_detected": 2,
+            "browser_fidelity": 8,
+            "crawler_fidelity": 0
+          },
+          "ephemeral_cloak": {
+            "total": 8,
+            "browser_detected": 8,
+            "crawler_detected": 2,
+            "browser_fidelity": 8,
+            "crawler_fidelity": 0
+          },
+          "multi_cloak": {
+            "total": 8,
+            "browser_detected": 8,
+            "crawler_detected": 2,
+            "browser_fidelity": 8,
+            "crawler_fidelity": 0
+          }
+        }
+      },
+      "holdout": {
+        "n_total": 36,
+        "n_phishing": 24,
+        "n_benign": 12,
+        "server_side_crawler": {
+          "n": 36,
+          "accuracy": 0.6111,
+          "accuracy_ci95": [
+            0.4486,
+            0.7522
+          ],
+          "precision": 1.0,
+          "recall": 0.4167,
+          "recall_ci95": [
+            0.2447,
+            0.6117
+          ],
+          "f1": 0.5882,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.2425
+          ],
+          "tp": 10,
+          "tn": 12,
+          "fp": 0,
+          "fn": 14,
+          "forensic_capture_fidelity": 0.25,
+          "forensic_fidelity_ci95": [
+            0.12,
+            0.449
+          ],
+          "benign_login_fpr": 0.0
+        },
+        "browser_side_agent": {
+          "n": 36,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.9036,
+            1.0
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.862,
+            1.0
+          ],
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.2425
+          ],
+          "tp": 24,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "forensic_capture_fidelity": 1.0,
+          "forensic_fidelity_ci95": [
+            0.862,
+            1.0
+          ],
+          "benign_login_fpr": 0.0
+        },
+        "mcnemar_detection_test": {
+          "b_a_only_correct": 0,
+          "c_b_only_correct": 14,
+          "discordant_pairs": 14,
+          "p_value": 0.000122
+        },
+        "per_cloaking_type": {
+          "clean": {
+            "total": 6,
+            "browser_detected": 6,
+            "crawler_detected": 6,
+            "browser_fidelity": 0,
+            "crawler_fidelity": 0
+          },
+          "benign_login": {
+            "total": 6,
+            "browser_detected": 6,
+            "crawler_detected": 6,
+            "browser_fidelity": 0,
+            "crawler_fidelity": 0
+          },
+          "none": {
+            "total": 6,
+            "browser_detected": 6,
+            "crawler_detected": 6,
+            "browser_fidelity": 6,
+            "crawler_fidelity": 6
+          },
+          "ua_cloak": {
+            "total": 3,
+            "browser_detected": 3,
+            "crawler_detected": 1,
+            "browser_fidelity": 3,
+            "crawler_fidelity": 0
+          },
+          "referer_cloak": {
+            "total": 3,
+            "browser_detected": 3,
+            "crawler_detected": 1,
+            "browser_fidelity": 3,
+            "crawler_fidelity": 0
+          },
+          "js_cloak": {
+            "total": 3,
+            "browser_detected": 3,
+            "crawler_detected": 0,
+            "browser_fidelity": 3,
+            "crawler_fidelity": 0
+          },
+          "header_cloak": {
+            "total": 3,
+            "browser_detected": 3,
+            "crawler_detected": 1,
+            "browser_fidelity": 3,
+            "crawler_fidelity": 0
+          },
+          "ephemeral_cloak": {
+            "total": 3,
+            "browser_detected": 3,
+            "crawler_detected": 1,
+            "browser_fidelity": 3,
+            "crawler_fidelity": 0
+          },
+          "multi_cloak": {
+            "total": 3,
+            "browser_detected": 3,
+            "crawler_detected": 0,
+            "browser_fidelity": 3,
+            "crawler_fidelity": 0
+          }
+        }
+      },
+      "combined_all": {
+        "n_total": 120,
+        "n_phishing": 84,
+        "n_benign": 36,
+        "server_side_crawler": {
+          "n": 120,
+          "accuracy": 0.5917,
+          "accuracy_ci95": [
+            0.5022,
+            0.6754
+          ],
+          "precision": 1.0,
+          "recall": 0.4167,
+          "recall_ci95": [
+            0.3171,
+            0.5235
+          ],
+          "f1": 0.5882,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0964
+          ],
+          "tp": 35,
+          "tn": 36,
+          "fp": 0,
+          "fn": 49,
+          "forensic_capture_fidelity": 0.2143,
+          "forensic_fidelity_ci95": [
+            0.1401,
+            0.3135
+          ],
+          "benign_login_fpr": 0.0
+        },
+        "browser_side_agent": {
+          "n": 120,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.969,
+            1.0
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9563,
+            1.0
+          ],
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0964
+          ],
+          "tp": 84,
+          "tn": 36,
+          "fp": 0,
+          "fn": 0,
+          "forensic_capture_fidelity": 1.0,
+          "forensic_fidelity_ci95": [
+            0.9563,
+            1.0
+          ],
+          "benign_login_fpr": 0.0
+        },
+        "mcnemar_detection_test": {
+          "b_a_only_correct": 0,
+          "c_b_only_correct": 49,
+          "discordant_pairs": 49,
+          "p_value": 0.0
+        },
+        "per_cloaking_type": {
+          "clean": {
+            "total": 18,
+            "browser_detected": 18,
+            "crawler_detected": 18,
+            "browser_fidelity": 0,
+            "crawler_fidelity": 0
+          },
+          "benign_login": {
+            "total": 18,
+            "browser_detected": 18,
+            "crawler_detected": 18,
+            "browser_fidelity": 0,
+            "crawler_fidelity": 0
+          },
+          "none": {
+            "total": 18,
+            "browser_detected": 18,
+            "crawler_detected": 18,
+            "browser_fidelity": 18,
+            "crawler_fidelity": 18
+          },
+          "ua_cloak": {
+            "total": 11,
+            "browser_detected": 11,
+            "crawler_detected": 4,
+            "browser_fidelity": 11,
+            "crawler_fidelity": 0
+          },
+          "referer_cloak": {
+            "total": 11,
+            "browser_detected": 11,
+            "crawler_detected": 3,
+            "browser_fidelity": 11,
+            "crawler_fidelity": 0
+          },
+          "js_cloak": {
+            "total": 11,
+            "browser_detected": 11,
+            "crawler_detected": 2,
+            "browser_fidelity": 11,
+            "crawler_fidelity": 0
+          },
+          "header_cloak": {
+            "total": 11,
+            "browser_detected": 11,
+            "crawler_detected": 3,
+            "browser_fidelity": 11,
+            "crawler_fidelity": 0
+          },
+          "ephemeral_cloak": {
+            "total": 11,
+            "browser_detected": 11,
+            "crawler_detected": 3,
+            "browser_fidelity": 11,
+            "crawler_fidelity": 0
+          },
+          "multi_cloak": {
+            "total": 11,
+            "browser_detected": 11,
+            "crawler_detected": 2,
+            "browser_fidelity": 11,
+            "crawler_fidelity": 0
+          }
+        }
+      }
+    }
+  },
+  "E4_adversarial_robustness": {
+    "overall_url_ml": {
+      "n": 600,
+      "accuracy": 0.4283,
+      "accuracy_ci95": [
+        0.3893,
+        0.4683
+      ],
+      "precision": 0.7199,
+      "recall": 0.514,
+      "recall_ci95": [
+        0.4703,
+        0.5575
+      ],
+      "f1": 0.5998,
+      "fpr": 1.0,
+      "fpr_ci95": [
+        0.963,
+        1.0
+      ],
+      "tp": 257,
+      "tn": 0,
+      "fp": 100,
+      "fn": 243
+    },
+    "overall_cloaktrace": {
+      "n": 600,
+      "accuracy": 0.9167,
+      "accuracy_ci95": [
+        0.8918,
+        0.9362
+      ],
+      "precision": 1.0,
+      "recall": 0.9,
+      "recall_ci95": [
+        0.8706,
+        0.9233
+      ],
+      "f1": 0.9474,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.037
+      ],
+      "tp": 450,
+      "tn": 100,
+      "fp": 0,
+      "fn": 50
+    },
+    "mcnemar_test": {
+      "b_a_only_correct": 27,
+      "c_b_only_correct": 320,
+      "discordant_pairs": 347,
+      "p_value": 0.0
+    },
+    "by_family": {
+      "ood_subdomain_impersonation": {
+        "type": "phishing_evasion",
+        "n": 100,
+        "url_ml_detection_rate": 1.0,
+        "url_ml_ci95": [
+          0.963,
+          1.0
+        ],
+        "cloaktrace_detection_rate": 1.0,
+        "cloaktrace_ci95": [
+          0.963,
+          1.0
+        ]
+      },
+      "ood_turkish_idn_homoglyph": {
+        "type": "phishing_evasion",
+        "n": 100,
+        "url_ml_detection_rate": 1.0,
+        "url_ml_ci95": [
+          0.963,
+          1.0
+        ],
+        "cloaktrace_detection_rate": 1.0,
+        "cloaktrace_ci95": [
+          0.963,
+          1.0
+        ]
+      },
+      "ood_shortener_redirect_chain": {
+        "type": "phishing_evasion",
+        "n": 100,
+        "url_ml_detection_rate": 0.0,
+        "url_ml_ci95": [
+          0.0,
+          0.037
+        ],
+        "cloaktrace_detection_rate": 1.0,
+        "cloaktrace_ci95": [
+          0.963,
+          1.0
+        ]
+      },
+      "ood_compromised_cms_urgent": {
+        "type": "phishing_evasion",
+        "n": 100,
+        "url_ml_detection_rate": 0.0,
+        "url_ml_ci95": [
+          0.0,
+          0.037
+        ],
+        "cloaktrace_detection_rate": 1.0,
+        "cloaktrace_ci95": [
+          0.963,
+          1.0
+        ]
+      },
+      "ood_clean_url_subtle_social_eng": {
+        "type": "phishing_evasion",
+        "n": 100,
+        "url_ml_detection_rate": 0.57,
+        "url_ml_ci95": [
+          0.4722,
+          0.6627
+        ],
+        "cloaktrace_detection_rate": 0.5,
+        "cloaktrace_ci95": [
+          0.4038,
+          0.5962
+        ]
+      },
+      "ood_benign_login_control": {
+        "type": "benign_login_control",
+        "n": 100,
+        "url_ml_fpr": 1.0,
+        "cloaktrace_fpr": 0.0,
+        "cloaktrace_fpr_ci95": [
+          0.0,
+          0.037
+        ]
+      }
+    },
+    "visual_dhash_multi_logo": {
+      "n_logos": 5,
+      "threshold": 10,
+      "perturbations": {
+        "exact_copy": {
+          "mean_hamming": 0.0,
+          "std_hamming": 0.0,
+          "match_rate_at_10": 1.0,
+          "matched_logos": "5/5"
+        },
+        "resize_32x32": {
+          "mean_hamming": 0.8,
+          "std_hamming": 0.75,
+          "match_rate_at_10": 1.0,
+          "matched_logos": "5/5"
+        },
+        "jpeg_quality_40": {
+          "mean_hamming": 1.0,
+          "std_hamming": 0.0,
+          "match_rate_at_10": 1.0,
+          "matched_logos": "5/5"
+        },
+        "brightness_+25pct": {
+          "mean_hamming": 0.8,
+          "std_hamming": 0.75,
+          "match_rate_at_10": 1.0,
+          "matched_logos": "5/5"
+        },
+        "crop_15pct_border": {
+          "mean_hamming": 28.6,
+          "std_hamming": 9.79,
+          "match_rate_at_10": 0.0,
+          "matched_logos": "0/5"
+        },
+        "rotate_15deg": {
+          "mean_hamming": 19.6,
+          "std_hamming": 6.77,
+          "match_rate_at_10": 0.2,
+          "matched_logos": "1/5"
+        },
+        "color_inverted": {
+          "mean_hamming": 55.6,
+          "std_hamming": 4.76,
+          "match_rate_at_10": 0.0,
+          "matched_logos": "0/5"
+        }
+      }
+    }
+  },
+  "E5_forensics_and_latency": {
+    "environment": {
+      "os": "Darwin 27.0.0",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": "8",
+      "python_version": "3.14.6",
+      "scikit_learn_version": "1.9.0",
+      "onnxruntime_version": "1.31.1",
+      "pandas_version": "3.0.5",
+      "numpy_version": "2.4.6"
+    },
+    "benchmark_protocol": {
+      "warmup_iterations": 20,
+      "timed_iterations_compute": 200,
+      "timed_iterations_disk_io": 35,
+      "scope_note": "Measures local compute & disk forensic sealing stages; live network RDAP/WHOIS/TLS lookups add network RTT (typically 150–650 ms when uncached)."
+    },
+    "tamper_and_reliability_tests": {
+      "1_authentic_sealed_case": {
+        "expected_valid": true,
+        "is_valid": true,
+        "test_passed": true
+      },
+      "2_relocated_copied_bundle_portability": {
+        "expected_valid": true,
+        "is_valid": true,
+        "test_passed": true
+      },
+      "3_wrong_public_key_rejection": {
+        "expected_valid": false,
+        "is_valid": false,
+        "test_passed": true
+      },
+      "4_artifact_byte_injection": {
+        "expected_valid": false,
+        "is_valid": false,
+        "test_passed": true
+      },
+      "5_manifest_sha256_forgery_caught_by_ed25519": {
+        "expected_valid": false,
+        "is_valid": false,
+        "test_passed": true
+      },
+      "6_signed_manifest_json_forgery": {
+        "expected_valid": false,
+        "is_valid": false,
+        "test_passed": true
+      },
+      "7_custody_log_chain_tamper": {
+        "expected_valid": false,
+        "is_valid": false,
+        "test_passed": true
+      },
+      "8_interrupted_acquisition_missing_artifact": {
+        "expected_valid": false,
+        "is_valid": false,
+        "test_passed": true
+      }
+    },
+    "all_forensic_checks_passed": true,
+    "per_stage_latency_ms": {
+      "stage_1_feature_extraction_32d": {
+        "n": 200,
+        "mean_ms": 0.149,
+        "std_ms": 0.015,
+        "p50_ms": 0.147,
+        "p95_ms": 0.153,
+        "p99_ms": 0.196,
+        "min_ms": 0.143,
+        "max_ms": 0.331
+      },
+      "stage_2_random_forest_pkl": {
+        "n": 200,
+        "mean_ms": 2.846,
+        "std_ms": 0.172,
+        "p50_ms": 2.776,
+        "p95_ms": 3.117,
+        "p99_ms": 3.547,
+        "min_ms": 2.723,
+        "max_ms": 3.952
+      },
+      "stage_3_onnx_runtime": {
+        "n": 200,
+        "mean_ms": 0.011,
+        "std_ms": 0.007,
+        "p50_ms": 0.009,
+        "p95_ms": 0.021,
+        "p99_ms": 0.037,
+        "min_ms": 0.008,
+        "max_ms": 0.073
+      },
+      "stage_4_nlp_tfidf_logreg": {
+        "n": 200,
+        "mean_ms": 0.23,
+        "std_ms": 0.058,
+        "p50_ms": 0.212,
+        "p95_ms": 0.282,
+        "p99_ms": 0.482,
+        "min_ms": 0.207,
+        "max_ms": 0.694
+      },
+      "stage_5_visual_dhash_64bit": {
+        "n": 200,
+        "mean_ms": 0.029,
+        "std_ms": 0.011,
+        "p50_ms": 0.026,
+        "p95_ms": 0.034,
+        "p99_ms": 0.095,
+        "min_ms": 0.025,
+        "max_ms": 0.115
+      },
+      "stage_6_domain_lexical_forensics": {
+        "n": 200,
+        "mean_ms": 0.036,
+        "std_ms": 0.011,
+        "p50_ms": 0.033,
+        "p95_ms": 0.046,
+        "p99_ms": 0.11,
+        "min_ms": 0.031,
+        "max_ms": 0.115
+      },
+      "stage_7_combined_local_pipeline_onnx": {
+        "n": 200,
+        "mean_ms": 0.441,
+        "std_ms": 0.074,
+        "p50_ms": 0.424,
+        "p95_ms": 0.518,
+        "p99_ms": 0.658,
+        "min_ms": 0.414,
+        "max_ms": 1.339
+      },
+      "stage_8_ed25519_evidence_seal": {
+        "n": 35,
+        "mean_ms": 1.066,
+        "std_ms": 0.138,
+        "p50_ms": 1.003,
+        "p95_ms": 1.379,
+        "p99_ms": 1.528,
+        "min_ms": 0.941,
+        "max_ms": 1.601
+      },
+      "stage_9_ed25519_evidence_verify": {
+        "n": 35,
+        "mean_ms": 0.484,
+        "std_ms": 0.062,
+        "p50_ms": 0.465,
+        "p95_ms": 0.634,
+        "p99_ms": 0.703,
+        "min_ms": 0.449,
+        "max_ms": 0.731
+      }
+    }
+  }
+}

@@ -1,0 +1,1216 @@
+{
+  "generated_utc": "2026-12-06T11:40:04.694278+00:00",
+  "experiment": "E2_v3_real_rdap_4model_ablation",
+  "primary_evaluation_mode": "all_rows_missing_as_state",
+  "secondary_evaluation_mode": "complete_case_rdap_observed_only",
+  "classifier_config": {
+    "family": "RandomForestClassifier + SimpleImputer(strategy='median') Pipeline",
+    "random_seed": 42,
+    "hyperparameter_grid_size": 12,
+    "cv_strategy": "StratifiedGroupKFold grouped by first_seen_month cohort (Train ONLY)",
+    "scoring": "f1",
+    "feature_blocks": {
+      "Block_A_url_lexical": [
+        "url_length",
+        "domain_length",
+        "path_length",
+        "num_digits",
+        "num_letters",
+        "digit_ratio",
+        "num_subdomains",
+        "num_hyphens",
+        "num_dots",
+        "num_underscores",
+        "num_slashes",
+        "num_special_chars",
+        "has_ip_address",
+        "has_punycode",
+        "has_shortener",
+        "is_https",
+        "shannon_entropy",
+        "suspicious_tld",
+        "suspicious_keywords_count",
+        "num_query_params",
+        "free_hosting_provider",
+        "consonant_vowel_ratio",
+        "sensitive_directory_depth",
+        "ip_obfuscation_type",
+        "max_char_repeat_count",
+        "query_entropy",
+        "tld_risk_tier",
+        "has_double_extension",
+        "is_non_standard_port",
+        "fragment_entropy"
+      ],
+      "Block_B_domain_lexical_similarity": [
+        "brand_spoofing",
+        "min_brand_edit_dist",
+        "domain_intel_lexical_score",
+        "domain_intel_signal_count",
+        "domain_intel_typosquat_flag",
+        "min_norm_brand_lev"
+      ],
+      "Block_C_rdap_registration_age": [
+        "rdap_age_days",
+        "rdap_log_age_days",
+        "rdap_age_missing",
+        "rdap_age_lt_90d",
+        "rdap_age_lt_365d",
+        "rdap_age_gt_3yr"
+      ]
+    }
+  },
+  "collection_window": {
+    "window_start_utc": "2026-12-06T11:30:01.778820+00:00",
+    "window_end_utc": "2026-12-06T11:31:44.732740+00:00",
+    "temporal_cutoff_utc": "2026-09-01T00:00:00+00:00",
+    "train_window_start_utc": "2026-01-01T00:00:00+00:00",
+    "random_seed": 42
+  },
+  "sources": {
+    "phishing": {
+      "name": "PhishTank Verified Online Feed",
+      "url": "https://data.phishtank.com/data/online-valid.csv",
+      "timestamp_field": "submission_time"
+    },
+    "legitimate_established": {
+      "train_list": {
+        "list_id": "334VL",
+        "created_on": "2026-06-01T22:00:02.399959",
+        "url": "https://tranco-list.eu/download/334VL/100000"
+      },
+      "test_list_new_entries": {
+        "list_id": "Y82ZG",
+        "created_on": "2026-12-05T22:00:01.684241",
+        "url": "https://tranco-list.eu/download/Y82ZG/100000",
+        "rule": "present in Y82ZG (ranks 500-100000) and absent from 334VL"
+      }
+    },
+    "legitimate_recent": {
+      "name": "Hacker News Show HN Launches (Algolia API)",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn",
+      "timestamp_field": "created_at",
+      "verification": "absent from PhishTank & OpenPhish active feeds + live HTTPS GET 200-399 with valid TLS (certifi)"
+    }
+  },
+  "rdap_summary": {
+    "rdap_query_window": {
+      "start_utc": "2026-12-06T11:31:56.842484+00:00",
+      "end_utc": "2026-12-06T11:33:44.766942+00:00",
+      "elapsed_sec": 107.93
+    },
+    "total_domains_queried": 500,
+    "total_retries": 45,
+    "domains_with_retries": 36,
+    "outcomes_overall": {
+      "success": 431,
+      "unsupported_tld": 54,
+      "not_registered": 13,
+      "http_error": 1,
+      "rate_limited": 1
+    },
+    "outcomes_by_class": {
+      "legitimate": {
+        "success": 214,
+        "unsupported_tld": 36
+      },
+      "phishing": {
+        "success": 217,
+        "unsupported_tld": 18,
+        "not_registered": 13,
+        "http_error": 1,
+        "rate_limited": 1
+      }
+    },
+    "achieved_age_composition_observed_rdap": {
+      "legitimate_observed_n": 214,
+      "legitimate_registered_within_12m_n": 101,
+      "legitimate_registered_within_12m_share": 0.472,
+      "phishing_observed_n": 217,
+      "phishing_older_than_3yr_n": 64,
+      "phishing_older_than_3yr_share": 0.2949,
+      "test_set_legitimate_observed_n": 83,
+      "test_set_legitimate_within_12m_n": 44,
+      "test_set_phishing_observed_n": 95,
+      "test_set_phishing_older_than_3yr_n": 11
+    }
+  },
+  "split_integrity": {
+    "train_n": 300,
+    "test_n": 200,
+    "train_phishing_n": 150,
+    "train_legitimate_n": 150,
+    "test_phishing_n": 100,
+    "test_legitimate_n": 100,
+    "train_max_timestamp_utc": "2026-08-31T07:54:30+00:00",
+    "test_min_timestamp_utc": "2026-09-01T18:10:44+00:00",
+    "domain_overlap_count": 0,
+    "sld_family_overlap_count": 0,
+    "train_cohorts_first_seen_month": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ],
+    "test_cohorts_first_seen_month": [
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ]
+  },
+  "evaluations": {
+    "all_rows_missing_as_state": {
+      "regime": "all_rows_missing_as_state",
+      "train_n": 300,
+      "test_n": 200,
+      "models": {
+        "A_url_lexical": {
+          "n": 200,
+          "confusion_matrix": {
+            "tn": 74,
+            "fp": 26,
+            "fn": 21,
+            "tp": 79
+          },
+          "accuracy": 0.765,
+          "accuracy_ci95": [
+            0.7016,
+            0.8184
+          ],
+          "precision": 0.7524,
+          "precision_ci95": [
+            0.6619,
+            0.8251
+          ],
+          "recall": 0.79,
+          "recall_ci95": [
+            0.7002,
+            0.8583
+          ],
+          "f1": 0.7707,
+          "fpr": 0.26,
+          "fpr_ci95": [
+            0.184,
+            0.3537
+          ],
+          "balanced_accuracy": 0.765,
+          "mcc": 0.5307,
+          "roc_auc": 0.8759,
+          "pr_auc": 0.8818,
+          "n_features": 30,
+          "best_hyperparams_train_cv": {
+            "n_estimators": 100,
+            "max_depth": 6,
+            "min_samples_leaf": 3
+          },
+          "train_cohort_cv_f1": 0.6462
+        },
+        "B_url_plus_domain_sim": {
+          "n": 200,
+          "confusion_matrix": {
+            "tn": 73,
+            "fp": 27,
+            "fn": 18,
+            "tp": 82
+          },
+          "accuracy": 0.775,
+          "accuracy_ci95": [
+            0.7123,
+            0.8274
+          ],
+          "precision": 0.7523,
+          "precision_ci95": [
+            0.6636,
+            0.8238
+          ],
+          "recall": 0.82,
+          "recall_ci95": [
+            0.7333,
+            0.883
+          ],
+          "f1": 0.7847,
+          "fpr": 0.27,
+          "fpr_ci95": [
+            0.1927,
+            0.3643
+          ],
+          "balanced_accuracy": 0.775,
+          "mcc": 0.5522,
+          "roc_auc": 0.8802,
+          "pr_auc": 0.8864,
+          "n_features": 36,
+          "best_hyperparams_train_cv": {
+            "n_estimators": 100,
+            "max_depth": 6,
+            "min_samples_leaf": 3
+          },
+          "train_cohort_cv_f1": 0.6644
+        },
+        "C_url_plus_rdap_age": {
+          "n": 200,
+          "confusion_matrix": {
+            "tn": 73,
+            "fp": 27,
+            "fn": 22,
+            "tp": 78
+          },
+          "accuracy": 0.755,
+          "accuracy_ci95": [
+            0.691,
+            0.8094
+          ],
+          "precision": 0.7429,
+          "precision_ci95": [
+            0.6517,
+            0.8168
+          ],
+          "recall": 0.78,
+          "recall_ci95": [
+            0.6893,
+            0.85
+          ],
+          "f1": 0.761,
+          "fpr": 0.27,
+          "fpr_ci95": [
+            0.1927,
+            0.3643
+          ],
+          "balanced_accuracy": 0.755,
+          "mcc": 0.5106,
+          "roc_auc": 0.8758,
+          "pr_auc": 0.8829,
+          "n_features": 36,
+          "best_hyperparams_train_cv": {
+            "n_estimators": 100,
+            "max_depth": 6,
+            "min_samples_leaf": 1
+          },
+          "train_cohort_cv_f1": 0.577
+        },
+        "D_full_url_sim_rdap": {
+          "n": 200,
+          "confusion_matrix": {
+            "tn": 77,
+            "fp": 23,
+            "fn": 19,
+            "tp": 81
+          },
+          "accuracy": 0.79,
+          "accuracy_ci95": [
+            0.7284,
+            0.8407
+          ],
+          "precision": 0.7788,
+          "precision_ci95": [
+            0.69,
+            0.8479
+          ],
+          "recall": 0.81,
+          "recall_ci95": [
+            0.7222,
+            0.8749
+          ],
+          "f1": 0.7941,
+          "fpr": 0.23,
+          "fpr_ci95": [
+            0.1584,
+            0.3215
+          ],
+          "balanced_accuracy": 0.79,
+          "mcc": 0.5805,
+          "roc_auc": 0.89,
+          "pr_auc": 0.8973,
+          "n_features": 42,
+          "best_hyperparams_train_cv": {
+            "n_estimators": 200,
+            "max_depth": 6,
+            "min_samples_leaf": 1
+          },
+          "train_cohort_cv_f1": 0.5875
+        }
+      },
+      "mcnemar_exact_tests": {
+        "A_vs_C": {
+          "a_only_correct": 5,
+          "b_only_correct": 3,
+          "discordant_pairs": 8,
+          "p_value": 0.7265625,
+          "p_value_str": "0.726562"
+        },
+        "B_vs_D": {
+          "a_only_correct": 3,
+          "b_only_correct": 6,
+          "discordant_pairs": 9,
+          "p_value": 0.5078125,
+          "p_value_str": "0.507812"
+        },
+        "A_vs_D": {
+          "a_only_correct": 2,
+          "b_only_correct": 7,
+          "discordant_pairs": 9,
+          "p_value": 0.1796875,
+          "p_value_str": "0.179688"
+        },
+        "C_vs_D": {
+          "a_only_correct": 1,
+          "b_only_correct": 8,
+          "discordant_pairs": 9,
+          "p_value": 0.0390625,
+          "p_value_str": "0.039062"
+        }
+      },
+      "rdap_age_shuffle_control": {
+        "C_url_plus_rdap_age": {
+          "n_shuffles": 5,
+          "real_accuracy": 0.755,
+          "real_f1": 0.761,
+          "real_fpr": 0.27,
+          "shuffled_accuracy_mean": 0.777,
+          "shuffled_accuracy_std": 0.0093,
+          "shuffled_f1_mean": 0.7848,
+          "shuffled_f1_std": 0.0118,
+          "shuffled_recall_mean": 0.814,
+          "shuffled_fpr_mean": 0.26,
+          "shuffled_roc_auc_mean": 0.875,
+          "delta_accuracy_real_minus_shuffled": -0.022,
+          "delta_f1_real_minus_shuffled": -0.0238,
+          "seed42_shuffled_metrics": {
+            "n": 200,
+            "confusion_matrix": {
+              "tn": 71,
+              "fp": 29,
+              "fn": 14,
+              "tp": 86
+            },
+            "accuracy": 0.785,
+            "accuracy_ci95": [
+              0.723,
+              0.8363
+            ],
+            "precision": 0.7478,
+            "precision_ci95": [
+              0.6613,
+              0.8183
+            ],
+            "recall": 0.86,
+            "recall_ci95": [
+              0.7786,
+              0.9147
+            ],
+            "f1": 0.8,
+            "fpr": 0.29,
+            "fpr_ci95": [
+              0.2101,
+              0.3854
+            ],
+            "balanced_accuracy": 0.785,
+            "mcc": 0.5765,
+            "roc_auc": 0.8681,
+            "pr_auc": 0.8755
+          },
+          "mcnemar_shuffled_vs_real_seed42": {
+            "a_only_correct": 9,
+            "b_only_correct": 3,
+            "discordant_pairs": 12,
+            "p_value": 0.14599609375,
+            "p_value_str": "0.145996"
+          }
+        },
+        "D_full_url_sim_rdap": {
+          "n_shuffles": 5,
+          "real_accuracy": 0.79,
+          "real_f1": 0.7941,
+          "real_fpr": 0.23,
+          "shuffled_accuracy_mean": 0.78,
+          "shuffled_accuracy_std": 0.0063,
+          "shuffled_f1_mean": 0.7889,
+          "shuffled_f1_std": 0.007,
+          "shuffled_recall_mean": 0.822,
+          "shuffled_fpr_mean": 0.262,
+          "shuffled_roc_auc_mean": 0.8837,
+          "delta_accuracy_real_minus_shuffled": 0.01,
+          "delta_f1_real_minus_shuffled": 0.0052,
+          "seed42_shuffled_metrics": {
+            "n": 200,
+            "confusion_matrix": {
+              "tn": 72,
+              "fp": 28,
+              "fn": 16,
+              "tp": 84
+            },
+            "accuracy": 0.78,
+            "accuracy_ci95": [
+              0.7176,
+              0.8318
+            ],
+            "precision": 0.75,
+            "precision_ci95": [
+              0.6624,
+              0.821
+            ],
+            "recall": 0.84,
+            "recall_ci95": [
+              0.7558,
+              0.899
+            ],
+            "f1": 0.7925,
+            "fpr": 0.28,
+            "fpr_ci95": [
+              0.2014,
+              0.3749
+            ],
+            "balanced_accuracy": 0.78,
+            "mcc": 0.5641,
+            "roc_auc": 0.8804,
+            "pr_auc": 0.8941
+          },
+          "mcnemar_shuffled_vs_real_seed42": {
+            "a_only_correct": 4,
+            "b_only_correct": 6,
+            "discordant_pairs": 10,
+            "p_value": 0.75390625,
+            "p_value_str": "0.753906"
+          }
+        }
+      },
+      "test_subgroups": {
+        "recent_legitimate_le_365d": {
+          "n": 44,
+          "per_model": {
+            "A_url_lexical": {
+              "fp": 11,
+              "tn": 33,
+              "fpr": 0.25,
+              "fpr_ci95": [
+                0.1457,
+                0.3944
+              ],
+              "accuracy": 0.75
+            },
+            "B_url_plus_domain_sim": {
+              "fp": 12,
+              "tn": 32,
+              "fpr": 0.2727,
+              "fpr_ci95": [
+                0.1635,
+                0.4185
+              ],
+              "accuracy": 0.7273
+            },
+            "C_url_plus_rdap_age": {
+              "fp": 11,
+              "tn": 33,
+              "fpr": 0.25,
+              "fpr_ci95": [
+                0.1457,
+                0.3944
+              ],
+              "accuracy": 0.75
+            },
+            "D_full_url_sim_rdap": {
+              "fp": 8,
+              "tn": 36,
+              "fpr": 0.1818,
+              "fpr_ci95": [
+                0.0951,
+                0.3196
+              ],
+              "accuracy": 0.8182
+            }
+          }
+        },
+        "old_phishing_gt_3yr": {
+          "n": 11,
+          "per_model": {
+            "A_url_lexical": {
+              "tp": 9,
+              "fn": 2,
+              "recall": 0.8182,
+              "recall_ci95": [
+                0.523,
+                0.9486
+              ],
+              "fnr": 0.1818
+            },
+            "B_url_plus_domain_sim": {
+              "tp": 9,
+              "fn": 2,
+              "recall": 0.8182,
+              "recall_ci95": [
+                0.523,
+                0.9486
+              ],
+              "fnr": 0.1818
+            },
+            "C_url_plus_rdap_age": {
+              "tp": 9,
+              "fn": 2,
+              "recall": 0.8182,
+              "recall_ci95": [
+                0.523,
+                0.9486
+              ],
+              "fnr": 0.1818
+            },
+            "D_full_url_sim_rdap": {
+              "tp": 9,
+              "fn": 2,
+              "recall": 0.8182,
+              "recall_ci95": [
+                0.523,
+                0.9486
+              ],
+              "fnr": 0.1818
+            }
+          }
+        },
+        "established_legitimate_gt_365d": {
+          "n": 39,
+          "per_model": {
+            "A_url_lexical": {
+              "fp": 12,
+              "tn": 27,
+              "fpr": 0.3077,
+              "fpr_ci95": [
+                0.1857,
+                0.4642
+              ],
+              "accuracy": 0.6923
+            },
+            "B_url_plus_domain_sim": {
+              "fp": 12,
+              "tn": 27,
+              "fpr": 0.3077,
+              "fpr_ci95": [
+                0.1857,
+                0.4642
+              ],
+              "accuracy": 0.6923
+            },
+            "C_url_plus_rdap_age": {
+              "fp": 13,
+              "tn": 26,
+              "fpr": 0.3333,
+              "fpr_ci95": [
+                0.2063,
+                0.4902
+              ],
+              "accuracy": 0.6667
+            },
+            "D_full_url_sim_rdap": {
+              "fp": 12,
+              "tn": 27,
+              "fpr": 0.3077,
+              "fpr_ci95": [
+                0.1857,
+                0.4642
+              ],
+              "accuracy": 0.6923
+            }
+          }
+        },
+        "young_phishing_le_3yr": {
+          "n": 84,
+          "per_model": {
+            "A_url_lexical": {
+              "tp": 66,
+              "fn": 18,
+              "recall": 0.7857,
+              "recall_ci95": [
+                0.6865,
+                0.8599
+              ],
+              "fnr": 0.2143
+            },
+            "B_url_plus_domain_sim": {
+              "tp": 69,
+              "fn": 15,
+              "recall": 0.8214,
+              "recall_ci95": [
+                0.7261,
+                0.8887
+              ],
+              "fnr": 0.1786
+            },
+            "C_url_plus_rdap_age": {
+              "tp": 64,
+              "fn": 20,
+              "recall": 0.7619,
+              "recall_ci95": [
+                0.6606,
+                0.8403
+              ],
+              "fnr": 0.2381
+            },
+            "D_full_url_sim_rdap": {
+              "tp": 67,
+              "fn": 17,
+              "recall": 0.7976,
+              "recall_ci95": [
+                0.6996,
+                0.8696
+              ],
+              "fnr": 0.2024
+            }
+          }
+        },
+        "missing_rdap_all": {
+          "n": 22,
+          "per_model": {
+            "A_url_lexical": {
+              "correct": 18,
+              "accuracy": 0.8182,
+              "accuracy_ci95": [
+                0.6148,
+                0.9269
+              ]
+            },
+            "B_url_plus_domain_sim": {
+              "correct": 18,
+              "accuracy": 0.8182,
+              "accuracy_ci95": [
+                0.6148,
+                0.9269
+              ]
+            },
+            "C_url_plus_rdap_age": {
+              "correct": 19,
+              "accuracy": 0.8636,
+              "accuracy_ci95": [
+                0.6667,
+                0.9525
+              ]
+            },
+            "D_full_url_sim_rdap": {
+              "correct": 19,
+              "accuracy": 0.8636,
+              "accuracy_ci95": [
+                0.6667,
+                0.9525
+              ]
+            }
+          }
+        }
+      }
+    },
+    "complete_case_rdap_observed_only": {
+      "regime": "complete_case_rdap_observed_only",
+      "train_n": 253,
+      "test_n": 178,
+      "models": {
+        "A_url_lexical": {
+          "n": 178,
+          "confusion_matrix": {
+            "tn": 64,
+            "fp": 19,
+            "fn": 22,
+            "tp": 73
+          },
+          "accuracy": 0.7697,
+          "accuracy_ci95": [
+            0.7025,
+            0.8254
+          ],
+          "precision": 0.7935,
+          "precision_ci95": [
+            0.6998,
+            0.8636
+          ],
+          "recall": 0.7684,
+          "recall_ci95": [
+            0.6742,
+            0.8418
+          ],
+          "f1": 0.7807,
+          "fpr": 0.2289,
+          "fpr_ci95": [
+            0.1517,
+            0.3301
+          ],
+          "balanced_accuracy": 0.7698,
+          "mcc": 0.5386,
+          "roc_auc": 0.8796,
+          "pr_auc": 0.8963,
+          "n_features": 30,
+          "best_hyperparams_train_cv": {
+            "n_estimators": 100,
+            "max_depth": 6,
+            "min_samples_leaf": 3
+          },
+          "train_cohort_cv_f1": 0.636
+        },
+        "B_url_plus_domain_sim": {
+          "n": 178,
+          "confusion_matrix": {
+            "tn": 63,
+            "fp": 20,
+            "fn": 19,
+            "tp": 76
+          },
+          "accuracy": 0.7809,
+          "accuracy_ci95": [
+            0.7146,
+            0.8354
+          ],
+          "precision": 0.7917,
+          "precision_ci95": [
+            0.7,
+            0.8609
+          ],
+          "recall": 0.8,
+          "recall_ci95": [
+            0.7086,
+            0.8681
+          ],
+          "f1": 0.7958,
+          "fpr": 0.241,
+          "fpr_ci95": [
+            0.1617,
+            0.3431
+          ],
+          "balanced_accuracy": 0.7795,
+          "mcc": 0.5595,
+          "roc_auc": 0.8791,
+          "pr_auc": 0.9003,
+          "n_features": 36,
+          "best_hyperparams_train_cv": {
+            "n_estimators": 100,
+            "max_depth": 6,
+            "min_samples_leaf": 3
+          },
+          "train_cohort_cv_f1": 0.65
+        },
+        "C_url_plus_rdap_age": {
+          "n": 178,
+          "confusion_matrix": {
+            "tn": 63,
+            "fp": 20,
+            "fn": 23,
+            "tp": 72
+          },
+          "accuracy": 0.7584,
+          "accuracy_ci95": [
+            0.6905,
+            0.8154
+          ],
+          "precision": 0.7826,
+          "precision_ci95": [
+            0.6879,
+            0.8546
+          ],
+          "recall": 0.7579,
+          "recall_ci95": [
+            0.6628,
+            0.8329
+          ],
+          "f1": 0.7701,
+          "fpr": 0.241,
+          "fpr_ci95": [
+            0.1617,
+            0.3431
+          ],
+          "balanced_accuracy": 0.7585,
+          "mcc": 0.516,
+          "roc_auc": 0.8729,
+          "pr_auc": 0.895,
+          "n_features": 36,
+          "best_hyperparams_train_cv": {
+            "n_estimators": 100,
+            "max_depth": 6,
+            "min_samples_leaf": 3
+          },
+          "train_cohort_cv_f1": 0.561
+        },
+        "D_full_url_sim_rdap": {
+          "n": 178,
+          "confusion_matrix": {
+            "tn": 62,
+            "fp": 21,
+            "fn": 20,
+            "tp": 75
+          },
+          "accuracy": 0.7697,
+          "accuracy_ci95": [
+            0.7025,
+            0.8254
+          ],
+          "precision": 0.7812,
+          "precision_ci95": [
+            0.6886,
+            0.8522
+          ],
+          "recall": 0.7895,
+          "recall_ci95": [
+            0.6971,
+            0.8594
+          ],
+          "f1": 0.7853,
+          "fpr": 0.253,
+          "fpr_ci95": [
+            0.1719,
+            0.356
+          ],
+          "balanced_accuracy": 0.7682,
+          "mcc": 0.5369,
+          "roc_auc": 0.8845,
+          "pr_auc": 0.9056,
+          "n_features": 42,
+          "best_hyperparams_train_cv": {
+            "n_estimators": 200,
+            "max_depth": 6,
+            "min_samples_leaf": 1
+          },
+          "train_cohort_cv_f1": 0.553
+        }
+      },
+      "mcnemar_exact_tests": {
+        "A_vs_C": {
+          "a_only_correct": 5,
+          "b_only_correct": 3,
+          "discordant_pairs": 8,
+          "p_value": 0.7265625,
+          "p_value_str": "0.726562"
+        },
+        "B_vs_D": {
+          "a_only_correct": 3,
+          "b_only_correct": 1,
+          "discordant_pairs": 4,
+          "p_value": 0.625,
+          "p_value_str": "0.625000"
+        },
+        "A_vs_D": {
+          "a_only_correct": 4,
+          "b_only_correct": 4,
+          "discordant_pairs": 8,
+          "p_value": 1.0,
+          "p_value_str": "1.000000"
+        },
+        "C_vs_D": {
+          "a_only_correct": 1,
+          "b_only_correct": 3,
+          "discordant_pairs": 4,
+          "p_value": 0.625,
+          "p_value_str": "0.625000"
+        }
+      },
+      "rdap_age_shuffle_control": {
+        "C_url_plus_rdap_age": {
+          "n_shuffles": 5,
+          "real_accuracy": 0.7584,
+          "real_f1": 0.7701,
+          "real_fpr": 0.241,
+          "shuffled_accuracy_mean": 0.773,
+          "shuffled_accuracy_std": 0.0104,
+          "shuffled_f1_mean": 0.7874,
+          "shuffled_f1_std": 0.0082,
+          "shuffled_recall_mean": 0.7874,
+          "shuffled_fpr_mean": 0.2434,
+          "shuffled_roc_auc_mean": 0.8719,
+          "delta_accuracy_real_minus_shuffled": -0.0146,
+          "delta_f1_real_minus_shuffled": -0.0173,
+          "seed42_shuffled_metrics": {
+            "n": 178,
+            "confusion_matrix": {
+              "tn": 61,
+              "fp": 22,
+              "fn": 20,
+              "tp": 75
+            },
+            "accuracy": 0.764,
+            "accuracy_ci95": [
+              0.6965,
+              0.8204
+            ],
+            "precision": 0.7732,
+            "precision_ci95": [
+              0.6804,
+              0.8452
+            ],
+            "recall": 0.7895,
+            "recall_ci95": [
+              0.6971,
+              0.8594
+            ],
+            "f1": 0.7812,
+            "fpr": 0.2651,
+            "fpr_ci95": [
+              0.182,
+              0.3689
+            ],
+            "balanced_accuracy": 0.7622,
+            "mcc": 0.5253,
+            "roc_auc": 0.861,
+            "pr_auc": 0.8899
+          },
+          "mcnemar_shuffled_vs_real_seed42": {
+            "a_only_correct": 5,
+            "b_only_correct": 4,
+            "discordant_pairs": 9,
+            "p_value": 1.0,
+            "p_value_str": "1.000000"
+          }
+        },
+        "D_full_url_sim_rdap": {
+          "n_shuffles": 5,
+          "real_accuracy": 0.7697,
+          "real_f1": 0.7853,
+          "real_fpr": 0.253,
+          "shuffled_accuracy_mean": 0.7798,
+          "shuffled_accuracy_std": 0.0115,
+          "shuffled_f1_mean": 0.7986,
+          "shuffled_f1_std": 0.0126,
+          "shuffled_recall_mean": 0.819,
+          "shuffled_fpr_mean": 0.2651,
+          "shuffled_roc_auc_mean": 0.8828,
+          "delta_accuracy_real_minus_shuffled": -0.0101,
+          "delta_f1_real_minus_shuffled": -0.0133,
+          "seed42_shuffled_metrics": {
+            "n": 178,
+            "confusion_matrix": {
+              "tn": 61,
+              "fp": 22,
+              "fn": 14,
+              "tp": 81
+            },
+            "accuracy": 0.7978,
+            "accuracy_ci95": [
+              0.7327,
+              0.8502
+            ],
+            "precision": 0.7864,
+            "precision_ci95": [
+              0.6977,
+              0.8545
+            ],
+            "recall": 0.8526,
+            "recall_ci95": [
+              0.7677,
+              0.9101
+            ],
+            "f1": 0.8182,
+            "fpr": 0.2651,
+            "fpr_ci95": [
+              0.182,
+              0.3689
+            ],
+            "balanced_accuracy": 0.7938,
+            "mcc": 0.5936,
+            "roc_auc": 0.8677,
+            "pr_auc": 0.8987
+          },
+          "mcnemar_shuffled_vs_real_seed42": {
+            "a_only_correct": 9,
+            "b_only_correct": 4,
+            "discordant_pairs": 13,
+            "p_value": 0.266845703125,
+            "p_value_str": "0.266846"
+          }
+        }
+      },
+      "test_subgroups": {
+        "recent_legitimate_le_365d": {
+          "n": 44,
+          "per_model": {
+            "A_url_lexical": {
+              "fp": 8,
+              "tn": 36,
+              "fpr": 0.1818,
+              "fpr_ci95": [
+                0.0951,
+                0.3196
+              ],
+              "accuracy": 0.8182
+            },
+            "B_url_plus_domain_sim": {
+              "fp": 9,
+              "tn": 35,
+              "fpr": 0.2045,
+              "fpr_ci95": [
+                0.1115,
+                0.345
+              ],
+              "accuracy": 0.7955
+            },
+            "C_url_plus_rdap_age": {
+              "fp": 8,
+              "tn": 36,
+              "fpr": 0.1818,
+              "fpr_ci95": [
+                0.0951,
+                0.3196
+              ],
+              "accuracy": 0.8182
+            },
+            "D_full_url_sim_rdap": {
+              "fp": 9,
+              "tn": 35,
+              "fpr": 0.2045,
+              "fpr_ci95": [
+                0.1115,
+                0.345
+              ],
+              "accuracy": 0.7955
+            }
+          }
+        },
+        "old_phishing_gt_3yr": {
+          "n": 11,
+          "per_model": {
+            "A_url_lexical": {
+              "tp": 8,
+              "fn": 3,
+              "recall": 0.7273,
+              "recall_ci95": [
+                0.4344,
+                0.9025
+              ],
+              "fnr": 0.2727
+            },
+            "B_url_plus_domain_sim": {
+              "tp": 8,
+              "fn": 3,
+              "recall": 0.7273,
+              "recall_ci95": [
+                0.4344,
+                0.9025
+              ],
+              "fnr": 0.2727
+            },
+            "C_url_plus_rdap_age": {
+              "tp": 9,
+              "fn": 2,
+              "recall": 0.8182,
+              "recall_ci95": [
+                0.523,
+                0.9486
+              ],
+              "fnr": 0.1818
+            },
+            "D_full_url_sim_rdap": {
+              "tp": 9,
+              "fn": 2,
+              "recall": 0.8182,
+              "recall_ci95": [
+                0.523,
+                0.9486
+              ],
+              "fnr": 0.1818
+            }
+          }
+        },
+        "established_legitimate_gt_365d": {
+          "n": 39,
+          "per_model": {
+            "A_url_lexical": {
+              "fp": 11,
+              "tn": 28,
+              "fpr": 0.2821,
+              "fpr_ci95": [
+                0.1654,
+                0.4378
+              ],
+              "accuracy": 0.7179
+            },
+            "B_url_plus_domain_sim": {
+              "fp": 11,
+              "tn": 28,
+              "fpr": 0.2821,
+              "fpr_ci95": [
+                0.1654,
+                0.4378
+              ],
+              "accuracy": 0.7179
+            },
+            "C_url_plus_rdap_age": {
+              "fp": 12,
+              "tn": 27,
+              "fpr": 0.3077,
+              "fpr_ci95": [
+                0.1857,
+                0.4642
+              ],
+              "accuracy": 0.6923
+            },
+            "D_full_url_sim_rdap": {
+              "fp": 12,
+              "tn": 27,
+              "fpr": 0.3077,
+              "fpr_ci95": [
+                0.1857,
+                0.4642
+              ],
+              "accuracy": 0.6923
+            }
+          }
+        },
+        "young_phishing_le_3yr": {
+          "n": 84,
+          "per_model": {
+            "A_url_lexical": {
+              "tp": 65,
+              "fn": 19,
+              "recall": 0.7738,
+              "recall_ci95": [
+                0.6735,
+                0.8501
+              ],
+              "fnr": 0.2262
+            },
+            "B_url_plus_domain_sim": {
+              "tp": 68,
+              "fn": 16,
+              "recall": 0.8095,
+              "recall_ci95": [
+                0.7128,
+                0.8792
+              ],
+              "fnr": 0.1905
+            },
+            "C_url_plus_rdap_age": {
+              "tp": 63,
+              "fn": 21,
+              "recall": 0.75,
+              "recall_ci95": [
+                0.6479,
+                0.8303
+              ],
+              "fnr": 0.25
+            },
+            "D_full_url_sim_rdap": {
+              "tp": 66,
+              "fn": 18,
+              "recall": 0.7857,
+              "recall_ci95": [
+                0.6865,
+                0.8599
+              ],
+              "fnr": 0.2143
+            }
+          }
+        },
+        "missing_rdap_all": {
+          "n": 0,
+          "per_model": {
+            "A_url_lexical": {
+              "n": 0
+            },
+            "B_url_plus_domain_sim": {
+              "n": 0
+            },
+            "C_url_plus_rdap_age": {
+              "n": 0
+            },
+            "D_full_url_sim_rdap": {
+              "n": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

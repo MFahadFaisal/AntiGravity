@@ -1,0 +1,251 @@
+{
+  "rdap_query_window": {
+    "start_utc": "2026-12-06T12:16:46.581382+00:00",
+    "end_utc": "2026-12-06T12:21:06.919738+00:00",
+    "elapsed_sec": 260.35
+  },
+  "total_domains_queried": 1300,
+  "total_retries": 304,
+  "domains_with_retries": 157,
+  "outcomes_overall": {
+    "success": 1157,
+    "not_registered": 12,
+    "unsupported_tld": 106,
+    "rate_limited": 23,
+    "missing_registration_date": 2
+  },
+  "outcomes_by_class": {
+    "legitimate": {
+      "success": 579,
+      "unsupported_tld": 69,
+      "missing_registration_date": 1,
+      "not_registered": 1
+    },
+    "phishing": {
+      "success": 578,
+      "not_registered": 11,
+      "unsupported_tld": 37,
+      "rate_limited": 23,
+      "missing_registration_date": 1
+    }
+  },
+  "outcomes_by_class_split": {
+    "legitimate|test": {
+      "success": 231,
+      "unsupported_tld": 28,
+      "not_registered": 1
+    },
+    "legitimate|train": {
+      "success": 348,
+      "unsupported_tld": 41,
+      "missing_registration_date": 1
+    },
+    "phishing|test": {
+      "success": 230,
+      "rate_limited": 18,
+      "unsupported_tld": 8,
+      "not_registered": 4
+    },
+    "phishing|train": {
+      "success": 348,
+      "not_registered": 7,
+      "unsupported_tld": 29,
+      "rate_limited": 5,
+      "missing_registration_date": 1
+    }
+  },
+  "age_distribution_and_balance": {
+    "primary_age_metric": "age_at_seen_days",
+    "by_class_overall_seen": {
+      "legitimate": {
+        "n_observed": 579,
+        "median_days": 2334.73,
+        "mean_days": 4356.87,
+        "n_le_365d": 228,
+        "share_le_365d": 0.3938,
+        "n_gt_1095d": 314,
+        "share_gt_1095d": 0.5423
+      },
+      "phishing": {
+        "n_observed": 578,
+        "median_days": 3.44,
+        "mean_days": 459.76,
+        "n_le_365d": 498,
+        "share_le_365d": 0.8616,
+        "n_gt_1095d": 54,
+        "share_gt_1095d": 0.0934
+      }
+    },
+    "by_class_split_seen": {
+      "legitimate|test": {
+        "n_observed": 231,
+        "median_days": 2708.48,
+        "mean_days": 4417.45,
+        "n_le_365d": 94,
+        "share_le_365d": 0.4069,
+        "n_gt_1095d": 124,
+        "share_gt_1095d": 0.5368
+      },
+      "legitimate|train": {
+        "n_observed": 348,
+        "median_days": 2119.37,
+        "mean_days": 4316.66,
+        "n_le_365d": 134,
+        "share_le_365d": 0.3851,
+        "n_gt_1095d": 190,
+        "share_gt_1095d": 0.546
+      },
+      "phishing|test": {
+        "n_observed": 230,
+        "median_days": 3.26,
+        "mean_days": 232.21,
+        "n_le_365d": 211,
+        "share_le_365d": 0.9174,
+        "n_gt_1095d": 11,
+        "share_gt_1095d": 0.0478
+      },
+      "phishing|train": {
+        "n_observed": 348,
+        "median_days": 4.01,
+        "mean_days": 610.15,
+        "n_le_365d": 287,
+        "share_le_365d": 0.8247,
+        "n_gt_1095d": 43,
+        "share_gt_1095d": 0.1236
+      }
+    },
+    "by_class_split_query": {
+      "legitimate|test": {
+        "n_observed": 231,
+        "median_days": 2715.25,
+        "mean_days": 4425.2,
+        "n_le_365d": 94,
+        "share_le_365d": 0.4069,
+        "n_gt_1095d": 124,
+        "share_gt_1095d": 0.5368
+      },
+      "legitimate|train": {
+        "n_observed": 348,
+        "median_days": 2170.35,
+        "mean_days": 4359.82,
+        "n_le_365d": 133,
+        "share_le_365d": 0.3822,
+        "n_gt_1095d": 190,
+        "share_gt_1095d": 0.546
+      },
+      "phishing|test": {
+        "n_observed": 230,
+        "median_days": 15.27,
+        "mean_days": 241.11,
+        "n_le_365d": 206,
+        "share_le_365d": 0.8957,
+        "n_gt_1095d": 11,
+        "share_gt_1095d": 0.0478
+      },
+      "phishing|train": {
+        "n_observed": 348,
+        "median_days": 44.43,
+        "mean_days": 644.94,
+        "n_le_365d": 277,
+        "share_le_365d": 0.796,
+        "n_gt_1095d": 44,
+        "share_gt_1095d": 0.1264
+      }
+    },
+    "by_class_source_split_seen": {
+      "legitimate|hn_show_hn_verified|test": {
+        "n_observed": 118,
+        "median_days": 56.72,
+        "mean_days": 515.83,
+        "n_le_365d": 93,
+        "share_le_365d": 0.7881,
+        "n_gt_1095d": 12,
+        "share_gt_1095d": 0.1017
+      },
+      "legitimate|hn_show_hn_verified|train": {
+        "n_observed": 173,
+        "median_days": 69.08,
+        "mean_days": 797.05,
+        "n_le_365d": 133,
+        "share_le_365d": 0.7688,
+        "n_gt_1095d": 21,
+        "share_gt_1095d": 0.1214
+      },
+      "legitimate|tranco_Y82ZG_hn_story|test": {
+        "n_observed": 113,
+        "median_days": 9225.63,
+        "mean_days": 8491.71,
+        "n_le_365d": 1,
+        "share_le_365d": 0.0088,
+        "n_gt_1095d": 112,
+        "share_gt_1095d": 0.9912
+      },
+      "legitimate|tranco_Y82ZG_hn_story|train": {
+        "n_observed": 175,
+        "median_days": 8711.86,
+        "mean_days": 7796.05,
+        "n_le_365d": 1,
+        "share_le_365d": 0.0057,
+        "n_gt_1095d": 169,
+        "share_gt_1095d": 0.9657
+      },
+      "phishing|phishtank_online_valid|test": {
+        "n_observed": 230,
+        "median_days": 3.26,
+        "mean_days": 232.21,
+        "n_le_365d": 211,
+        "share_le_365d": 0.9174,
+        "n_gt_1095d": 11,
+        "share_gt_1095d": 0.0478
+      },
+      "phishing|phishtank_online_valid|train": {
+        "n_observed": 348,
+        "median_days": 4.01,
+        "mean_days": 610.15,
+        "n_le_365d": 287,
+        "share_le_365d": 0.8247,
+        "n_gt_1095d": 43,
+        "share_gt_1095d": 0.1236
+      }
+    },
+    "preregistered_balance_gate": {
+      "max_share_shift_threshold": 0.2,
+      "all_gates_passed": true,
+      "checks": {
+        "legitimate_share_le_365d_shift": {
+          "train": 0.3851,
+          "test": 0.4069,
+          "abs_diff": 0.0218,
+          "threshold": 0.2,
+          "passed": true
+        },
+        "legitimate_share_gt_1095d_shift": {
+          "train": 0.546,
+          "test": 0.5368,
+          "abs_diff": 0.0092,
+          "threshold": 0.2,
+          "passed": true
+        },
+        "phishing_share_le_365d_shift": {
+          "train": 0.8247,
+          "test": 0.9174,
+          "abs_diff": 0.0927,
+          "threshold": 0.2,
+          "passed": true
+        },
+        "phishing_share_gt_1095d_shift": {
+          "train": 0.1236,
+          "test": 0.0478,
+          "abs_diff": 0.0758,
+          "threshold": 0.2,
+          "passed": true
+        },
+        "median_age_direction_consistent": {
+          "train_legit_minus_phish_days": 2115.36,
+          "test_legit_minus_phish_days": 2705.22,
+          "passed": true
+        }
+      }
+    }
+  }
+}

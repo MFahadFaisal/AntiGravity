@@ -1,0 +1,153 @@
+{
+  "generated_utc": "2026-12-07T06:38:07.882400+00:00",
+  "e3_cloaking_lab_120_scenarios": {
+    "phishing_n": 84,
+    "v1_tp": 84,
+    "v1_recall": 1.0,
+    "v2_tp": 84,
+    "v2_recall": 1.0,
+    "lost_detections_count": 0,
+    "lost_detections": [],
+    "benign_n": 36,
+    "v1_benign_fp": 0,
+    "v2_benign_fp": 0,
+    "by_mechanism": {
+      "ephemeral_cloak": {
+        "n": 11,
+        "v1_recall": 1.0,
+        "v2_recall": 1.0,
+        "lost_scenario_ids": []
+      },
+      "header_cloak": {
+        "n": 11,
+        "v1_recall": 1.0,
+        "v2_recall": 1.0,
+        "lost_scenario_ids": []
+      },
+      "js_cloak": {
+        "n": 11,
+        "v1_recall": 1.0,
+        "v2_recall": 1.0,
+        "lost_scenario_ids": []
+      },
+      "multi_cloak": {
+        "n": 11,
+        "v1_recall": 1.0,
+        "v2_recall": 1.0,
+        "lost_scenario_ids": []
+      },
+      "none": {
+        "n": 18,
+        "v1_recall": 1.0,
+        "v2_recall": 1.0,
+        "lost_scenario_ids": []
+      },
+      "referer_cloak": {
+        "n": 11,
+        "v1_recall": 1.0,
+        "v2_recall": 1.0,
+        "lost_scenario_ids": []
+      },
+      "ua_cloak": {
+        "n": 11,
+        "v1_recall": 1.0,
+        "v2_recall": 1.0,
+        "lost_scenario_ids": []
+      }
+    }
+  },
+  "e2_v3_1_phishtank_650_urls_url_layer": {
+    "phishing_n": 650,
+    "v1_tp": 349,
+    "v1_recall": 0.5369,
+    "v2_tp": 345,
+    "v2_recall": 0.5308,
+    "lost_detections_count": 4,
+    "lost_detections": [
+      {
+        "domain": "nyzjx.com",
+        "url": "https://nyzjx.com/shop/fdsp",
+        "v1": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 12,
+          "text_score": 0,
+          "forensics_score": 0
+        },
+        "v2": {
+          "pred": 0,
+          "score": 0,
+          "url_score": 12,
+          "text_score": 0,
+          "forensics_score": 0
+        }
+      },
+      {
+        "domain": "portel-stpmex.com",
+        "url": "https://portel-stpmex.com/spei/login/login-code.html",
+        "v1": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 39,
+          "text_score": 0,
+          "forensics_score": 0
+        },
+        "v2": {
+          "pred": 0,
+          "score": 0,
+          "url_score": 39,
+          "text_score": 0,
+          "forensics_score": 0
+        }
+      },
+      {
+        "domain": "nmj-x.com",
+        "url": "https://location.nmj-x.com/HOSCE",
+        "v1": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 57,
+          "text_score": 0,
+          "forensics_score": 0
+        },
+        "v2": {
+          "pred": 0,
+          "score": 0,
+          "url_score": 57,
+          "text_score": 0,
+          "forensics_score": 0
+        }
+      },
+      {
+        "domain": "sng.link",
+        "url": "https://produbanco.sng.link/Df1ew/cqzm?_smtype=3&amp;pscid=196504213407&amp;psn=&amp;pcrid=795989934627&amp;pcid=23527126497&amp;cachebuster=10858255168969585791&amp;_global_redirect=https://www.produbanco.com/Solicitudes/GF/ContenedorSolicitud/CuentaDigital%3F_gl%3D1*3hdh0k*_gcl_au*MTA0Njc0MDg0MC4xNzU1NTUxOTI5*_ga*OTkwNjY2OTU0LjE3NTU1NTE5Mjk.*_ga_9PDQZD81SV*czE3NTU3MTAzMTUkbzMkZzAkdDE3NTU3MTAzMTUkajYwJGwwJGgw%26utm_source%3DGOOGLE%26utm_medium%3DCPA%26utm_campaign%3DENROLADO%26utm_id%3DCUENTA%2BDIGITAL%26wpsrc%3DGoogle%2520AdWords%26wpcid%3D23527126497%26wpscid%3D196504213407%26wpcrid%3D795989934627%26wpkwid%3Dkwd-390100851994%26wpkwn%3Dcuenta%2520produbanco%26wpkmatch%3Db%26wpsnetn%3Dg%26utm_campaign%3Dapertura_cuenta_digital_enrolado%26utm_source%3DGoogle%26utm_content%3DGoogle_pmax%26utm_term%3Dcuenta_web%26utm_medium%3Dcuenta_digital_web%26gad_source%3D1%26gad_campaignid%3D23527126497%26gbraid%3D0AAAAABhdW7pyOUAkbgkeK0DltsxwPBGmm&amp;gclid=EAIaIQobChMI9uv8mdj7lwMV1lJ_AB0tth9cEAAYASAAEgJhi_D_BwE",
+        "v1": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 20,
+          "text_score": 0,
+          "forensics_score": 10
+        },
+        "v2": {
+          "pred": 0,
+          "score": 10,
+          "url_score": 20,
+          "text_score": 0,
+          "forensics_score": 10
+        }
+      }
+    ],
+    "gained_detections_count": 0
+  },
+  "e2_v3_1_live_passive_full_page_sample": {
+    "n_attempted": 160,
+    "n_reachable_captured": 8,
+    "v1_tp": 1,
+    "v1_recall": 0.125,
+    "v2_tp": 1,
+    "v2_recall": 0.125,
+    "lost_detections_count": 0,
+    "lost_detections": [],
+    "gained_detections_count": 0
+  }
+}

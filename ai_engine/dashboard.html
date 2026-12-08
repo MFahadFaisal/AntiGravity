@@ -484,6 +484,9 @@
             <button class="nav-btn active" role="tab" aria-selected="true" onclick="switchTab('logsTab', this)">
                 <span data-i18n="navLogs">📊 Live Incident Stream</span><span class="nav-count" id="navLogs">0</span>
             </button>
+            <button class="nav-btn" role="tab" aria-selected="false" onclick="switchTab('intelTab', this)">
+                <span data-i18n="navIntel">👁️ Deep Domain Intel</span><span class="nav-count" style="color:var(--cyan); border-color:var(--cyan);">OSINT</span>
+            </button>
             <button class="nav-btn" role="tab" aria-selected="false" onclick="switchTab('whiteTab', this)">
                 <span data-i18n="navWhite">✅ Verified Whitelist</span><span class="nav-count" id="navWhite">–</span>
             </button>
@@ -671,6 +674,23 @@
             <div class="more-wrap" id="moreWrap" style="display:none; text-align: center; padding: 14px;">
                 <button class="btn" onclick="showMore()" id="moreBtn" data-i18n="btnShowMore">Load More Telemetry</button>
             </div>
+        </section>
+
+        <!-- TAB 1b: DEEP DOMAIN INTELLIGENCE (FORENSICS / RDAP / WHOIS / DNS / TLS) -->
+        <section id="intelTab" class="tab-content">
+            <h2 class="panel-title" style="font-size: 18px; margin-bottom: 6px; color: var(--cyan);" data-i18n="intelTitle">👁️ OSINT & Deep Domain Intelligence (RDAP / WHOIS / DNS / TLS)</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="intelSub">Investigate any domain, URL, or IP address for registration age, registrar, DNS resolution, brand typosquatting, IDN homographs, and optional TLS certificate metadata.</p>
+            <div class="controls" style="margin-bottom: 16px; align-items: center;">
+                <div class="grow">
+                    <input type="text" id="intelInput" placeholder="Target domain or URL (e.g. bedava-netflix-hediyesi-2026.com)" autocomplete="off" onkeydown="if(event.key==='Enter') runManualForensics()">
+                </div>
+                <label style="display:flex; align-items:center; gap:8px; color:var(--cyan); font-family:var(--mono); font-size:12.5px; cursor:pointer; padding: 0 8px;">
+                    <input type="checkbox" id="intelTls" style="accent-color: var(--cyan); width: 15px; height: 15px;">
+                    <span data-i18n="intelTlsLabel">TLS Probe (Port 443)</span>
+                </label>
+                <button class="btn btn-primary" onclick="runManualForensics()" data-i18n="intelBtn">🔍 Analyze Domain</button>
+            </div>
+            <div id="intelResult" class="panel" style="display:none; margin-top: 16px;"></div>
         </section>
 
         <!-- TAB 2: WHITELIST -->
@@ -875,9 +895,21 @@
         en: {
             caseFile: "CASE FILE",
             navLogs: "📊 Live Incident Stream",
+            navIntel: "👁️ Deep Domain Intel",
             navWhite: "✅ Verified Whitelist",
             navBlack: "🚨 Threat Ledger",
             navDns: "🌐 DNS Sinkhole Gateway",
+            intelTitle: "👁️ OSINT & Deep Domain Intelligence (RDAP / WHOIS / DNS / TLS)",
+            intelSub: "Investigate any domain, URL, or IP address for registration age, registrar, DNS resolution, brand typosquatting, IDN homographs, and optional TLS certificate metadata.",
+            intelPlaceholder: "Target domain or URL (e.g. bedava-netflix-hediyesi-2026.com)",
+            intelTlsLabel: "TLS Probe (Port 443)",
+            intelBtn: "🔍 Analyze Domain",
+            intelRunning: "Running RDAP / WHOIS / DNS deep domain forensics...",
+            intelDone: "Deep domain forensics completed.",
+            dossierTextScore: "NLP Text Score",
+            copyUrl: "Copy URL",
+            copyDefang: "Copy Defanged",
+            runForensicsNow: "👁️ Run Deep Forensics",
             dnsTitle: "🌐 DNS Sinkhole Gateway & Real-Time Threat Interception",
             dnsSub: "RFC 1035 UDP gateway evaluating domain lookups against 25k+ threat feeds and 32-feature AI models.",
             dnsTotal: "TOTAL DNS QUERIES",
@@ -962,9 +994,21 @@
         tr: {
             caseFile: "VAKA DOSYASI",
             navLogs: "📊 Canlı Olay Akışı",
+            navIntel: "👁️ Derin İstihbarat (Forensics)",
             navWhite: "✅ Doğrulanmış Beyaz Liste",
             navBlack: "🚨 Tehdit Kütüğü",
             navDns: "🌐 DNS Ağ Geçidi & Sinkhole",
+            intelTitle: "👁️ OSINT & Derin Alan Adı İstihbaratı (RDAP / WHOIS / DNS / TLS)",
+            intelSub: "Şüphelendiğiniz alan adı, URL veya IP adresini kayıt yaşı, kayıt kuruluşu, DNS çözümlemesi, marka taklidi ve isteğe bağlı TLS sertifikası için derinlemesine inceleyin.",
+            intelPlaceholder: "Hedef alan adı veya URL (örn: bedava-netflix-hediyesi-2026.com)",
+            intelTlsLabel: "TLS Analizi (Port 443)",
+            intelBtn: "🔍 Derin Sorgula",
+            intelRunning: "RDAP / WHOIS / DNS derin alan adı analizi yapılıyor...",
+            intelDone: "Derin alan adı istihbaratı tamamlandı.",
+            dossierTextScore: "NLP Metin Skoru",
+            copyUrl: "Adresi Kopyala",
+            copyDefang: "Defang (hxxp) Kopyala",
+            runForensicsNow: "👁️ Derin İstihbarat Çalıştır",
             dnsTitle: "🌐 DNS Ağ Geçidi & Gerçek Zamanlı Tehdit Engelleme",
             dnsSub: "Tüm alan adı sorgularını 25b+ tehdit istihbaratı ve 32-boyutlu yapay zeka ile denetleyen ağ geçidi.",
             dnsTotal: "TOPLAM DNS SORGUSU",
@@ -1068,6 +1112,8 @@
 
         // Update inputs
         document.getElementById("searchInput").placeholder = I18N[lang].searchPlaceholder;
+        const intelInp = document.getElementById("intelInput");
+        if (intelInp && I18N[lang].intelPlaceholder) intelInp.placeholder = I18N[lang].intelPlaceholder;
         updateSelectLabels();
         renderAll();
     }
@@ -1698,8 +1744,10 @@
                     <td>
                         <div class="url-cell" title="${esc(log.url)}">${esc(defang(log.url))}</div>
                         <div class="score-box">
-                            <span class="sc">Risk: <span class="meter ${log.url_score > 60 ? 'hot' : ''}"><b style="width:${log.url_score || 0}%"></b></span> ${log.url_score || 0}%</span>
+                            <span class="sc">URL: <span class="meter ${log.url_score > 60 ? 'hot' : ''}"><b style="width:${log.url_score || 0}%"></b></span> ${log.url_score || 0}%</span>
+                            ${(log.text_score || 0) > 0 ? `<span class="sc">NLP: <span class="meter ${log.text_score >= 60 ? 'hot' : ''}"><b style="width:${log.text_score}%"></b></span> ${log.text_score}%</span>` : ''}
                             ${log.has_evidence ? '<span class="mitre-pill" style="color:var(--gold); border-color:var(--gold-dim);">HTML EVIDENCE</span>' : ''}
+                            ${log.forensics_data ? '<span class="mitre-pill" style="color:var(--cyan); border-color:rgba(6,182,212,0.4);">RDAP/DNS</span>' : ''}
                         </div>
                     </td>
                     <td>
@@ -1745,22 +1793,124 @@
         renderTable();
     }
 
+    /* Deep Domain Forensics Renderer (RDAP / WHOIS / DNS / TLS / Signals) */
+    function getForensicsHtml(fdata) {
+        if (!fdata) return '';
+        const tr = CURRENT_LANG === 'tr';
+        const level = String(fdata.risk_level || 'UNKNOWN').toUpperCase();
+        const levelCls = level === 'HIGH' ? 'blocked' : (level === 'MEDIUM' ? 'suspicious' : 'safe');
+        const sigs = Array.isArray(fdata.signals) ? fdata.signals : [];
+        const sigsHtml = sigs
+            .slice()
+            .sort((a, b) => (b.points || 0) - (a.points || 0))
+            .map(s => {
+                const col = s.severity === 'high' ? 'var(--danger)' : (s.severity === 'medium' ? 'var(--warning)' : 'var(--cyan)');
+                return `<div style="font-size:12px; margin-bottom:6px; padding:5px 10px; border-left:2px solid ${col}; background:rgba(0,0,0,0.25); border-radius:0 4px 4px 0; display:flex; justify-content:space-between; gap:10px;">
+                    <span><strong style="color:${col}; font-family:var(--mono);">[${esc((s.severity || 'info').toUpperCase())}]</strong> ${esc(s.text)}</span>
+                    <span style="font-family:var(--mono); color:var(--text-sub); white-space:nowrap;">+${Number(s.points || 0)}</span>
+                </div>`;
+            }).join('');
+
+        const ips = (fdata.ips && fdata.ips.length) ? fdata.ips.join(', ') : (fdata.dns_error || (tr ? 'Çözümlenemedi' : 'Unresolved'));
+        const ageText = (fdata.age_days !== null && fdata.age_days !== undefined)
+            ? `${fdata.age_days} ${tr ? 'gün' : 'days'}${fdata.created ? ' (' + esc(String(fdata.created).slice(0, 10)) + ')' : ''}`
+            : (tr ? 'Bilinmiyor' : 'Unknown');
+        const tls = fdata.tls || {};
+        const tlsHtml = tls.checked
+            ? `<div><span style="color:var(--text-muted)">TLS:</span> <span style="color:${tls.ok ? 'var(--safe)' : 'var(--danger)'}">${tls.ok ? esc(`${tls.version || 'TLS'} · ${tls.issuer || 'CA'} · ${tls.cert_age_days ?? '?'}d`) : esc(tls.error || 'Error')}</span></div>`
+            : '';
+        const nsHtml = (fdata.nameservers && fdata.nameservers.length)
+            ? `<div style="grid-column:1 / -1;"><span style="color:var(--text-muted)">NS:</span> <span style="color:var(--text-sub)">${esc(fdata.nameservers.slice(0, 4).join(', '))}</span></div>`
+            : '';
+
+        return `
+        <div style="margin-top:18px; padding:16px 18px; background:rgba(10,11,14,0.65); border:1px solid var(--line); border-top:2px solid var(--cyan); border-radius:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px dashed var(--line);">
+                <strong style="font-family:var(--mono); font-size:13px; color:var(--cyan);">
+                    👁️ ${tr ? 'DERİN ALAN ADI İSTİHBARATI' : 'DEEP DOMAIN FORENSICS'} (${Number(fdata.risk_score || 0)}/100)
+                </strong>
+                <span class="badge ${levelCls}">${esc(level)}</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:12.5px; font-family:var(--mono); margin-bottom:12px;">
+                <div><span style="color:var(--text-muted)">HOST:</span> <span style="color:var(--gold)">${esc(fdata.host || fdata.input || '-')}</span></div>
+                <div><span style="color:var(--text-muted)">${tr ? 'DURUM' : 'STATUS'}:</span> <span style="color:var(--text-main)">${esc((fdata.registration_status || 'unknown').toUpperCase())}${fdata.source ? ' (' + esc(fdata.source) + ')' : ''}</span></div>
+                <div><span style="color:var(--text-muted)">IP:</span> <span style="color:var(--text-main)">${esc(ips)}</span></div>
+                <div><span style="color:var(--text-muted)">${tr ? 'DOMAİN YAŞI' : 'DOMAIN AGE'}:</span> <span style="color:var(--cyan)">${ageText}</span></div>
+                <div><span style="color:var(--text-muted)">REGISTRAR:</span> <span style="color:var(--text-main)">${esc(fdata.registrar || (tr ? 'Bilinmiyor' : 'Unknown'))}</span></div>
+                <div><span style="color:var(--text-muted)">${tr ? 'SÜRE' : 'LATENCY'}:</span> <span style="color:var(--text-sub)">${Number(fdata.elapsed_ms || 0)} ms${fdata.cached ? ' (cache)' : ''}</span></div>
+                ${tlsHtml}
+                ${nsHtml}
+            </div>
+            ${sigsHtml ? `<div style="margin-top:10px;"><div style="font-family:var(--mono); font-size:11px; color:var(--text-muted); margin-bottom:6px; letter-spacing:0.08em;">${tr ? 'RİSK SİNYALLERİ' : 'TRIGGERED RISK SIGNALS'}</div>${sigsHtml}</div>` : ''}
+        </div>`;
+    }
+
+    async function runManualForensics() {
+        const target = $('intelInput').value.trim();
+        if (!target) return toast(CURRENT_LANG === 'tr' ? 'Sorgulanacak bir alan adı veya URL girin.' : 'Enter a domain, URL, or IP to analyze.', 'error');
+        const box = $('intelResult');
+        box.style.display = 'block';
+        box.innerHTML = `<div class="tape-empty" style="padding:20px; color:var(--cyan); font-family:var(--mono);">⏳ ${esc(I18N[CURRENT_LANG].intelRunning)}</div>`;
+        try {
+            const res = await fetch(`${API}/api/forensics/analyze`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target, tls: $('intelTls').checked, use_cache: false })
+            });
+            const payload = await res.json();
+            if (!res.ok || payload.status !== 'success') throw new Error(payload.message || 'Forensics query failed');
+            box.innerHTML = getForensicsHtml(payload.data);
+            toast(I18N[CURRENT_LANG].intelDone);
+        } catch (e) {
+            box.innerHTML = `<div class="tape-empty" style="padding:20px; color:var(--danger); font-family:var(--mono);">[!] ${esc(e.message)}</div>`;
+        }
+    }
+
+    async function runModalForensics(target) {
+        const container = $('modalForensicsBox');
+        if (!container || !target) return;
+        container.innerHTML = `<div style="margin-top:14px; padding:12px; text-align:center; color:var(--cyan); font-family:var(--mono); font-size:12px;">⏳ ${esc(I18N[CURRENT_LANG].intelRunning)}</div>`;
+        try {
+            const res = await fetch(`${API}/api/forensics/analyze`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target, tls: false, use_cache: true })
+            });
+            const payload = await res.json();
+            if (!res.ok || payload.status !== 'success') throw new Error(payload.message || 'Forensics query failed');
+            container.innerHTML = getForensicsHtml(payload.data);
+        } catch (e) {
+            container.innerHTML = `<div style="margin-top:14px; padding:12px; color:var(--danger); font-family:var(--mono); font-size:12px;">[!] ${esc(e.message)}</div>`;
+        }
+    }
+
     /* Modal Dossier */
     async function openDetails(logId) {
         try {
             const res = await fetch(`${API}/api/details/${logId}`);
             if (!res.ok) throw new Error();
             const log = await res.json();
+            const rawUrl = String(log.url || '');
+            const defanged = defang(rawUrl);
+            const targetDomain = log.domain || rawUrl;
 
             $('modalTitle').textContent = `🔍 ${I18N[CURRENT_LANG].dossierTitle} #${log.id}`;
             $('modalBody').innerHTML = `
                 <dl class="dl">
                     <dt>${I18N[CURRENT_LANG].dossierUrl}</dt>
-                    <dd class="link">${esc(defang(log.url))}</dd>
+                    <dd class="link">
+                        <div>${esc(defanged)}</div>
+                        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                            <button class="btn" id="copyUrlBtn" style="padding:4px 10px; font-size:11px;">📋 ${esc(I18N[CURRENT_LANG].copyUrl)}</button>
+                            <button class="btn" id="copyDefangBtn" style="padding:4px 10px; font-size:11px; border-color:var(--cyan); color:var(--cyan);">🛡️ ${esc(I18N[CURRENT_LANG].copyDefang)}</button>
+                        </div>
+                    </dd>
                     <dt>${I18N[CURRENT_LANG].dossierVerdict}</dt>
                     <dd><span class="badge ${getActionStatus(log)}">${esc(log.action)}</span></dd>
                     <dt>${I18N[CURRENT_LANG].dossierScore}</dt>
-                    <dd style="font-family:var(--mono); font-weight:700;">${log.url_score || 0}% Risk Probability</dd>
+                    <dd style="font-family:var(--mono); font-weight:700;">
+                        URL: ${log.url_score || 0}% &nbsp;·&nbsp; ${esc(I18N[CURRENT_LANG].dossierTextScore)}: ${log.text_score || 0}%
+                    </dd>
                     <dt>${I18N[CURRENT_LANG].dossierTime}</dt>
                     <dd>${esc(log.timestamp)}</dd>
                     <dt>${I18N[CURRENT_LANG].dossierMitre}</dt>
@@ -1768,7 +1918,22 @@
                     <dt>${I18N[CURRENT_LANG].dossierEvidence}</dt>
                     <dd>${log.has_evidence ? I18N[CURRENT_LANG].evidenceQuarantined : I18N[CURRENT_LANG].evidenceNone}</dd>
                 </dl>
+                <div id="modalForensicsBox">
+                    ${log.forensics_data
+                        ? getForensicsHtml(log.forensics_data)
+                        : `<div style="margin-top:14px;"><button class="btn" id="modalRunForensicsBtn" style="border-color:var(--cyan); color:var(--cyan); font-size:12px;">${esc(I18N[CURRENT_LANG].runForensicsNow)}</button></div>`
+                    }
+                </div>
             `;
+
+            const copyText = async (txt) => {
+                try { await navigator.clipboard.writeText(txt); toast(CURRENT_LANG === 'tr' ? 'Panoya kopyalandı.' : 'Copied to clipboard.'); }
+                catch (e) { toast('Clipboard error', 'error'); }
+            };
+            $('copyUrlBtn').onclick = () => copyText(rawUrl);
+            $('copyDefangBtn').onclick = () => copyText(defanged);
+            const mfBtn = $('modalRunForensicsBtn');
+            if (mfBtn) mfBtn.onclick = () => runModalForensics(targetDomain);
 
             $('whitelistBtn').onclick = () => addWhitelist(log.domain);
             const tdBtn = $('takedownBtn');
@@ -1859,13 +2024,16 @@
         window.open(`${API}/api/export-report`, '_blank');
     }
 
-    /* CSV Export */
+    /* CSV Export (with Excel Formula-Injection Sanitization & UTF-8 BOM) */
     function exportCsv() {
-        let csv = 'ID,Timestamp,URL,Domain,Verdict,Reason,Score,MITRE\n';
-        allLogs.forEach(l => {
-            csv += `"${l.id}","${l.timestamp}","${l.url}","${l.domain}","${l.action}","${(l.reason||'').replace(/"/g, '""')}","${l.url_score}","${l.detector}"\n`;
-        });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const cols = ['id', 'timestamp', 'url', 'domain', 'action', 'reason', 'url_score', 'text_score', 'detector'];
+        const cell = v => {
+            let s = String(v ?? '');
+            if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+            return '"' + s.replace(/"/g, '""') + '"';
+        };
+        const lines = [cols.join(',')].concat(allLogs.map(l => cols.map(c => cell(l[c])).join(',')));
+        const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = `antigravity-telemetry-${Date.now()}.csv`;
@@ -1968,6 +2136,26 @@
             toast("Failed to dispatch SIEM test.");
         }
     }
+
+    /* Row Click Delegation & Keyboard Shortcuts */
+    document.addEventListener('click', e => {
+        const row = e.target.closest('tr[data-id]');
+        if (row) openDetails(row.dataset.id);
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            closeModal();
+            closeWebhookModal();
+        }
+        const typing = /^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '');
+        if (e.key === '/' && !typing) {
+            e.preventDefault();
+            const logsBtn = document.querySelector('.nav-btn');
+            if (!$('logsTab').classList.contains('active') && logsBtn) switchTab('logsTab', logsBtn);
+            $('searchInput').focus();
+        }
+    });
 
     /* Global Init */
     (function init() {

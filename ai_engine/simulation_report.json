@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-11-02 16:50:52",
+  "timestamp": "2026-12-06 12:47:45",
   "stats": {
-    "total": 216,
-    "safe": 139,
-    "blocked": 77,
-    "threat_ratio": 35.65
+    "total": 517,
+    "safe": 251,
+    "blocked": 266,
+    "threat_ratio": 51.45
   },
-  "crypto_digest_sha256": "ce1ae8fccd2d1155b096227a080635fa07a942b206478a735017e4f082bfe373",
+  "crypto_digest_sha256": "6dcaa637ed2f1d949e0051e527c8ac431c44b5603f435e14b58c021f2af3d8c4",
   "results": [
     {
       "id": "THREAT-001",
@@ -18,7 +18,7 @@
       "score": 100,
       "mitre": "T1566.002: Homograph Phishing",
       "reason": "Adli Güvenlik Tespiti: 'xn--pple-43d.com/login/auth.php' Uluslararası Karakter Sahtekarlığı (IDN/Punycode Homograph Saldırısı)!",
-      "latency_ms": 23.67,
+      "latency_ms": 1729.46,
       "success": true
     },
     {
@@ -31,7 +31,7 @@
       "score": 100,
       "mitre": "T1056: Input Capture (Credential Harvesting)",
       "reason": "Kimlik Avı Koruması: 'chase-bank-verify-account.pages.dev/l...' Ücretsiz bulut altyapısında yetkisiz şifre toplama formu tespit edildi!",
-      "latency_ms": 12.52,
+      "latency_ms": 1900.11,
       "success": true
     },
     {
@@ -44,7 +44,7 @@
       "score": 99,
       "mitre": "T1566.002: Spearphishing Link",
       "reason": "AI Model Tespiti: 'paypal-security-verification-center.x...' Sahte Marka Taklidi (Brand Impersonation / Spoofing)!",
-      "latency_ms": 13.93,
+      "latency_ms": 1634.71,
       "success": true
     },
     {
@@ -57,7 +57,7 @@
       "score": 95,
       "mitre": "T1566.002: Machine Learning Phishing Detection",
       "reason": "AI Model Tespiti: 'secure-banking-portal-auth-reset-kyc-...' Sahte/Oltalama URL Yapısı (%95 Risk)!",
-      "latency_ms": 15.34,
+      "latency_ms": 1646.52,
       "success": true
     },
     {
@@ -70,7 +70,7 @@
       "score": 95,
       "mitre": "T1566.002: Machine Learning Phishing Detection",
       "reason": "AI Model Tespiti: 'super-casino-slot-bahis-jackpot.com/play' Sahte/Oltalama URL Yapısı (%95 Risk)!",
-      "latency_ms": 14.46,
+      "latency_ms": 1463.68,
       "success": true
     },
     {
@@ -83,7 +83,7 @@
       "score": 0,
       "mitre": "None",
       "reason": "Sistem Dokunulmaz Servisi: Güvenli Altyapı",
-      "latency_ms": 3.82,
+      "latency_ms": 15.92,
       "success": true
     },
     {
@@ -96,7 +96,7 @@
       "score": 0,
       "mitre": "None",
       "reason": "Sistem Dokunulmaz Servisi: Güvenli Altyapı",
-      "latency_ms": 7.15,
+      "latency_ms": 17.39,
       "success": true
     }
   ]

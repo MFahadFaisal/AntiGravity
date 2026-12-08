@@ -1,0 +1,388 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Capture at First Visit: Browser-Side Forensic Evidence Preservation and Pre-Registered Empirical Auditing of Phishing Detection Heuristics}
+
+% Double-blind anonymous submission block (uncomment camera-ready block below upon acceptance)
+\author{
+\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Submission for Blind Peer Review\\
+Artifact Bundles Verified Offline (See Appendix~\ref{app:artifact})}
+}
+
+% Camera-ready author block template:
+% \author{
+% \IEEEauthorblockN{First Author, Second Author}
+% \IEEEauthorblockA{Department / Institution\\
+% City, Country\\
+% \{first, second\}@institution.edu}
+% }
+
+\maketitle
+
+\begin{abstract}
+Post-hoc phishing crawlers frequently fail to preserve actionable forensic evidence when phishing kits cloak against automated scanners or burn single-use URLs after an initial visit. We present \textbf{CloakTrace-AI}, a Manifest~V3 browser-side architecture that captures rendered DOMs, visible-tab screenshots, and Ed25519-signed forensic bundles at first visit, paired with four controlled or pre-registered empirical audits.
+
+In a counterbalanced local cloaking benchmark ($96$ paired observations across six cloaking mechanisms), headed Desktop Chrome with our MV3 extension achieves $100.0\%$ content-verified payload capture ($72/72$) versus $30.6\%$ for an HTTP crawler ($p=1.78\times 10^{-15}$) and $72.2\%$ for Chrome's \texttt{--headless=new}, which sends \texttt{HeadlessChrome} in its default \texttt{User-Agent} and captures $0/20$ on UA-cloaked and multi-cloaked pages. On single-use ephemeral URLs ($n=20$), capture-at-visit preserves $20/20$ payloads versus $0/20$ for post-hoc re-crawling ($p=1.91\times 10^{-6}$).
+
+In a pre-registered live-RDAP ablation ($1{,}300$ domains, $780/520$ temporal split, root-domain normalized), point-of-sighting age lifts lexical accuracy from $80.96\%$ to $85.77\%$ (Holm $p=0.0291$, shrinking from $+4.8$\,pp to $\approx +1$\,pp under $20$-shuffle controls), adds no detectable gain over domain similarity ($p=0.734$), and increases newly launched legitimate FPR ($13.8\% \rightarrow 20.2\%$).
+
+Passive real-world auditing across $155$ public logins exposes a $9.7\%$ baseline FPR driven solely by hand-written rules. Four isolated rule fixes evaluated once on a pre-registered held-out set ($N=72$ from $1{,}265$ locked Tranco domains) cut FPs from $11/72$ ($15.3\%$) to $3/72$ ($4.2\%$, CI $[1.4\%, 11.6\%]$, $p=0.0078$, $0$ regressions). Shipped URL-layer recall on $650$ PhishTank URLs remains $\approx 53\text{--}54\%$, and external-SSO form actions remain unfixed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Phishing Forensics, Web Cloaking, Manifest V3, Ed25519 Evidence Integrity, RDAP Domain Age, Pre-Registered Evaluation, False-Positive Auditing.
+\end{IEEEkeywords}
+
+% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Phishing campaigns increasingly rely on server-side and client-side cloaking to serve benign decoys to security crawlers while exposing credential-harvesting forms only to real victim browsers~\cite{oest2018inside,oest2019phishfarm,zhang2021crawlphish}. When kits additionally enforce single-use (``ephemeral'') visit tokens, a post-hoc analyst or takedown scanner re-crawling a reported URL minutes later retrieves only a \texttt{404} page or benign redirect. As a result, two distinct failures occur simultaneously: automated backend scanners miss the attack, and incident responders lose verifiable forensic evidence required for registrar or hosting takedowns.
+
+At the same time, empirical evaluations of anti-phishing pipelines frequently suffer from three methodological pitfalls that inflate reported performance: (i)~evaluating cloaking only with headless browsers whose default fingerprints are trivially detected; (ii)~confounding infrastructure signals such as Registration Data Access Protocol (RDAP) domain age with URL-path structure or train/test source shift; and (iii)~reporting benign-login false-positive rates (FPR) from tiny or synthetic lab sets rather than pre-registered, passive real-world login crawls.
+
+We design \textbf{CloakTrace-AI} to address the first-visit forensic evidence gap and subject our own pipeline to four progressively stricter, frozen empirical audits (three of them pre-registered before data collection). Crucially, we frame our claims strictly within what the frozen artifacts prove rather than overclaiming state-of-the-art real-world phishing detection accuracy. Specifically, this paper makes four concrete contributions:
+
+\begin{enumerate}
+    \item \textbf{First-Visit Browser Forensic Capture \& Sealing (E3~v3.2):} We implement a Manifest~V3 browser extension and Ed25519 forensic evidence locker that capture post-hydration DOMs, visible-tab screenshots, and canonical SHA-256 manifests at Visit~\#1 with direct capture-and-seal latency of $\mathrm{p50}=398.6\,\mathrm{ms}$ ($\mathrm{p95}=456.3\,\mathrm{ms}$, $n=76$). On single-use ephemeral URLs ($n=20$), capture-at-visit preserves $20/20$ true payloads versus $0/20$ for post-hoc re-crawling ($p=1.91\times 10^{-6}$).
+    \item \textbf{Three-Way Cloaking Comparison \& Headless Fingerprinting Finding (E3~v3.2):} Across $96$ counterbalanced observations on isolated cloaking-lab servers ($72$ phishing across six cloaking mechanisms plus uncloaked, $24$ benign), headed Desktop Chrome with our MV3 extension achieves $100.0\%$ content-verified payload capture versus $30.6\%$ for an HTTP crawler ($p=1.78\times 10^{-15}$) and $72.2\%$ for Chrome's \texttt{--headless=new} mode, which still transmits \texttt{HeadlessChrome} in its default \texttt{User-Agent} and fails on $20/20$ UA-cloaked and multi-cloaked pages.
+    \item \textbf{Pre-Registered Real-RDAP Domain-Age Ablation (E2~v3.1):} Across $1{,}300$ domains with persisted live RDAP records, root-domain normalization, point-of-sighting age (\texttt{age\_at\_seen}), and a strict temporal split ($780$ train / $520$ test, zero SLD-family overlap), RDAP age significantly improves URL-lexical accuracy ($80.96\% \rightarrow 85.77\%$, Holm $p=0.0291$; shrinking from $+4.8$\,pp to $\approx +1$\,pp under $20$-shuffle controls), yields no detectable gain over domain similarity ($p=0.734$), and reveals a concrete trade-off: FPR on newly launched legitimate domains ($\le 365$\,d) rises from $13.8\%$ to $20.2\%$.
+    \item \textbf{Real-World Benign-Login FP Audit \& Held-Out Rule Generalization (E3~v3.3-benign \& E3~benign~v2):} Passive evaluation across $155$ live public logins exposes a $9.7\%$ (CI $[6.0\%, 15.4\%]$) baseline FPR caused entirely by hand-written DOM/URL rules---superseding our $0/12$ lab estimate. Four isolated rule fixes developed on the frozen dev set and evaluated \emph{once} on a pre-registered held-out real-world set ($N=72$ from $1{,}265$ locked Tranco domains) cut FPs from $11/72$ ($15.3\%$) to $3/72$ ($4.2\%$, CI $[1.4\%, 11.6\%]$, exact McNemar $p=0.0078$) with zero regressions.
+\end{enumerate}
+
+\textbf{Scope and Honest Limitations.} We explicitly do \emph{not} claim that CloakTrace-AI achieves high real-world phishing detection recall or a tightly bounded ``low'' real-world FPR. Our held-out FPR upper confidence bound remains $11.6\%$; our unmodified external-SSO form-action rule still triggers $40/40$ synthetic SSO stress cases and $2/3$ remaining held-out FPs; and our shipped URL-layer recall on $650$ real PhishTank URLs is only $\approx 53\text{--}54\%$. All four frozen artifact bundles are verified offline (Appendix~\ref{app:artifact}).
+
+% =========================================================================
+\section{Background and Threat Model}
+\label{sec:threat}
+
+\subsection{Cloaking and Ephemeral Evidence Loss}
+Commercial phishing kits routinely inspect incoming HTTP requests and runtime browser properties before releasing credential forms~\cite{oest2018inside,zhang2021crawlphish}. We model six concrete evasion primitives observed in deployed kits:
+\begin{itemize}
+    \item \textbf{\texttt{ua\_cloak}:} Rejects non-desktop or automated \texttt{User-Agent} tokens (including \texttt{python-requests}, \texttt{curl}, and \texttt{HeadlessChrome}).
+    \item \textbf{\texttt{referer\_cloak}:} Serves the credential form only when navigation arrives from an expected referrer click path.
+    \item \textbf{\texttt{js\_cloak}:} Delivers an empty HTML shell that hydrates credential inputs asynchronously via JavaScript after initial load.
+    \item \textbf{\texttt{header\_cloak}:} Requires browser-native Fetch Metadata headers (\texttt{Sec-Fetch-Mode}, \texttt{Sec-Fetch-Dest}, \texttt{Sec-Fetch-Site}).
+    \item \textbf{\texttt{ephemeral\_cloak}:} Burns a single-use URL token immediately after Visit~\#1, returning a benign decoy or \texttt{404} on all subsequent re-crawls.
+    \item \textbf{\texttt{multi\_cloak}:} Combines UA, referrer, JS, header, and ephemeral checks simultaneously.
+\end{itemize}
+
+\textbf{Out-of-Scope Adversaries.} Our local \texttt{127.0.0.1} cloaking lab does not model residential-IP/ASN geo-fencing or interactive CAPTCHA-gated cloaking, which require distributed residential vantage points or interactive solvers outside our passive ethics boundary.
+
+\subsection{Forensic Integrity Threat Model}
+Once evidence is collected at Visit~\#1, an adversary or compromised intermediate storage layer might alter the captured HTML, DOM snapshot, screenshot, or risk verdict to invalidate takedown requests or audit trails. We require that any post-sealing modification to any artifact file, manifest field, or embedded key be detected deterministically under \texttt{strict=True} verification against an \emph{externally pinned} collector public key, with no private signing key ever exported in review or takedown bundles.
+
+% =========================================================================
+\section{CloakTrace-AI System Architecture}
+\label{sec:arch}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+    \caption{CloakTrace-AI end-to-end architecture: (1)~first-visit capture inside headed Desktop Chrome via an unmodified Manifest~V3 extension; (2)~local hybrid URL, page-text, DOM/URL rule, and RDAP analysis; and (3)~tamper-evident Ed25519 forensic sealing verified offline against an externally pinned public key.}
+    \label{fig:arch}
+\end{figure*}
+
+Figure~\ref{fig:arch} illustrates CloakTrace-AI's three-stage pipeline.
+
+\subsection{Manifest~V3 Browser Agent (\texttt{browser\_agent/})}
+A standard Chrome Manifest~V3 extension~\cite{chrome_mv3} runs inside the user's real desktop browser (\texttt{Chrome/159.0.8154.6}). After page load and JavaScript hydration, \texttt{content.js} serializes the rendered DOM, form actions, input types (\texttt{password}, credit-card indicators), title, headings, and visible text. The MV3 service worker (\texttt{background.js}) captures a visible-tab PNG via \texttt{chrome.tabs.captureVisibleTab} and posts the payload to a local collector (\texttt{127.0.0.1}).
+
+\textbf{Edge Short-Circuit Observation.} On non-localhost URLs, \texttt{background.js} also executes a lightweight offline client heuristic (\texttt{AntiGravityClientEngine}); when its offline score reaches $\ge 88$ (common on live \texttt{/login} URLs), the unmodified extension returns early before posting to the backend collector. Because our benign-login benchmarks evaluate the unmodified extension, our measurement harnesses explicitly distinguish direct \texttt{mv3\_extension} delivery from Chrome DevTools Protocol (\texttt{cdp\_fallback}) capture in all result tables.
+
+\subsection{Hybrid Analysis Engine (\texttt{ai\_engine/})}
+The backend combines two shipped scikit-learn models with deterministic DOM/URL forensic rules:
+\begin{itemize}
+    \item \textbf{URL Lexical Model (\texttt{antigravity\_url\_model.pkl}):} A 30-feature Random Forest classifier over lexical URL structure, subdomain entropy, and character distributions.
+    \item \textbf{Page-Text NLP Model (\texttt{antigravity\_text\_model.pkl}):} A TF-IDF + Logistic Regression classifier trained on credential-harvesting page text.
+    \item \textbf{Hand-Written DOM/URL Rules:} Brand-title mismatch, domain-similarity brand spoofing, coercive urgency phrases, free-hosting indicators, and external credential \texttt{<form action>} checks.
+    \item \textbf{RDAP Infrastructure Module (\texttt{domain\_intel.py}):} Queries IANA-bootstrapped live RDAP endpoints~\cite{rfc7480,rfc9083} with polite per-registry backoff and computes point-of-sighting registration age (\texttt{age\_at\_seen}).
+\end{itemize}
+
+\subsection{Tamper-Evident Forensic Evidence Locker}
+For each analyzed visit, \texttt{ForensicEvidenceLocker} writes the raw HTML snapshot, parsed DOM JSON, screenshot PNG, and classifier output into a case directory and computes canonical SHA-256 digests over every file. The locker signs with a local collector Ed25519 key~\cite{rfc8032} that is never shipped; the review bundles' sample cases were sealed with a throwaway key whose private half was discarded; verification uses only the externally pinned public key (\texttt{pinned\_collector\_public.pem}) via \texttt{verify\_case(..., trusted\_public\_key\_pem, strict=True)}, rejecting self-signed key substitution, revoked keys, missing custody anchors, or single-byte artifact tampering.
+
+% =========================================================================
+\section{Methodology and Pre-Registration Discipline}
+\label{sec:method}
+
+To prevent post-hoc threshold tuning, feed-structure leakage, or candidate cherry-picking, we conduct four separate, frozen studies summarized in Table~\ref{tab:studies}. Every confidence interval uses the two-sided $95\%$ Wilson score interval~\cite{wilson1927probable}; paired binary comparisons use exact two-sided McNemar binomial tests~\cite{mcnemar1947note} (never rounding underflow to $p=0.0$); and multi-comparison ablations apply Holm--Bonferroni family-wise error control~\cite{holm1979simple}.
+
+\begin{table*}[t]
+\centering
+\caption{Summary of the Four Frozen, Independently Audited Artifact Bundles (Never Modified Post-Freeze).}
+\label{tab:studies}
+\small
+\begin{tabularx}{\textwidth}{l l c l X}
+\toprule
+\textbf{Study} & \textbf{Pre-Registration Lock} & \textbf{Files / Size} & \textbf{Sample Size} & \textbf{Primary Role \& Strict Claim Boundary} \\
+\midrule
+\textbf{E3 v3.2} & Controlled local protocol & 61 / 0.96\,MB & $96$ paired + $20$ ephem. & Three-way cloaking capture fidelity, headless UA leak, ephemeral burn survival, Ed25519 integrity ($3$ bundled sealed cases). \\
+\textbf{E2 v3.1} & Internal SHA-256 (\texttt{a0b8c7...}) & 1{,}317 / 2.53\,MB & $1{,}300$ ($780$/$520$) & Live-RDAP 4-model ablation, root-domain normalized, \texttt{age\_at\_seen}, $20$-shuffle control, misleading-age trade-off. \\
+\textbf{E3 v3.3-benign} & Remote GitHub (\texttt{b99f1c...}) & 1{,}506 / 41.78\,MB & Set~R $155$; Set~L $240$+$60$ & Baseline benign-login FPR for unmodified \texttt{v1} (Set~L \& Set~R never merged); FP root-cause audit. \\
+\textbf{E3 benign v2} & Remote GitHub (\texttt{108442...}) & 363 / 16.54\,MB & Held-out $N=72$ ($1{,}265$ pool) & Four isolated rule fixes (\texttt{v2}) evaluated once on locked unseen Tranco pool + phishing safety check. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Passive Real-World Capture Protocol.} In E3~v3.3-benign and E3~benign~v2, all live-web visits are strictly passive: the browser loads public login URLs and captures rendered HTML/DOM/screenshots without ever submitting credentials, clicking interactive authentication challenges, or bypassing \texttt{robots.txt} (\texttt{urllib.robotparser}). Pre-scoring exclusion rules (\texttt{phishing\_feed\_hit}, \texttt{robots\_txt\_disallowed}, \texttt{bot\_wall\_or\_captcha}, \texttt{http\_or\_navigation\_error}, \texttt{no\_password\_input\_rendered}) are applied \emph{strictly before} classifier evaluation; no page is ever dropped based on classifier output.
+
+% =========================================================================
+\section{Evaluation I: Cloaking Capture, Headless Fingerprinting, and Ephemeral Survival (E3~v3.2)}
+\label{sec:e3}
+
+\subsection{Experimental Setup}
+We execute $48$ unique stratified scenarios across $2$ independent counterbalanced trials ($96$ paired observations per collector: $48$ Chrome-first, $48$ Crawler-first) against two physically isolated \texttt{127.0.0.1} \texttt{CloakingLabServer} instances with zero shared ephemeral state. The $96$ observations comprise $24$ benign pages ($12$ non-login, $12$ benign login with \texttt{<input type="password">}) and $72$ phishing pages ($12$ uncloaked \texttt{none} and $10$ each of \texttt{ua\_cloak}, \texttt{referer\_cloak}, \texttt{js\_cloak}, \texttt{header\_cloak}, \texttt{ephemeral\_cloak}, and \texttt{multi\_cloak}). We compare three collectors: (i)~a real Python HTTP crawler, (ii)~Headless Chrome (\texttt{--headless=new}) with our MV3 extension, and (iii)~Desktop Chrome (\texttt{--headed}) with the identical MV3 extension.
+
+\subsection{Three-Way Capture Fidelity and Headless Fingerprinting}
+
+\begin{table*}[t]
+\centering
+\caption{E3~v3.2 Three-Way Collector Comparison ($n=96$ Paired Observations; $72$ Phishing, $24$ Benign).}
+\label{tab:e3_threeway}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Collector Architecture} & \textbf{Accuracy (95\% CI)} & \textbf{Phish Recall ($n=72$)} & \textbf{Payload Capture ($n=72$)} & \textbf{DOM Similarity} & \textbf{Benign-Login FPR ($n=12$)} \\
+\midrule
+Real HTTP Crawler & $68.75\%$ $[58.9, 77.2]$ & $58.33\%$ $[46.8, 69.0]$ & $30.56\%$ $[21.1, 42.0]$ & $0.434 \pm 0.378$ & $0.0\%$ ($0/12$) $[0.0, 24.3]$ \\
+Headless Chrome (\texttt{--headless=new}) + MV3 & $87.50\%$ $[79.4, 92.7]$ & $83.33\%$ $[73.1, 90.2]$ & $72.22\%$ $[61.0, 81.2]$ & $0.780 \pm 0.355$ & $0.0\%$ ($0/12$) $[0.0, 24.3]$ \\
+\textbf{Desktop Chrome (\texttt{--headed}) + MV3} & $\mathbf{100.0\%}$ $[96.2, 100.0]$ & $\mathbf{100.0\%}$ $[94.9, 100.0]$ & $\mathbf{100.0\%}$ $[94.9, 100.0]$ & $\mathbf{1.000 \pm 0.000}$ & $0.0\%$ ($0/12$) $[0.0, 24.3]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_e3_cloaking_capture.pdf}
+    \caption{(a)~E3~v3.2 content-verified payload capture across all six cloaking mechanisms plus uncloaked pages ($n=72$ phishing): \texttt{--headless=new} leaks \texttt{HeadlessChrome} in its default \texttt{User-Agent}, failing on $20/20$ \texttt{ua\_cloak} and \texttt{multi\_cloak} pages where Desktop Chrome + MV3 captures $100\%$. (b)~Ephemeral single-use URL survival ($n=20$): capture-at-visit preserves $20/20$ true payloads versus $0/20$ for post-hoc re-crawling (exact McNemar $p=1.91\times 10^{-6}$).}
+    \label{fig:e3}
+\end{figure*}
+
+Table~\ref{tab:e3_threeway} and Figure~\ref{fig:e3}(a) report the three-way comparison. Desktop Chrome + MV3 captures $72/72$ ($100.0\%$, CI $[94.9\%, 100.0\%]$) content-verified phishing payloads (zero extension failures; $72/96$ screenshots via \texttt{mv3\_captureVisibleTab} and $24/96$ via CDP fallback), compared to $22/72$ ($30.56\%$) for the HTTP crawler (paired McNemar detection $p=1.86\times 10^{-9}$, $30$ discordant pairs; content-verified payload fidelity $p=1.78\times 10^{-15}$, $50$ discordant pairs).
+
+\textbf{Headless Chrome Fingerprinting Finding.} Although Chrome's newer \texttt{--headless=new} engine executes JavaScript and Fetch Metadata headers identically to desktop Chrome---capturing $10/10$ on \texttt{js\_cloak}, \texttt{referer\_cloak}, and \texttt{header\_cloak}---it still transmits \texttt{HeadlessChrome} in its default \texttt{User-Agent}. Consequently, its payload capture drops to \textbf{$0.0\%$} on both \texttt{ua\_cloak} ($0/10$) and \texttt{multi\_cloak} ($0/10$), lowering overall payload capture from $100.0\%$ to $72.22\%$. Any evaluation or operational scanner relying on default headless Chrome remains trivially fingerprintable by basic UA cloaking.
+
+\subsection{Ephemeral Evidence Survival, Latency, and Audits}
+In the separate ephemeral re-crawl sub-experiment ($n=20$ single-use \texttt{ephemeral\_cloak}/\texttt{multi\_cloak} observations; Figure~\ref{fig:e3}(b)), capture-at-visit (Visit~\#1) preserves \textbf{$20/20$ ($100.0\%$, CI $[83.9\%, 100.0\%]$)} true phishing payloads, whereas post-hoc crawler re-crawling (Visit~\#2) preserves \textbf{$0/20$ ($0.0\%$, CI $[0.0\%, 16.1\%]$)} (exact McNemar $p=1.91\times 10^{-6}$). Notably, the post-hoc crawler still generates a cryptographically valid Ed25519 signature---over a burned \texttt{404} decoy---underscoring that cryptographic sealing is only useful when paired with Visit~\#1 capture.
+
+\begin{table}[t]
+\centering
+\caption{E3~v3.2 Latency Decomposition (Milliseconds).}
+\label{tab:e3_latency}
+\small
+\begin{tabular}{l c r r r}
+\toprule
+\textbf{Subset} & \textbf{$N$} & \textbf{p50} & \textbf{p95} & \textbf{p99} \\
+\midrule
+Chrome Direct Capture + Seal & 76 & \textbf{398.6} & \textbf{456.3} & 1{,}693.5 \\
+Chrome Two-Step \texttt{/launcher} & 20 & 10{,}425.0 & 10{,}876.3 & 14{,}683.6 \\
+Chrome All Combined & 96 & 405.0 & 10{,}447.4 & 10{,}876.3 \\
+HTTP Crawler (All Runs) & 96 & 6.1 & 10.2 & 17.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:e3_latency} decomposes capture-and-seal latency: ordinary direct navigation plus $250\,\mathrm{ms}$ JS settle, screenshot, and Ed25519 sealing runs at $\mathrm{p50}=398.6\,\mathrm{ms}$ and $\mathrm{p95}=456.3\,\mathrm{ms}$ ($n=76$), while the $10.45\,\mathrm{s}$ tail across all $96$ runs stems solely from the two-step \texttt{/launcher} click-navigation harness ($n=20$).
+
+\textbf{Verification Scope Audits.} First, three bundled sample sealed cases (\texttt{clean}, \texttt{benign\_login}, \texttt{cloaked\_phish}) verify statically with \texttt{strict=True} against \texttt{pinned\_collector\_public.pem}; the $100\%$ integrity rate across all $96/20$ live cases is a recorded live-run result (temporary directories were not bundled). Second, because \texttt{raw\_results.json} omitted raw HTML ($0/192$ direct re-score), lab-marker invariance (\texttt{data-lab-artifact}) was verified offline on $3/3$ bundled sealed HTML files, $84/84$ unique lab scenario templates, and $2/2$ pytest raw-HTML pairs using the bundled production models ($0$ score or prediction changes). Third, the lab benign-login FPR of $0/12$ (CI $[0.0\%, 24.3\%]$) is severely underpowered and directly motivated Section~\ref{sec:benign}.
+
+% =========================================================================
+\section{Evaluation II: Pre-Registered Real-RDAP Infrastructure Ablation (E2~v3.1)}
+\label{sec:e2}
+
+\subsection{Pre-Registered Design and Confounder Elimination}
+An earlier pilot (E2~v3, $n=500$) revealed severe train/test age-distribution shift and URL-path leakage between feeds. We replaced it with a pre-registered study (E2~v3.1, internally hashed in \texttt{PREREGISTRATION.sha256} prior to collection) over $1{,}300$ unique domains ($650$ verified PhishTank~\cite{phishtank} phishing domains; $650$ legitimate domains split 50/50 between \texttt{Tranco Top-100k $\times$ HN Story}~\cite{lepochat2019tranco} and HTTPS-verified \texttt{Show HN} launches) within a tight temporal window (\texttt{2026-10-01} to \texttt{2026-12-06}, cutoff \texttt{2026-11-18}). The split yields $780$ train and $520$ test domains with zero domain or SLD-family overlap.
+
+Three design controls remove prior confounders: (i)~every URL in both classes is normalized to its root domain (\texttt{https://<registrable\_domain>/}) in the primary regime; (ii)~domain age is computed at \emph{first sighting} (\texttt{age\_at\_seen = feed\_timestamp - registration\_date}) with a post-feed re-registration guard; and (iii)~a pre-registered age-balance gate verifies consistent train/test distributions (legitimate median $2{,}119$\,d train vs. $2{,}708$\,d test; phishing median $4.0$\,d train vs. $3.3$\,d test; gate \textbf{passed}). Live RDAP queries persisted $1{,}157/1{,}300$ observed ages ($106$ unsupported ccTLDs, $23$ rate-limited, $12$ not registered, $2$ missing dates; $304$ backoff retries across $157$ domains). Missing RDAP is retained as an explicit binary state (\texttt{rdap\_age\_missing=1}) with train-only median imputation.
+
+\subsection{Four-Model Ablation and Shuffle Control}
+
+\begin{table*}[t]
+\centering
+\caption{E2~v3.1 Primary Root-Domain 4-Model Ablation (Train $n=780$, Test $N=520$, Missing RDAP as Explicit State).}
+\label{tab:e2_primary}
+\small
+\begin{tabular}{l c c c c c c c}
+\toprule
+\textbf{Model} & \textbf{Feats} & \textbf{Accuracy (95\% CI)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{FPR (95\% CI)} & \textbf{ROC-AUC} \\
+\midrule
+\textbf{A} (URL lexical) & 30 & $80.96\%$ $[77.4, 84.1]$ & $86.10\%$ & $73.85\%$ & $0.7950$ & $11.92\%$ $[8.5, 16.4]$ & $0.8860$ \\
+\textbf{B} (A + domain sim) & 36 & $82.69\%$ $[79.2, 85.7]$ & $88.64\%$ & $75.00\%$ & $0.8125$ & $9.62\%$ $[6.6, 13.8]$ & $0.8976$ \\
+\textbf{C} (A + RDAP age) & 36 & $\mathbf{85.77\%}$ $[82.5, 88.5]$ & $85.77\%$ & $\mathbf{85.77\%}$ & $\mathbf{0.8577}$ & $14.23\%$ $[10.5, 19.0]$ & $\mathbf{0.9352}$ \\
+\textbf{D} (A + sim + RDAP) & 42 & $83.46\%$ $[80.0, 86.4]$ & $82.22\%$ & $85.38\%$ & $0.8377$ & $18.46\%$ $[14.2, 23.6]$ & $0.9282$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{E2~v3.1 Paired Exact McNemar Tests (Holm--Bonferroni $m=4$).}
+\label{tab:e2_mcnemar}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Pair} & \textbf{Disc. ($a/b$)} & \textbf{Raw $p$} & \textbf{Holm $p$} & \textbf{MDE ($\alpha{=}0.05$)} \\
+\midrule
+\textbf{C vs. A} & $81$ ($53/28$) & $0.007276$ & $\mathbf{0.029102}$ & $3.65$\,pp \\
+D vs. B & $78$ ($41/37$) & $0.734342$ & $0.734342$ & $3.85$\,pp \\
+D vs. A & $95$ ($54/41$) & $0.218054$ & $0.436107$ & $4.04$\,pp \\
+D vs. C & $28$ ($8/20$) & $0.035698$ & $0.107094$ & $2.31$\,pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_e2_rdap_tradeoff.pdf}
+    \caption{(a)~E2~v3.1 primary 4-model ablation on $N=520$ root-domain test URLs: adding RDAP age (Model~C vs.~A) improves accuracy by $+4.81$\,pp (Holm $p=0.0291$), shrinking to $\approx +1$\,pp under $20$-shuffle controls (red diamonds). (b)~Adversarial misleading-age trade-off: RDAP age raises young-phishing recall ($78.1\% \rightarrow 88.1\%$) at the cost of higher FPR on newly launched legitimate sites ($\le 1$\,yr, $13.8\% \rightarrow 20.2\%$) and lower recall on aged/compromised phishing domains ($>3$\,yr, $n=11$, wide CI).}
+    \label{fig:e2}
+\end{figure*}
+
+Tables~\ref{tab:e2_primary}--\ref{tab:e2_mcnemar} and Figure~\ref{fig:e2}(a) summarize the primary evaluation. Adding RDAP age to URL lexical features (Model~C vs.~A) increases accuracy from $80.96\%$ to $85.77\%$ ($+4.81$\,pp, raw $p=0.00728$, \textbf{Holm $p=0.0291$}) and ROC-AUC from $0.8860$ to $0.9352$, driven primarily by phishing recall rising from $73.85\%$ to $85.77\%$. In contrast, adding RDAP age on top of domain similarity (Model~D vs.~B) yields no statistically distinguishable gain ($83.46\%$ vs. $82.69\%$, Holm $p=0.734$). Under a $20$-repeat RDAP-age shuffle control (holding hyperparameters fixed), Model~C drops from $85.77\%$ to $81.92\% \pm 0.76\%$ ($-3.85$\,pp; seed-42 McNemar $p=0.0127$), shrinking the $+4.81$\,pp gain over Model~A ($80.96\%$) to $\approx +1$\,pp (shuffled recall $76.3\%$ vs. Model~A's $73.85\%$) and confirming that most of the gain arises from real registration age rather than feature dimensionality.
+
+\subsection{Misleading-Age Trade-Off and Sensitivity Regimes}
+Figure~\ref{fig:e2}(b) exposes the operational cost of relying on domain age, which closely mirrors our legitimate-source mix: almost all \texttt{Tranco $\times$ HN Story} domains are over $3$ years old ($96.6\%$ train, $99.1\%$ test), whereas most \texttt{Show HN} launches are under $1$ year old ($76.9\%$ train, $78.8\%$ test). Adding RDAP age (Model~C vs.~A) helps on established legitimate sites ($>365$\,d, $n=137$: specificity $87.6\% \rightarrow 93.4\%$, FPR $12.4\% \rightarrow 6.6\%$) while hurting on newly registered legitimate sites ($\le 365$\,d, $n=94$: specificity $86.2\% \rightarrow 79.8\%$, FPR rising from $13.8\%$ in Model~A and $10.6\%$ in Model~B to \textbf{$20.2\%$ (C)} and \textbf{$23.4\%$ (D)}). Conversely, on aged/compromised phishing domains ($>3$\,yr, $n=11$), recall drops from $36.4\%$ ($4/11$) to $18.2\%$ ($2/11$, wide CI $[5.1\%, 47.7\%]$ due to small $n=11$).
+
+Two pre-registered sensitivity regimes clarify boundary behavior: (i)~in the complete-case subset excluding $59$ missing-RDAP test domains ($n=461$), Model~C remains $85.68\%$ vs. Model~A's $82.65\%$, but does not cross significance after Holm adjustment (raw $p=0.092$, Holm $p=0.370$); (ii)~on full unnormalized feed URLs ($n=520$), URL paths raise the lexical baseline to $85.00\%$, with Model~D reaching $88.08\%$ ($D$ vs. $A$ raw $p=0.029$, Holm $p=0.117$).
+
+% =========================================================================
+\section{Evaluation III: Benign-Login False Positives and Held-Out Rule Generalization}
+\label{sec:benign}
+
+\subsection{Baseline Benign-Login Audit (E3~v3.3-benign, Unmodified \texttt{v1})}
+To supersede E3~v3.2's underpowered $0/12$ benign-login observation, we pre-registered (remote GitHub commit \texttt{b99f1ce749ff58b1333d11aeab792645ec05ee29}) two strictly separate benign-login benchmarks evaluated on the unmodified production classifier (\texttt{classifier\_v1}):
+
+\begin{itemize}
+    \item \textbf{Set~R1 (Real-World Public Logins, $n=155$):} Screened $599$ Tranco~\cite{lepochat2019tranco} (\texttt{Y82ZG}) candidates across $10$ sectors and $5$ languages ($444$ excluded pre-scoring: $174$ HTTP/nav errors, $135$ no passive password input, $80$ \texttt{robots.txt}, $35$ bot walls/CAPTCHAs, $20$ phishing feeds). Headed Chrome captured $155$ valid login pages ($54$ via MV3 extension, $101$ via CDP fallback), yielding \textbf{$15/155$ FPs = $9.68\%$ (CI $[6.0\%, 15.4\%]$)}. A paired plain HTTP crawler saw \texttt{<input type="password">} on only $87/155$ pages and flagged $40/155$ ($25.8\%$, $37$ verdict disagreements).
+    \item \textbf{Set~L (Synthetic Unseen-Family Lab, $n=240$ test + $60$ dev):} Reported strictly separately and never merged with Set~R1. Across $48$ unseen template families, \texttt{v1} flagged \textbf{$50/240$ ($20.83\%$, CI $[16.2\%, 26.4\%]$)}. By design, $40$ pages carried legitimate external-SSO \texttt{<form action>} endpoints and \emph{all $40/40$ ($100\%$)} were flagged; excluding them leaves $10/200$ ($5.0\%$, driven by Spanish \texttt{text\_model} scores).
+\end{itemize}
+
+\textbf{Root-Cause Audit on Set~R1.} Every single one of the $15$ real-world FPs stemmed from hand-written DOM/URL rules rather than the learned models alone: $7$ brand-title mismatches (e.g., third-party ``Sign in with Google'' or ``e-Devlet ile giri\c{s}'' buttons), $4$ raw substring domain-similarity hits (e.g., \texttt{"x.com"} matching inside \texttt{idefix.com} and \texttt{proxmox.com}; \texttt{"meta"} inside \texttt{metafilter.com} and \texttt{meta.discourse.org}), $4$ urgency-keyword hits (e.g., Turkish \texttt{"acil"} matching inside English \texttt{"facility"}, plus corporate footer \texttt{"Limited"}), and an overlapping first-party free-hosting hit on \texttt{dashboard.render.com}.
+
+\subsection{Isolated Rule Fixes on Dev Set Only (\texttt{classifier\_v2})}
+Without retraining any model or modifying production code, we implemented four targeted fixes inside an isolated copy (\texttt{classifier\_v2/rules\_v2.py}): (1)~stripping explicit third-party OAuth/SSO phrases before brand-title matching and restricting brand claims to \texttt{<title>} (falling back to primary \texttt{<h1>} only on generic titles); (2)~token-boundary domain-similarity matching preventing raw substring hits like \texttt{"x.com"} in \texttt{idefix.com}; (3)~Unicode word-boundary matching for urgency terms (preventing \texttt{"acil"} inside \texttt{"facility"}), removing \texttt{"limited"}, and masking benign password-help links; and (4)~excluding first-party \texttt{render.com} while retaining user-hosted \texttt{*.onrender.com}.
+
+For engineering reference only (explicitly \emph{not} a held-out claim), these four fixes reduced dev Set~R1 FPs from $15/155$ to $1/155$ ($0$ regressions; only \texttt{www.hilton.com} remained) while leaving dev Set~L unchanged at $57/300$ because external-SSO \texttt{form\_action} was intentionally untouched.
+
+\subsection{Headline Held-Out Evaluation: Set~R-v2 (E3~benign~v2)}
+Before touching any held-out site, we built and SHA-256-locked a fresh candidate pool (\texttt{candidates\_locked.json}) of \textbf{$1{,}265$ Tranco \texttt{Y82ZG} domains} ($11$ sectors $\times$ $115$ domains = $9.09\%$ each; $0$ overlap with all $896$ prior Set~R1 and Set~L domains), pushing both \texttt{PREREGISTRATION.md} and \texttt{candidates\_locked.json} to remote GitHub (commit \texttt{1084423be32f1c49f898f0d504ebd9bc54f2cccb}). Per our stopping rule, no candidates were added after capture began; the locked pool exhausted at \textbf{$N=72$} valid passive login pages across all $11$ sectors and $7$ languages ($1{,}193$ pre-scoring exclusions: $774$ HTTP/nav errors including $228$ timeouts, $184$ \texttt{404}s, and $1$ remaining network dropout; $238$ no passive password input; $96$ \texttt{robots.txt}; $49$ bot walls/CAPTCHAs; $36$ phishing-feed hits). Capture split evenly: $36/72$ DOMs via MV3 extension ($35$ \texttt{mv3\_captureVisibleTab} PNGs) and $36/72$ via CDP fallback.
+
+\begin{table}[t]
+\centering
+\caption{Headline Held-Out Set~R-v2 Comparison ($N=72$, Zero Overlap With Dev Set; Exact Paired McNemar $p=0.0078$).}
+\label{tab:benign_v2}
+\small
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Classifier} & \textbf{FP / $N$} & \textbf{FPR (95\% CI)} & \textbf{MV3 / CDP FPs} \\
+\midrule
+\texttt{classifier\_v1} (shipped) & $11 / 72$ & $15.28\%$ $[8.8, 25.3]$ & $6/36$ \; / \; $5/36$ \\
+\textbf{\texttt{classifier\_v2} (4 fixes)} & $\mathbf{3 / 72}$ & $\mathbf{4.17\%}$ $[1.4, 11.6]$ & $3/36$ \; / \; $0/36$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Paired McNemar: $8$ fixed (\texttt{v1}$\rightarrow$TN), $0$ regressions, exact two-sided $p=0.007812$.}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_benign_fpr_and_fixes.pdf}
+    \caption{(a)~Benign-login FPR across strictly separated benchmarks (synthetic adversarial Set~L hatched; Set~R1 baseline; and headline held-out paired comparison on Set~R-v2 showing $15.3\% \rightarrow 4.2\%$, $8$ fixed, $0$ regressions, exact McNemar $p=0.0078$). (b)~Real-world FP root-cause hits: the 4 isolated fixes eliminate all held-out brand-title ($6\rightarrow 0$) and urgency ($2\rightarrow 0$) FPs while leaving two \texttt{external\_form\_action} FPs and one allowlist gap (\texttt{login.microsoftonline.com}).}
+    \label{fig:benign}
+\end{figure*}
+
+Table~\ref{tab:benign_v2} and Figure~\ref{fig:benign} present the headline held-out result. On strictly unseen real-world login pages, \texttt{classifier\_v2} reduces false positives from \textbf{$11/72$ ($15.3\%$, CI $[8.8\%, 25.3\%]$)} to \textbf{$3/72$ ($4.2\%$, CI $[1.4\%, 11.6\%]$)}---fixing $8$ FPs ($6$ brand-title mismatches across \texttt{sfr.fr}, \texttt{auth.deepl.com}, \texttt{accounts.britishairways.com}, \texttt{launchpad.37signals.com}, \texttt{ebilet.tcddtasimacilik.gov.tr}, \texttt{cbsnews.com}; $2$ urgency hits on \texttt{meetup.com}, \texttt{accounts.zoho.eu}) with \textbf{$0$ regressions} (exact two-sided McNemar $p=0.0078$). Because the upper confidence bound remains $11.6\%$, we conclude that the fixes generalize and \emph{substantially reduce} false positives, while the true population rate remains imprecise.
+
+\textbf{Remaining Three Held-Out FPs.} Two hits (\texttt{connect.secure.wellsfargo.com}, \texttt{auth.fandom.com}) trigger the untouched \texttt{external\_form\_action} rule---the exact same rule that flagged $40/40$ SSO pages in Set~L---and one hit (\texttt{login.microsoftonline.com}, reached via a Spanish university redirect) exposes Microsoft's official Entra~ID login host missing from the brand allowlist. Addressing \texttt{external\_form\_action} requires a separate future study with a fresh pre-registered held-out set.
+
+\subsection{Phishing Safety Check (Honest Recall Accounting)}
+
+\begin{table}[t]
+\centering
+\caption{Phishing Safety Check Before vs. After Rule Fixes (\texttt{v1} vs. \texttt{v2}).}
+\label{tab:phish_safety}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Benchmark} & \textbf{$N$} & \textbf{\texttt{v1} Rec.} & \textbf{\texttt{v2} Rec.} & \textbf{Lost} \\
+\midrule
+E3 Lab (author-built, full DOM) & 84 & $100.0\%$ & $100.0\%$ & $0$ \\
+E2 PhishTank (URL layer only) & 650 & $53.69\%$ & $53.08\%$ & $4$ \\
+E2 Live Passive (full DOM*) & 8 & $12.50\%$ & $12.50\%$ & $0$* \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize *Only $8/160$ reachable; sample too small to support any ``0 lost'' claim.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:phish_safety} reports phishing recall before and after the rule changes. Both versions detect $84/84$ phishing scenarios in our own E3 lab (weak evidence because it is our own lab). On $650$ real PhishTank URLs evaluated at the URL layer only, recall moves from $53.69\%$ ($349/650$) to $53.08\%$ ($345/650$), losing $4$ detections (\texttt{nyzjx.com}, \texttt{portel-stpmex.com}, \texttt{nmj-x.com}, \texttt{sng.link}). Three of the four had previously fired solely via the buggy raw substring \texttt{"x.com"} match---including \texttt{portel-stpmex.com}, a real banking spoof that the old rule caught for the wrong reason. On live passive E2 phishing pages, only $8/160$ were still online ($1/8$ detected by both versions), which is far too small to claim ``zero lost'' full-DOM detections. Most importantly, $\approx 53\text{--}54\%$ real-world URL-layer recall on PhishTank is a significant standalone limitation of the shipped URL classifier, independent of the rule fixes.
+
+% =========================================================================
+\section{Discussion, Threats to Validity, and Limitations}
+\label{sec:limitations}
+
+We summarize the principal threats to validity openly so reviewers can calibrate the strength of every claim:
+
+\begin{enumerate}
+    \item \textbf{Weak Real-World Phishing Recall:} URL-layer recall on $650$ PhishTank domains is $\approx 53\text{--}54\%$, and our live-page sample ($n=8$) is underpowered. CloakTrace-AI therefore demonstrates \emph{first-visit evidence preservation} and \emph{FP-rule reduction}, not competitive real-world phishing detection recall; establishing real-world detection performance requires a dedicated, safe full-pipeline live-phishing study.
+    \item \textbf{Held-Out Sample Size ($N=72$ vs. $300$ Target) \& Curation Skew:} Although our exhaustion rule strictly prohibited adding post-hoc candidates, $1{,}193/1{,}265$ candidates were excluded pre-scoring. Furthermore, $62/72$ included pages originated from the $598$ curated seed login URLs while only $10/72$ came from the $667$ rule-generated candidates, over-representing well-known login endpoints relative to a uniform random sample of web logins.
+    \item \textbf{Interrupted First Pass (\texttt{DEVIATIONS.md}):} An initial capture attempt stopped at $n=31$ (\texttt{v1} $6/31$, \texttt{v2} $1/31$) due to a host Wi-Fi dropout at \texttt{SETR2-CAND-0214}, and those partial counts were observed prior to restarting. Two harness-only changes were introduced---a network-recovery wait on \texttt{ERR\_INTERNET\_DISCONNECTED} and forwarding \texttt{robots.txt}-allowed HTTP~\texttt{403} URLs to headed Chrome (which can affect which candidates load)---without modifying \texttt{candidates\_locked.json} or \texttt{classifier\_v2}.
+    \item \textbf{Capture Path Split \& Bundled Sealed Cases:} On Set~R-v2, $36/72$ DOMs came from the MV3 extension and $36/72$ from CDP fallback ($54/155$ MV3 on Set~R1) due to the unmodified extension's offline edge short-circuit; notably, all three remaining held-out \texttt{v2} FPs arrived via the MV3 path ($3/36$ MV3 vs. $0/36$ CDP). Only $12/72$ sealed cases are bundled in the Set~R-v2 ZIP ($12/455$ in E3~v3.3-benign; $3/96$ in E3~v3.2), although $100\%$ of Set~R1 ($155$), Set~L ($300$), and Set~R-v2 ($72$) raw HTML/DOM/PNG files are bundled for complete offline re-scoring ($0$ diffs).
+    \item \textbf{Unfixed External-SSO Form Rule:} Flagging cross-domain \texttt{<form action>} endpoints caused $40/40$ synthetic SSO FPs and $2/3$ remaining held-out FPs. Fixing this safely requires distinguishing legitimate identity providers from credential exfiltration endpoints and evaluating on a fresh pre-registered held-out set.
+    \item \textbf{Dataset Representativeness \& Local Lab Scope:} E2~v3.1 legitimate domains come from Hacker News and Tranco (tech-skewed), phishing comes from one feed (PhishTank), and E2~v3.1 pre-registration is an internal hash rather than a third-party timestamp. E3~v3.2 runs on \texttt{127.0.0.1} and does not cover residential-IP/ASN geo-fencing or interactive CAPTCHAs.
+    \item \textbf{Library Version Sensitivity:} Exact reproduction requires pinning \texttt{scikit-learn==1.9.0} and \texttt{numpy==2.4.6} (Appendix~\ref{app:artifact}); newer versions (\texttt{1.9.1}/\texttt{2.5.4}) shift E2~v3.1 Model~D accuracy slightly ($83.46\% \rightarrow 83.65\%$) without altering any Holm-adjusted conclusion.
+\end{enumerate}
+
+% =========================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Phishing Cloaking and Crawlers.} Oest et~al.~\cite{oest2018inside,oest2019phishfarm,oest2020phishtime} demonstrated how server-side cloaking kits evade browser blocklists and decay rapidly after deployment, while CrawlPhish~\cite{zhang2021crawlphish} cataloged client-side cloaking techniques at scale. Our E3~v3.2 evaluation complements these studies by quantifying the forensic payload-preservation gap between post-hoc crawlers, Chrome's \texttt{--headless=new} (highlighting its default \texttt{HeadlessChrome} UA leak), and Visit~\#1 headed Desktop Chrome + MV3 capture on ephemeral single-use URLs.
+
+\textbf{Domain Registration and Infrastructure Telemetry.} Prior work such as PREDATOR~\cite{hao2016predator} established that registration-time features separate newly registered abusive domains from mature infrastructure. E2~v3.1 contributes a pre-registered, root-domain-normalized live-RDAP~\cite{rfc7480,rfc9083} ablation using \texttt{age\_at\_seen} and $20$-shuffle controls, explicitly quantifying both its recall benefit and its false-positive penalty on newly launched legitimate sites.
+
+\textbf{Browser-Side Detection and False-Positive Auditing.} Visual and hybrid phishing detectors such as Phishpedia~\cite{lin2021phishpedia} and PhishIntention~\cite{liu2022phishintention} achieve strong brand-impersonation detection in curated benchmarks, yet real-world passive benign-login FPR is often evaluated on small or convenience samples. Our E3~v3.3-benign and E3~benign~v2 studies demonstrate how pre-registered passive live-web auditing uncovers brittle heuristic bugs invisible in small lab evaluations, and how strict dev/held-out separation validates targeted fixes honestly.
+
+% =========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Capturing rendered DOMs, visible-tab screenshots, and Ed25519-signed forensic bundles inside a headed desktop browser at Visit~\#1 directly addresses cloaking and single-use ephemeral evidence loss ($100\%$ vs. $30.6\%$ crawler capture; $20/20$ vs. $0/20$ ephemeral survival) while exposing \texttt{--headless=new}'s default \texttt{User-Agent} leakage. Pairing system construction with pre-registered empirical audits further reveals that live RDAP domain age improves root-domain lexical accuracy ($81.0\% \rightarrow 85.8\%$, Holm $p=0.029$) at the cost of higher FPR on newly registered legitimate sites ($13.8\% \rightarrow 20.2\%$), and that four targeted rule fixes cut real-world benign-login FPs on a locked held-out set from $15.3\%$ to $4.2\%$ ($p=0.0078$, $0$ regressions). Open weaknesses---chiefly $\approx 53\text{--}54\%$ real-world URL-layer phishing recall and the external-SSO form rule---are documented transparently to guide future work.
+
+% =========================================================================
+\section*{Ethics and Responsible Measurement}
+All real-world measurements in E2~v3.1, E3~v3.3-benign, and E3~benign~v2 followed strict passive-collection ethics: (i)~zero credentials were ever submitted and zero login forms or interactive challenges were triggered; (ii)~\texttt{robots.txt} policies were parsed and enforced via \texttt{urllib.robotparser} prior to browser navigation; (iii)~each host was accessed politely with per-registry RDAP backoff and single-visit throttling; (iv)~no private cryptographic keys, personal data, or live user traffic appear in any output or review archive; and (v)~all cloaking experiments in E3~v3.2 ran exclusively on isolated local \texttt{127.0.0.1} servers.
+
+% =========================================================================
+\appendices
+\section{Artifact Availability and Reproducibility}
+\label{app:artifact}
+
+All four frozen review bundles are archived with complete per-file SHA-256 manifests (\texttt{environment.json}), zero private keys, and standalone offline verification scripts documented in \texttt{REPRODUCTION.md}. \textbf{Double-Blind Release Policy:} Because the cryptographically signed Ed25519 manifests embed the build hostname and the frozen E3~v3.2 \texttt{README.md} includes the source repository URL (editing either would invalidate existing signatures), the raw frozen ZIPs are withheld during double-blind review and will be released publicly upon acceptance and for Artifact Evaluation:
+
+\begin{itemize}
+    \item \textbf{Pinned Environment:} Python~\texttt{3.14.6}, \texttt{scikit-learn==1.9.0}, \texttt{numpy==2.4.6}, \texttt{pandas==3.0.5}, \texttt{cryptography}, \texttt{pytest==9.1.1}. (Loading \texttt{antigravity\_text\_model.pkl}, serialized under \texttt{1.9.1}, emits an \texttt{InconsistentVersionWarning} under \texttt{1.9.0} with $0$ prediction differences across all offline re-scoring checks.)
+    \item \textbf{E3~v3.2} (\texttt{61} files, $0.96$\,MB): SHA-256 \texttt{ba942291976d35c6...86ff6fef}. Verifies $60/60$ checksums, $3/3$ strict Ed25519 sample cases, marker invariance, and $9/9$ standalone pytest tests.
+    \item \textbf{E2~v3.1} (\texttt{1{,}317} files, $2.53$\,MB): SHA-256 \texttt{b7dc3ba53d65f833...dcea1b32}. Reproduces all headline metrics offline from $1{,}300$ persisted RDAP records and passes $6/6$ standalone tests.
+    \item \textbf{E3~v3.3-benign} (\texttt{1{,}506} files, $41.78$\,MB): SHA-256 \texttt{15536a6a0b7739b4...5a6f7d9}. Remote pre-reg commit \texttt{b99f1ce749ff58b1333d11aeab792645ec05ee29}. Offline re-score of all $455$ saved HTML pages gives $0$ diffs; $12/12$ sealed cases pass \texttt{strict=True}; $6/6$ standalone tests pass.
+    \item \textbf{E3~benign~v2} (\texttt{363} files, $16.54$\,MB): SHA-256 \texttt{5f51288497d0874e...2deeb21d}. Remote pre-reg commit \texttt{1084423be32f1c49f898f0d504ebd9bc54f2cccb}. Offline re-score of all $72$ held-out HTML pages gives $0$ diffs for both \texttt{v1} and \texttt{v2}; $12/12$ sealed cases pass \texttt{strict=True}; $7/7$ standalone tests pass ($68/68$ full repository suite).
+\end{itemize}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

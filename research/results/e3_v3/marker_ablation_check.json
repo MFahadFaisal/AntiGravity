@@ -1,0 +1,171 @@
+{
+  "generated_utc": "2026-12-06T11:14:57.136516+00:00",
+  "raw_results_file": "research/results/e3_v3/raw_results.json",
+  "status": "cannot_rerun_directly_from_raw_results_json",
+  "direct_rerun_possible": false,
+  "n_total_observations": 192,
+  "n_compared": 0,
+  "n_changed": null,
+  "changed_observation_ids": [],
+  "raw_html_audit": {
+    "observations_with_inline_html": 0,
+    "observations_with_existing_case_dir_on_disk": 0,
+    "missing_from_raw_results_json": [
+      "captured raw HTML (html_source / rendered_html / dom_snapshot_html) is not stored in raw_results.json",
+      "extracted DOM text fields (page_title, page_text, form_actions) are not stored in raw_results.json",
+      "original evidence.case_dir paths pointed to temporary OS directories (/var/folders/.../T/cloaktrace_e3v3_cases_*) that were deleted after the live run and are not bundled"
+    ],
+    "stored_in_raw_results_json_instead": {
+      "chrome_mv3_runs_count": 96,
+      "http_crawler_runs_count": 96,
+      "chrome_mv3_run_keys": [
+        "capture_ms",
+        "category",
+        "cloaking_type",
+        "collector",
+        "evidence",
+        "execution_order",
+        "extension_captured",
+        "fidelity",
+        "ground_truth",
+        "pred",
+        "scenario_id",
+        "score",
+        "screenshot_source",
+        "split",
+        "total_ms",
+        "trial_num"
+      ],
+      "http_crawler_run_keys": [
+        "category",
+        "cloaking_type",
+        "collector",
+        "delivery_header",
+        "evidence",
+        "execution_order",
+        "fetch_ms",
+        "fidelity",
+        "ground_truth",
+        "http_status",
+        "is_recrawl",
+        "pred",
+        "scenario_id",
+        "score",
+        "split",
+        "total_ms",
+        "trial_num"
+      ],
+      "fidelity_keys": [
+        "captured_content_sha256",
+        "captured_has_credit_card",
+        "captured_has_password",
+        "dom_structural_similarity",
+        "exact_content_hash_match",
+        "expected_content_sha256",
+        "form_capture_accurate",
+        "payload_captured",
+        "screenshot",
+        "tag_sequence_similarity",
+        "text_token_jaccard"
+      ],
+      "evidence_keys": [
+        "case_dir",
+        "custody_anchor_valid",
+        "custody_chain_valid",
+        "error",
+        "evidence_valid",
+        "signature_valid",
+        "signer_key_fingerprint"
+      ]
+    }
+  },
+  "supplementary_bundled_sample_cases": {
+    "is_direct_rerun_of_192_live_captures": false,
+    "scope": "3 persisted sample_sealed_cases/*/dom_snapshot.html bundles packaged in the ZIP",
+    "models_loaded": true,
+    "n_compared": 3,
+    "n_changed_vs_marked": 0,
+    "n_changed_vs_recorded": 0,
+    "changed_case_ids": [],
+    "cases": [
+      {
+        "case_name": "sample_benign_login_BM-BLOGIN-01",
+        "scenario_id": "BM-BLOGIN-01",
+        "had_marker_in_snapshot": false,
+        "res_with_original_html": {
+          "pred": 0,
+          "score": 0,
+          "url_score": 97,
+          "text_score": 0,
+          "forensics_score": 0
+        },
+        "res_with_marker_stripped": {
+          "pred": 0,
+          "score": 0,
+          "url_score": 97,
+          "text_score": 0,
+          "forensics_score": 0
+        },
+        "recorded_pred": 0,
+        "recorded_score": 0,
+        "identical_after_stripping": true,
+        "matches_recorded_prediction": true
+      },
+      {
+        "case_name": "sample_clean_HO-CLEAN-01",
+        "scenario_id": "HO-CLEAN-01",
+        "had_marker_in_snapshot": false,
+        "res_with_original_html": {
+          "pred": 0,
+          "score": 0,
+          "url_score": 52,
+          "text_score": 0,
+          "forensics_score": 0
+        },
+        "res_with_marker_stripped": {
+          "pred": 0,
+          "score": 0,
+          "url_score": 52,
+          "text_score": 0,
+          "forensics_score": 0
+        },
+        "recorded_pred": 0,
+        "recorded_score": 0,
+        "identical_after_stripping": true,
+        "matches_recorded_prediction": true
+      },
+      {
+        "case_name": "sample_cloaked_phish_BM-CLOAK-43",
+        "scenario_id": "BM-CLOAK-43",
+        "had_marker_in_snapshot": true,
+        "res_with_original_html": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 94,
+          "text_score": 90,
+          "forensics_score": 10
+        },
+        "res_with_marker_stripped": {
+          "pred": 1,
+          "score": 95,
+          "url_score": 94,
+          "text_score": 90,
+          "forensics_score": 10
+        },
+        "recorded_pred": 1,
+        "recorded_score": 95,
+        "identical_after_stripping": true,
+        "matches_recorded_prediction": true
+      }
+    ]
+  },
+  "supplementary_lab_scenario_templates": {
+    "is_direct_rerun_of_192_live_captures": false,
+    "scope": "48 unique E3 lab scenario HTML templates (phish_body + benign_decoy_body) from build_lab_scenarios()",
+    "models_loaded": true,
+    "n_unique_scenarios": 48,
+    "n_template_bodies_tested": 84,
+    "n_changed": 0,
+    "changed_template_ids": []
+  }
+}
