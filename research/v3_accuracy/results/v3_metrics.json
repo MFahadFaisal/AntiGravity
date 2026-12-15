@@ -1,0 +1,701 @@
+{
+  "generated_utc": "2026-12-14T13:39:43.691408+00:00",
+  "protocol": "Isolated v3 accuracy upgrade; zero modifications to frozen bundles or ai_engine/; strict temporal split <=2026-11-18 train (n=780) vs >2026-11-18 test (N=520); all model selection & blending weights fit strictly on Train OOF StratifiedGroupKFold.",
+  "primary_root_domain_regime": {
+    "v3_url_only": {
+      "metrics": {
+        "n": 520,
+        "tp": 222,
+        "tn": 237,
+        "fp": 23,
+        "fn": 38,
+        "accuracy": 0.8827,
+        "accuracy_ci95": [
+          0.8522,
+          0.9076
+        ],
+        "balanced_accuracy": 0.8827,
+        "precision": 0.9061,
+        "recall": 0.8538,
+        "recall_ci95": [
+          0.8058,
+          0.8916
+        ],
+        "f1": 0.8792,
+        "fpr": 0.0885,
+        "fpr_ci95": [
+          0.0597,
+          0.1292
+        ],
+        "specificity": 0.9115,
+        "mcc": 0.7667,
+        "roc_auc": 0.9463,
+        "pr_auc": 0.9562
+      },
+      "subgroups": {
+        "new_legit_le_365d_fpr": {
+          "k": 11,
+          "n": 94,
+          "rate": 0.117,
+          "ci95": [
+            0.0666,
+            0.1975
+          ]
+        },
+        "established_legit_gt_365d_specificity": {
+          "k": 132,
+          "n": 137,
+          "rate": 0.9635,
+          "ci95": [
+            0.9174,
+            0.9843
+          ]
+        },
+        "young_phish_le_365d_recall": {
+          "k": 184,
+          "n": 211,
+          "rate": 0.872,
+          "ci95": [
+            0.8202,
+            0.9105
+          ]
+        },
+        "old_phish_gt_3yr_recall": {
+          "k": 5,
+          "n": 11,
+          "rate": 0.4545,
+          "ci95": [
+            0.2127,
+            0.7199
+          ]
+        },
+        "missing_rdap_accuracy": {
+          "k": 51,
+          "n": 59,
+          "rate": 0.8644
+        }
+      },
+      "train_oof_auc": 0.8788,
+      "train_oof_acc": 0.8051,
+      "threshold": 0.5,
+      "best_ngram_C": 4.0,
+      "blend_weights": {
+        "ngram_lr": 0.1485,
+        "hgb": 0.0,
+        "catboost": 0.3864,
+        "gbdt": 0.0,
+        "et": 0.4651
+      },
+      "per_model_oof": {
+        "ngram_lr": {
+          "oof_auc": 0.8491,
+          "oof_acc": 0.7654
+        },
+        "hgb": {
+          "oof_auc": 0.8673,
+          "oof_acc": 0.7872
+        },
+        "catboost": {
+          "oof_auc": 0.8736,
+          "oof_acc": 0.7949
+        },
+        "gbdt": {
+          "oof_auc": 0.8698,
+          "oof_acc": 0.7962
+        },
+        "et": {
+          "oof_auc": 0.8709,
+          "oof_acc": 0.8115
+        }
+      }
+    },
+    "v3_url_plus_rdap": {
+      "metrics": {
+        "n": 520,
+        "tp": 241,
+        "tn": 224,
+        "fp": 36,
+        "fn": 19,
+        "accuracy": 0.8942,
+        "accuracy_ci95": [
+          0.8648,
+          0.9178
+        ],
+        "balanced_accuracy": 0.8942,
+        "precision": 0.87,
+        "recall": 0.9269,
+        "recall_ci95": [
+          0.8887,
+          0.9527
+        ],
+        "f1": 0.8976,
+        "fpr": 0.1385,
+        "fpr_ci95": [
+          0.1017,
+          0.1857
+        ],
+        "specificity": 0.8615,
+        "mcc": 0.7902,
+        "roc_auc": 0.962,
+        "pr_auc": 0.966
+      },
+      "subgroups": {
+        "new_legit_le_365d_fpr": {
+          "k": 20,
+          "n": 94,
+          "rate": 0.2128,
+          "ci95": [
+            0.1422,
+            0.3059
+          ]
+        },
+        "established_legit_gt_365d_specificity": {
+          "k": 132,
+          "n": 137,
+          "rate": 0.9635,
+          "ci95": [
+            0.9174,
+            0.9843
+          ]
+        },
+        "young_phish_le_365d_recall": {
+          "k": 200,
+          "n": 211,
+          "rate": 0.9479,
+          "ci95": [
+            0.9091,
+            0.9706
+          ]
+        },
+        "old_phish_gt_3yr_recall": {
+          "k": 5,
+          "n": 11,
+          "rate": 0.4545,
+          "ci95": [
+            0.2127,
+            0.7199
+          ]
+        },
+        "missing_rdap_accuracy": {
+          "k": 48,
+          "n": 59,
+          "rate": 0.8136
+        }
+      },
+      "train_oof_auc": 0.9115,
+      "train_oof_acc": 0.809,
+      "threshold": 0.5,
+      "best_ngram_C": 4.0,
+      "blend_weights": {
+        "ngram_lr": 0.0,
+        "hgb": 0.0,
+        "catboost": 0.2394,
+        "gbdt": 0.3153,
+        "et": 0.4453
+      },
+      "per_model_oof": {
+        "ngram_lr": {
+          "oof_auc": 0.8491,
+          "oof_acc": 0.7654
+        },
+        "hgb": {
+          "oof_auc": 0.9017,
+          "oof_acc": 0.8038
+        },
+        "catboost": {
+          "oof_auc": 0.9069,
+          "oof_acc": 0.7974
+        },
+        "gbdt": {
+          "oof_auc": 0.9062,
+          "oof_acc": 0.8103
+        },
+        "et": {
+          "oof_auc": 0.9067,
+          "oof_acc": 0.791
+        }
+      }
+    },
+    "mcnemar_holm_vs_frozen_e2_v3_1": {
+      "v3_url_only_vs_frozen_A": {
+        "first_only_correct": 55,
+        "second_only_correct": 17,
+        "discordant_pairs": 72,
+        "p_value": 8.14003082672391e-06,
+        "p_value_str": "8.14e-06",
+        "power_note": {
+          "discordant_pairs": 72,
+          "detectable_at_alpha_0_05": true,
+          "min_wins_for_p_lt_0_05": 45,
+          "min_net_correct_diff_for_p_lt_0_05": 18,
+          "min_detectable_acc_diff_pp_at_alpha_0_05": 3.46,
+          "min_acc_diff_pp_for_80pct_power": 4.57
+        },
+        "p_value_holm": 3.219820150875701e-05,
+        "p_value_holm_str": "3.22e-05",
+        "significant_holm_0_05": true
+      },
+      "v3_url_rdap_vs_frozen_C": {
+        "first_only_correct": 41,
+        "second_only_correct": 19,
+        "discordant_pairs": 60,
+        "p_value": 0.0062176026593266705,
+        "p_value_str": "0.006218",
+        "power_note": {
+          "discordant_pairs": 60,
+          "detectable_at_alpha_0_05": true,
+          "min_wins_for_p_lt_0_05": 39,
+          "min_net_correct_diff_for_p_lt_0_05": 18,
+          "min_detectable_acc_diff_pp_at_alpha_0_05": 3.46,
+          "min_acc_diff_pp_for_80pct_power": 4.43
+        },
+        "p_value_holm": 0.012435205318653341,
+        "p_value_holm_str": "0.012435",
+        "significant_holm_0_05": true
+      },
+      "v3_url_rdap_vs_frozen_A": {
+        "first_only_correct": 70,
+        "second_only_correct": 26,
+        "discordant_pairs": 96,
+        "p_value": 8.049550377189253e-06,
+        "p_value_str": "8.05e-06",
+        "power_note": {
+          "discordant_pairs": 96,
+          "detectable_at_alpha_0_05": true,
+          "min_wins_for_p_lt_0_05": 59,
+          "min_net_correct_diff_for_p_lt_0_05": 22,
+          "min_detectable_acc_diff_pp_at_alpha_0_05": 4.23,
+          "min_acc_diff_pp_for_80pct_power": 5.58
+        },
+        "p_value_holm": 3.219820150875701e-05,
+        "p_value_holm_str": "3.22e-05",
+        "significant_holm_0_05": true
+      },
+      "v3_url_rdap_vs_v3_url_only": {
+        "first_only_correct": 26,
+        "second_only_correct": 20,
+        "discordant_pairs": 46,
+        "p_value": 0.4613911821367651,
+        "p_value_str": "0.461391",
+        "power_note": {
+          "discordant_pairs": 46,
+          "detectable_at_alpha_0_05": true,
+          "min_wins_for_p_lt_0_05": 31,
+          "min_net_correct_diff_for_p_lt_0_05": 16,
+          "min_detectable_acc_diff_pp_at_alpha_0_05": 3.08,
+          "min_acc_diff_pp_for_80pct_power": 3.87
+        },
+        "p_value_holm": 0.4613911821367651,
+        "p_value_holm_str": "0.461391",
+        "significant_holm_0_05": false
+      }
+    },
+    "rdap_20x_shuffle_control": {
+      "n_repeats": 20,
+      "mean_accuracy": 0.8763,
+      "std_accuracy": 0.007,
+      "mean_recall": 0.8621,
+      "mean_roc_auc": 0.9442,
+      "mcnemar_real_vs_shuffled_seed42": {
+        "first_only_correct": 25,
+        "second_only_correct": 15,
+        "discordant_pairs": 40,
+        "p_value": 0.1538599441628321,
+        "p_value_str": "0.153860",
+        "power_note": {
+          "discordant_pairs": 40,
+          "detectable_at_alpha_0_05": true,
+          "min_wins_for_p_lt_0_05": 27,
+          "min_net_correct_diff_for_p_lt_0_05": 14,
+          "min_detectable_acc_diff_pp_at_alpha_0_05": 2.69,
+          "min_acc_diff_pp_for_80pct_power": 3.42
+        }
+      }
+    }
+  },
+  "secondary_full_url_regime": {
+    "shipped_v2_url_layer_on_e2_test": {
+      "n": 520,
+      "tp": 144,
+      "tn": 228,
+      "fp": 32,
+      "fn": 116,
+      "accuracy": 0.7154,
+      "accuracy_ci95": [
+        0.6751,
+        0.7525
+      ],
+      "balanced_accuracy": 0.7154,
+      "precision": 0.8182,
+      "recall": 0.5538,
+      "recall_ci95": [
+        0.4931,
+        0.613
+      ],
+      "f1": 0.6606,
+      "fpr": 0.1231,
+      "fpr_ci95": [
+        0.0885,
+        0.1686
+      ],
+      "specificity": 0.8769,
+      "mcc": 0.4552,
+      "roc_auc": 0.7712,
+      "pr_auc": 0.7501
+    },
+    "v3_url_only_full_url": {
+      "n": 520,
+      "tp": 237,
+      "tn": 235,
+      "fp": 25,
+      "fn": 23,
+      "accuracy": 0.9077,
+      "accuracy_ci95": [
+        0.8797,
+        0.9297
+      ],
+      "balanced_accuracy": 0.9077,
+      "precision": 0.9046,
+      "recall": 0.9115,
+      "recall_ci95": [
+        0.8708,
+        0.9403
+      ],
+      "f1": 0.908,
+      "fpr": 0.0962,
+      "fpr_ci95": [
+        0.066,
+        0.1381
+      ],
+      "specificity": 0.9038,
+      "mcc": 0.8154,
+      "roc_auc": 0.98,
+      "pr_auc": 0.9819
+    },
+    "v3_url_plus_rdap_full_url": {
+      "n": 520,
+      "tp": 242,
+      "tn": 238,
+      "fp": 22,
+      "fn": 18,
+      "accuracy": 0.9231,
+      "accuracy_ci95": [
+        0.8969,
+        0.943
+      ],
+      "balanced_accuracy": 0.9231,
+      "precision": 0.9167,
+      "recall": 0.9308,
+      "recall_ci95": [
+        0.8932,
+        0.9558
+      ],
+      "f1": 0.9237,
+      "fpr": 0.0846,
+      "fpr_ci95": [
+        0.0565,
+        0.1248
+      ],
+      "specificity": 0.9154,
+      "mcc": 0.8463,
+      "roc_auc": 0.98,
+      "pr_auc": 0.9823
+    },
+    "mcnemar_vs_shipped_v2": {
+      "v3_url_only_full_vs_shipped_v2": {
+        "first_only_correct": 125,
+        "second_only_correct": 25,
+        "discordant_pairs": 150,
+        "p_value": 3.4105740593607395e-17,
+        "p_value_str": "3.41e-17",
+        "power_note": {
+          "discordant_pairs": 150,
+          "detectable_at_alpha_0_05": true,
+          "min_wins_for_p_lt_0_05": 88,
+          "min_net_correct_diff_for_p_lt_0_05": 26,
+          "min_detectable_acc_diff_pp_at_alpha_0_05": 5.0,
+          "min_acc_diff_pp_for_80pct_power": 6.75
+        }
+      },
+      "v3_url_only_root_vs_shipped_v2": {
+        "first_only_correct": 113,
+        "second_only_correct": 26,
+        "discordant_pairs": 139,
+        "p_value": 3.95734820051663e-14,
+        "p_value_str": "3.96e-14",
+        "power_note": {
+          "discordant_pairs": 139,
+          "detectable_at_alpha_0_05": true,
+          "min_wins_for_p_lt_0_05": 82,
+          "min_net_correct_diff_for_p_lt_0_05": 25,
+          "min_detectable_acc_diff_pp_at_alpha_0_05": 4.81,
+          "min_acc_diff_pp_for_80pct_power": 6.47
+        }
+      }
+    }
+  },
+  "benign_login_and_lab_safety": {
+    "set_r1_155": {
+      "n_all": 155,
+      "url_only_fp_at_default_th": 31,
+      "url_only_fpr_at_default_th": 0.2,
+      "url_only_fpr_ci95": [
+        0.1446,
+        0.2699
+      ],
+      "n_zero_overlap": 151,
+      "zero_overlap_fp_at_default_th": 31,
+      "zero_overlap_fpr_at_default_th": 0.2053,
+      "zero_overlap_fpr_ci95": [
+        0.1486,
+        0.2766
+      ],
+      "url_only_fp_at_hi_th_0_70": 6,
+      "zero_overlap_fp_at_hi_th_0_70": 6,
+      "flagged_pages_default_th": [
+        {
+          "page_id": "SETR-001-COMM-DE",
+          "domain": "www.computerbase.de",
+          "prob": 0.5826
+        },
+        {
+          "page_id": "SETR-004-ECOM-DE",
+          "domain": "www.thomann.de",
+          "prob": 0.5646
+        },
+        {
+          "page_id": "SETR-007-GOVE-TR",
+          "domain": "giris.turkiye.gov.tr",
+          "prob": 0.6049
+        },
+        {
+          "page_id": "SETR-012-COMM-DE",
+          "domain": "www.hardwareluxx.de",
+          "prob": 0.5585
+        },
+        {
+          "page_id": "SETR-013-EDUC-DE",
+          "domain": "moodle.lmu.de",
+          "prob": 0.6111
+        },
+        {
+          "page_id": "SETR-018-TRAV-TR",
+          "domain": "www.flypgs.com",
+          "prob": 0.5999
+        },
+        {
+          "page_id": "SETR-020-EDUC-ES",
+          "domain": "moodle.upm.es",
+          "prob": 0.5461
+        },
+        {
+          "page_id": "SETR-024-TELE-TR",
+          "domain": "onlineislemler.turktelekom.com.tr",
+          "prob": 0.6606
+        },
+        {
+          "page_id": "SETR-030-GOVE-TR",
+          "domain": "enabiz.gov.tr",
+          "prob": 0.6049
+        },
+        {
+          "page_id": "SETR-039-TECH-DE",
+          "domain": "www.strato.de",
+          "prob": 0.5532
+        },
+        {
+          "page_id": "SETR-044-EDUC-ES",
+          "domain": "aulavirtual.uv.es",
+          "prob": 0.7959
+        },
+        {
+          "page_id": "SETR-047-DEVE-EN",
+          "domain": "www.npmjs.com",
+          "prob": 0.6864
+        },
+        {
+          "page_id": "SETR-063-EDUC-DE",
+          "domain": "moodle.ruhr-uni-bochum.de",
+          "prob": 0.8048
+        },
+        {
+          "page_id": "SETR-065-EDUC-DE",
+          "domain": "login.tu-darmstadt.de",
+          "prob": 0.701
+        },
+        {
+          "page_id": "SETR-066-COMM-EN",
+          "domain": "mastodon.social",
+          "prob": 0.5482
+        },
+        {
+          "page_id": "SETR-068-EDUC-DE",
+          "domain": "moodle.uni-wuppertal.de",
+          "prob": 0.7367
+        },
+        {
+          "page_id": "SETR-077-COMM-EN",
+          "domain": "lemmy.world",
+          "prob": 0.5312
+        },
+        {
+          "page_id": "SETR-080-EDUC-DE",
+          "domain": "moodle.uni-jena.de",
+          "prob": 0.6563
+        },
+        {
+          "page_id": "SETR-084-EDUC-DE",
+          "domain": "moodle.uni-ulm.de",
+          "prob": 0.6263
+        },
+        {
+          "page_id": "SETR-089-EDUC-DE",
+          "domain": "moodle.uni-bielefeld.de",
+          "prob": 0.72
+        },
+        {
+          "page_id": "SETR-118-NEWS-DE",
+          "domain": "www.pro-linux.de",
+          "prob": 0.6184
+        },
+        {
+          "page_id": "SETR-121-DEVE-DE",
+          "domain": "www.c-plusplus.net",
+          "prob": 0.6252
+        },
+        {
+          "page_id": "SETR-124-TELE-EN",
+          "domain": "voip.ms",
+          "prob": 0.5531
+        },
+        {
+          "page_id": "SETR-125-EDUC-DE",
+          "domain": "idp.uni-greifswald.de",
+          "prob": 0.7669
+        },
+        {
+          "page_id": "SETR-128-EDUC-DE",
+          "domain": "moodle.uni-kassel.de",
+          "prob": 0.6624
+        },
+        {
+          "page_id": "SETR-130-DEVE-EN",
+          "domain": "hex.pm",
+          "prob": 0.6487
+        },
+        {
+          "page_id": "SETR-133-EDUC-FR",
+          "domain": "moodle.unistra.fr",
+          "prob": 0.5989
+        },
+        {
+          "page_id": "SETR-134-EDUC-DE",
+          "domain": "moodle.uni-trier.de",
+          "prob": 0.5927
+        },
+        {
+          "page_id": "SETR-136-EDUC-DE",
+          "domain": "moodle.uni-mannheim.de",
+          "prob": 0.532
+        },
+        {
+          "page_id": "SETR-137-EDUC-DE",
+          "domain": "moodle.tu-ilmenau.de",
+          "prob": 0.6195
+        },
+        {
+          "page_id": "SETR-146-TECH-EN",
+          "domain": "discuss.elastic.co",
+          "prob": 0.5153
+        }
+      ]
+    },
+    "set_r_v2_72": {
+      "n_all": 72,
+      "url_only_fp_at_default_th": 12,
+      "url_only_fpr_at_default_th": 0.1667,
+      "url_only_fpr_ci95": [
+        0.098,
+        0.2691
+      ],
+      "n_zero_overlap": 70,
+      "zero_overlap_fp_at_default_th": 12,
+      "zero_overlap_fpr_at_default_th": 0.1714,
+      "zero_overlap_fpr_ci95": [
+        0.1009,
+        0.2762
+      ],
+      "url_only_fp_at_hi_th_0_70": 1,
+      "zero_overlap_fp_at_hi_th_0_70": 1,
+      "flagged_pages_default_th": [
+        {
+          "page_id": "SETR2-006-GOVE-TR",
+          "domain": "mebbis.meb.gov.tr",
+          "prob": 0.6049
+        },
+        {
+          "page_id": "SETR2-010-TELE-FR",
+          "domain": "www.sfr.fr",
+          "prob": 0.6957
+        },
+        {
+          "page_id": "SETR2-027-GOVE-TR",
+          "domain": "esube.iskur.gov.tr",
+          "prob": 0.6049
+        },
+        {
+          "page_id": "SETR2-029-EDUC-EN",
+          "domain": "mycourses2.mcgill.ca",
+          "prob": 0.5237
+        },
+        {
+          "page_id": "SETR2-036-BANK-EN",
+          "domain": "banking.westpac.com.au",
+          "prob": 0.6052
+        },
+        {
+          "page_id": "SETR2-048-GOVE-TR",
+          "domain": "yoksis.yok.gov.tr",
+          "prob": 0.6049
+        },
+        {
+          "page_id": "SETR2-051-TRAV-TR",
+          "domain": "ebilet.tcddtasimacilik.gov.tr",
+          "prob": 0.6049
+        },
+        {
+          "page_id": "SETR2-052-ECOM-TR",
+          "domain": "www.koctas.com.tr",
+          "prob": 0.6606
+        },
+        {
+          "page_id": "SETR2-058-NEWS-DE",
+          "domain": "t3n.de",
+          "prob": 0.7318
+        },
+        {
+          "page_id": "SETR2-061-EDUC-ES",
+          "domain": "login.microsoftonline.com",
+          "prob": 0.5868
+        },
+        {
+          "page_id": "SETR2-063-BANK-ES",
+          "domain": "univia.unicajabanco.es",
+          "prob": 0.5655
+        },
+        {
+          "page_id": "SETR2-065-EDUC-ES",
+          "domain": "moovi.uvigo.gal",
+          "prob": 0.5013
+        }
+      ]
+    },
+    "e3_cloaking_lab_120": {
+      "phish_n": 84,
+      "v2_tp": 84,
+      "v3_combined_tp": 84,
+      "benign_n": 36,
+      "v3_combined_benign_fp": 1
+    }
+  }
+}

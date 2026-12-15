@@ -39,7 +39,7 @@ function loadTabStatus(tabId) {
 const FREE_HOSTING_SUFFIXES = [
     "pages.dev", "firebaseapp.com", "vercel.app", "netlify.app",
     "ngrok.io", "ngrok-free.app", "github.io", "glitch.me", "000webhostapp.com",
-    "wixsite.com", "weebly.com", "render.com", "railway.app", "fly.dev"
+    "wixsite.com", "weebly.com", "onrender.com", "railway.app", "fly.dev"
 ];
 
 function getServerUrl() {
@@ -131,7 +131,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
             return true;
         }
 
-        // Sub-millisecond Client AI Pre-evaluation (32-Feature Offline Model)
+        // Sub-millisecond Client AI Pre-evaluation (kept for offline fallback so real sites
+        // are always inspected by the full v3.1 backend AI + whitelist + RDAP engine first)
         let clientDecision = null;
         let isLocalhostUrl = false;
         try {
@@ -142,17 +143,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         if (!isLocalhostUrl && typeof AntiGravityClientEngine !== 'undefined') {
             try {
                 clientDecision = AntiGravityClientEngine.predict(request.url);
-                // If definitive zero-day threat with extreme confidence, edge block immediately
-                if (clientDecision && clientDecision.is_fake && clientDecision.url_score >= 88) {
-                    clientDecision.is_hard_block = true;
-                    clientDecision.block = true;
-                    saveTabStatus(tabId, {
-                        url: request.url,
-                        data: clientDecision,
-                        timestamp: Date.now()
-                    });
-                    sendResponse(clientDecision);
-                    return true;
+                if (clientDecision && clientDecision.is_fake && clientDecision.url_score < 95) {
+                    clientDecision.is_hard_block = false;
+                    clientDecision.show_toast = true;
+                    clientDecision.action = "SUSPICIOUS";
+                    clientDecision.status = "suspicious";
                 }
             } catch (e) {
                 console.debug("Client AI pre-check error:", e);

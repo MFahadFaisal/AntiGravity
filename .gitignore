@@ -31,6 +31,9 @@ research/results/*/sampled_sealed_cases/
 research/results/*/sample_sealed_cases/
 research/results/*/rdap_raw/
 
-# Generated local previews & unpacked Overleaf mirror
+# Generated local previews, intermediate models & unpacked Overleaf mirror
 presentation/previews/
+presentation/previews_mm/
+submission_coklu_ortam/preview_pages/
+research/v3_accuracy/results/v3_url_*.joblib
 paper/cloaktrace_ai_ieee_overleaf/
